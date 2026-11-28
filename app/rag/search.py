@@ -1,43 +1,107 @@
+import re
 import sys
+
 import chromadb
+from rank_bm25 import BM25Okapi
+
 from app.rag.embeddings import BGEEncoder
+
 
 _model = BGEEncoder("BAAI/bge-small-en-v1.5")
 _col = chromadb.PersistentClient(path="chroma_db").get_collection("statutes")
 PREFIX = "Represent this sentence for searching relevant passages: "
+_bm25_index = None
+_bm25_records = None
 
 
-def search(query: str, k: int = 4) -> list[dict]:
+def _tokens(text: str) -> list[str]:
+    return re.findall(r"[a-z0-9]+", text.lower())
+
+
+def _provision_key(metadata: dict) -> tuple[str, str, str]:
+    return (
+        metadata.get("act_id", metadata.get("act", "")),
+        metadata.get("chapter", ""),
+        metadata.get("section", ""),
+    )
+
+
+def _get_bm25():
+    """Build a local lexical index once for the current Chroma collection."""
+    global _bm25_index, _bm25_records
+    if _bm25_index is None:
+        records = _col.get(include=["documents", "metadatas"])
+        _bm25_records = list(zip(records["documents"], records["metadatas"]))
+        _bm25_index = BM25Okapi([_tokens(document or "") for document, _ in _bm25_records])
+    return _bm25_index, _bm25_records
+
+
+def search(query: str, k: int = 4, mode: str = "dense") -> list[dict]:
     if k <= 0 or not query.strip():
         return []
+    if mode not in {"dense", "hybrid"}:
+        raise ValueError("mode must be 'dense' or 'hybrid'")
     collection_size = _col.count()
     if collection_size == 0:
         return []
+
     emb = _model.encode([PREFIX + query], normalize_embeddings=True)[0].tolist()
     candidate_k = min(collection_size, max(k * 8, k + 16))
-    res = _col.query(query_embeddings=[emb], n_results=candidate_k)
-    out, seen = [], set()
-    for document, metadata, distance in zip(
-        res["documents"][0], res["metadatas"][0], res["distances"][0]
+    dense = _col.query(query_embeddings=[emb], n_results=candidate_k)
+
+    if mode == "dense":
+        out, seen = [], set()
+        for document, metadata, distance in zip(
+            dense["documents"][0], dense["metadatas"][0], dense["distances"][0]
+        ):
+            # Long legal provisions can occupy several nearby chunks.
+            key = _provision_key(metadata)
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append({"text": document, "meta": metadata, "distance": distance})
+            if len(out) >= k:
+                break
+        return out
+
+    bm25, records = _get_bm25()
+    lexical_scores = bm25.get_scores(_tokens(query))
+    lexical_top = sorted(
+        range(len(lexical_scores)), key=lexical_scores.__getitem__, reverse=True
+    )[:candidate_k]
+
+    # Reciprocal-rank fusion combines semantic and lexical rankings without
+    # comparing BM25 scores directly with cosine distances.
+    fused: dict[tuple[str, str, str], dict] = {}
+    for rank, (document, metadata, distance) in enumerate(
+        zip(dense["documents"][0], dense["metadatas"][0], dense["distances"][0]), 1
     ):
-        # A long legal provision may be represented by several chunks. Do not
-        # let those near-identical chunks crowd all other provisions out of top-k.
-        key = (
-            metadata.get("act_id", metadata.get("act", "")),
-            metadata.get("chapter", ""),
-            metadata.get("section", ""),
+        key = _provision_key(metadata)
+        entry = fused.setdefault(
+            key,
+            {"text": document, "meta": metadata, "distance": distance, "rrf": 0.0},
         )
-        if key in seen:
-            continue
-        seen.add(key)
-        out.append({"text": document, "meta": metadata, "distance": distance})
-        if len(out) >= k:
-            break
-    return out
+        entry["rrf"] += 1 / (60 + rank)
+    for rank, index in enumerate(lexical_top, 1):
+        document, metadata = records[index]
+        key = _provision_key(metadata)
+        entry = fused.setdefault(
+            key,
+            {"text": document, "meta": metadata, "distance": None, "rrf": 0.0},
+        )
+        entry["rrf"] += 1 / (60 + rank)
+
+    return sorted(fused.values(), key=lambda item: item["rrf"], reverse=True)[:k]
 
 
 if __name__ == "__main__":
-    for r in search(" ".join(sys.argv[1:])):
-        m = r["meta"]
-        print(f"\n[{m['act']} {m['year']}, s.{m['section']}: {m['title']}]  dist={r['distance']:.3f}")
-        print(r["text"][:300].replace("\n", " "))
+    for result in search(" ".join(sys.argv[1:])):
+        meta = result["meta"]
+        distance = result["distance"]
+        rank_value = f"{distance:.3f}" if distance is not None else "BM25-only"
+        print(
+            f"\n[{meta.get('act', '')} {meta.get('year', '')}, "
+            f"s.{meta.get('section', '')}: {meta.get('title', '')}] "
+            f"dist={rank_value}"
+        )
+        print(result["text"][:300].replace("\n", " "))

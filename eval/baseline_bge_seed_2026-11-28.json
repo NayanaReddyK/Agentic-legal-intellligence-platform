@@ -1,5 +1,6 @@
 {
   "dataset": "eval\\india_corporate_retrieval.jsonl",
+  "retrieval_mode": "dense",
   "queries": 14,
   "metrics": {
     "recall@1": 0.7142857142857143,

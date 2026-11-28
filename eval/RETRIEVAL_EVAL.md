@@ -12,7 +12,18 @@ From the repository root, with the project environment and local Chroma index av
 python -m eval.retrieval_metrics
 ```
 
-The evaluator reports Recall@k and MRR@k for the requested k values and prints the rank and retrieved Act/section labels for each query. It evaluates the current dense BGE search path; it does not test answer generation, citation correctness, BM25, or fine-tuning.
+The evaluator reports Recall@k and MRR@k for the requested k values and prints the rank and retrieved Act/section labels for each query. It uses dense BGE by default. An experimental dense + BM25 reciprocal-rank fusion mode is available with `--mode hybrid`; dense remains the default because this seed scored higher with dense-only retrieval. `--output path.json` saves the run details.
+
+The evaluation measures retrieval only. It does not test answer generation, citation correctness, or fine-tuning.
+
+## Initial diagnostic run (28 Nov 2026)
+
+| Mode | Recall@1 | Recall@3 | Recall@5 |
+|---|---:|---:|---:|
+| Dense BGE | 71.4% | 78.6% | 85.7% |
+| Dense + BM25 (RRF) | 28.6% | 71.4% | 78.6% |
+
+These scores use the 14 provisional labels and are diagnostic only. The initial hybrid setup ranked broad MCA forms and regulations too highly for several Act-focused questions, so dense BGE remains the default. The two run records preserve per-query ranks and retrieved provisions.
 
 ## Keep the evaluation honest
 
