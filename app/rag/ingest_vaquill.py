@@ -75,6 +75,18 @@ def _chunks(text: str, limit: int = MAX_CHARS) -> list[str]:
     return chunks
 
 
+def _section_caption(text: str, section: str, fallback: str) -> str:
+    match = re.search(
+        rf"\bSection\s+{re.escape(section)}\s*:\s*(.+?)(?:\*\*|\n|$)",
+        text,
+        flags=re.IGNORECASE,
+    )
+    if not match:
+        return fallback
+    caption = re.sub(r"[*_]+", "", match.group(1)).strip(" .:-")
+    return caption or fallback
+
+
 def _stable_id(
     act_id: str, source_chunk_id: str, act_title: str, section: str, chunk_no: int
 ) -> str:
@@ -96,15 +108,25 @@ def sync_source_links(parquet_path: Path, collection_name: str = DEFAULT_COLLECT
     source_col = _column(columns, "source_url", "source", "url")
     mirror_col = _column(columns, "mirror_url")
     publisher_col = _column(columns, "source_publisher", "publisher")
-    link_columns = [c for c in (act_id_col, source_col, mirror_col, publisher_col) if c]
+    chunk_col = _column(columns, "chunk_id")
+    section_col = _column(columns, "section_number", "section", "provision_number")
+    section_title_col = _column(columns, "section_title", "provision_title", "heading")
+    text_col = _column(columns, "text", "section_text", "body", "provision_text")
+    link_columns = [
+        c for c in (
+            act_id_col, chunk_col, section_col, section_title_col, text_col,
+            source_col, mirror_col, publisher_col,
+        ) if c
+    ]
 
-    links_by_act: dict[str, dict[str, str]] = {}
+    links_by_source_chunk: dict[tuple[str, str], dict[str, str]] = {}
     for batch in parquet.iter_batches(batch_size=4096, columns=link_columns):
         for row in batch.to_pylist():
             act_id = _value(row, act_id_col)
-            if not act_id:
+            source_chunk_id = _value(row, chunk_col)
+            if not act_id or not source_chunk_id:
                 continue
-            links = links_by_act.setdefault(act_id, {})
+            links = links_by_source_chunk.setdefault((act_id, source_chunk_id), {})
             for key, column in (
                 ("source_url", source_col),
                 ("mirror_url", mirror_col),
@@ -113,6 +135,12 @@ def sync_source_links(parquet_path: Path, collection_name: str = DEFAULT_COLLECT
                 value = _value(row, column)
                 if value and not links.get(key):
                     links[key] = value
+            fallback_title = _value(row, section_title_col, _value(row, "title"))
+            caption = _section_caption(
+                _value(row, text_col), _value(row, section_col), fallback_title
+            )
+            if caption:
+                links["title"] = caption
 
     client = chromadb.PersistentClient(path=DB_PATH)
     collection = client.get_collection(collection_name)
@@ -122,7 +150,9 @@ def sync_source_links(parquet_path: Path, collection_name: str = DEFAULT_COLLECT
     ids: list[str] = []
     metadatas: list[dict[str, str]] = []
     for record_id, metadata in zip(records["ids"], records["metadatas"]):
-        link_data = links_by_act.get(metadata.get("act_id", ""))
+        link_data = links_by_source_chunk.get(
+            (metadata.get("act_id", ""), metadata.get("chunk_id", ""))
+        )
         if not link_data:
             continue
         updated = {**metadata, **link_data}
@@ -271,7 +301,11 @@ def ingest(
             body = _value(row, text_col)
             if not body:
                 continue
-            section_title = _value(row, section_title_col, act_title)
+            section_title = _section_caption(
+                body,
+                section,
+                _value(row, section_title_col, act_title),
+            )
             year = _value(row, year_col)
             act_id = _value(row, act_id_col, act_title)
             source_chunk_id = _value(row, source_chunk_col, f"{act_id}-{section}")
