@@ -44,6 +44,8 @@ class Citation(BaseModel):
     section: str
     title: str
     text: str
+    quoted_passage: str = ""
+    quote_verified: bool = False
     source_url: str = ""
     mirror_url: str = ""
     source_publisher: str = ""
@@ -56,6 +58,7 @@ class ResearchResponse(BaseModel):
     limitation: str = ""
     citations: list[Citation]
     abstained: bool
+    citation_quote_check: str = "none_verified"
     retrieved_count: int = 0
 
 
