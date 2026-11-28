@@ -4,7 +4,7 @@ from app.core import store
 from app.core.parser import load_contract, segment_clauses
 from app.report import (SEV_COLOR, STATUS_LABEL, STATUS_HELP, build_approved_markdown, fkey, visible_findings, where)
 
-st.set_page_config(page_title="Contract review assistant", layout="wide")
+st.set_page_config(page_title="Indian Legal Intelligence", layout="wide")
 store.init_db()
 OPTIONS = ["Pending", "Accept", "Reject"]
 
@@ -26,9 +26,50 @@ def on_change(name: str, key: str):
                         st.session_state.get(f"fix_{name}_{key}", ""), st.session_state.get(f"note_{name}_{key}", ""))
 
 
-st.title("Contract review assistant")
-st.warning("AI-assisted first pass. Every finding needs a lawyer's decision. This is not legal advice.")
+st.title("Indian Legal Intelligence Platform")
+st.warning("Research answers are limited to the local legal corpus and need professional review. This is not legal advice.")
 
+with st.sidebar:
+    st.header("Choose a workspace")
+    workspace = st.radio("Workspace", ["Legal research", "Contract review demo"])
+
+if workspace == "Legal research":
+    st.subheader("Ask a question about Indian law")
+    from app.agents.legal_research import corpus_inventory
+    inventory = corpus_inventory()
+    st.caption(f"Local index: {inventory['indexed_records']:,} records across {len(inventory['instruments'])} instrument titles. This is a partial collection, not a complete or guaranteed-current legal database.")
+    with st.expander("View indexed instruments"):
+        st.write(inventory["instruments"] or "No instrument titles are indexed.")
+    st.caption("Answers use retrieved passages from this local Chroma corpus. Check each source before relying on it.")
+    question = st.text_area("Legal question", placeholder="For example: What does section 12 require about a company's registered office?", height=100)
+    if st.button("Search and answer", type="primary", disabled=not question.strip()):
+        with st.spinner("Retrieving legal sources and drafting a source-grounded answer..."):
+            try:
+                from app.agents.legal_research import answer_legal_question
+                result = answer_legal_question(question)
+                st.markdown("### Answer")
+                st.write(result["answer"])
+                if result.get("limitation"):
+                    st.info(result["limitation"])
+                if result.get("abstained"):
+                    st.warning("No retrieved source was cited. Treat this as unanswered by the current corpus.")
+                for source in result.get("citations", []):
+                    label = f"{source['act']} {source['year']} — section/rule {source['section']}: {source['title']}"
+                    with st.expander(label):
+                        st.text(source["text"])
+                        publisher = source.get("source_publisher")
+                        if publisher:
+                            st.caption(f"Publisher metadata: {publisher}")
+                        if source.get("source_url"):
+                            st.markdown(f"[Publisher source]({source['source_url']})")
+                        elif source.get("mirror_url"):
+                            st.markdown(f"[Dataset mirror]({source['mirror_url']})")
+            except Exception as exc:
+                st.error(f"Could not complete legal research: {exc}")
+    st.stop()
+
+st.subheader("Contract review demo")
+st.caption("This is the existing prototype workflow; it is one part of the platform, not the overall project goal.")
 with st.sidebar:
     st.header("Open a contract")
     source = st.radio("Source", ["Saved results (demo)", "Upload and analyse"])
