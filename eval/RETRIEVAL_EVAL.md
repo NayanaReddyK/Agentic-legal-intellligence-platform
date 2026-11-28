@@ -2,7 +2,9 @@
 
 ## Current seed
 
-`india_corporate_retrieval.jsonl` contains 14 natural-language queries with expected Companies Act, 2013 provisions and the official India Code act page. These are **provisional labels** (`seed_needs_human_review`), not a final legal ground-truth set. Check the exact answerability and relevant provisions against the linked official source before using the scores to compare models or make project claims. Some questions may also be answered by applicable MCA rules, so add those provisions as relevant labels when the official source supports them.
+`india_corporate_retrieval.jsonl` contains 14 natural-language queries with expected Companies Act, 2013 provisions. The section titles and mappings were checked against the official India Code Act text; rows say `act_heading_checked`. These remain **Act-only labels**, not a complete ground-truth set for questions that also depend on Rules or forms. An independent legal review is still needed before treating them as final.
+
+The local MCA tranche currently contains notifications and amendment fragments, rather than a complete consolidated set of the applicable company Rules. Its rows also lack direct publisher URLs and carry Vaquill mirror links. Do not label every matching fragment as a relevant current rule. The Ministry’s [Act and Rules e-book](https://www.mca.gov.in/content/mca/global/en/acts-rules/ebooks/rules.html) is the official route for the consolidated rules; expand the corpus from there before adding rule-level gold labels. For incorporation, MCA’s [SPICe+ filing FAQ](https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/company-services/incorporation/spiceplus-linked-filings.html) confirms the current forms/workflow, which are not fully represented by the Act-only labels.
 
 ## Run the BGE baseline
 
@@ -23,7 +25,7 @@ The evaluation measures retrieval only. It does not test answer generation, cita
 | Dense BGE | 71.4% | 78.6% | 85.7% |
 | Dense + BM25 (RRF) | 28.6% | 71.4% | 78.6% |
 
-These scores use the 14 provisional labels and are diagnostic only. The initial hybrid setup ranked broad MCA forms and regulations too highly for several Act-focused questions, so dense BGE remains the default. The two run records preserve per-query ranks and retrieved provisions.
+These scores use the 14 Act-only labels and are diagnostic only. The initial hybrid setup ranked broad MCA forms and regulations too highly for several Act-focused questions, so dense BGE remains the default. The two run records preserve per-query ranks and retrieved provisions.
 
 ## Keep the evaluation honest
 
