@@ -85,10 +85,65 @@ def _stable_id(
     return f"vaquill-{digest}-{chunk_no}"
 
 
+def sync_source_links(parquet_path: Path, collection_name: str = DEFAULT_COLLECTION) -> int:
+    """Refresh publisher and mirror-link metadata without recalculating embeddings."""
+    if not parquet_path.is_file():
+        raise FileNotFoundError(f"Parquet file not found: {parquet_path}")
+
+    parquet = pq.ParquetFile(parquet_path)
+    columns = parquet.schema_arrow.names
+    act_id_col = _column(columns, "act_id", "instrument_id", "document_id", required=True)
+    source_col = _column(columns, "source_url", "source", "url")
+    mirror_col = _column(columns, "mirror_url")
+    publisher_col = _column(columns, "source_publisher", "publisher")
+    link_columns = [c for c in (act_id_col, source_col, mirror_col, publisher_col) if c]
+
+    links_by_act: dict[str, dict[str, str]] = {}
+    for batch in parquet.iter_batches(batch_size=4096, columns=link_columns):
+        for row in batch.to_pylist():
+            act_id = _value(row, act_id_col)
+            if not act_id:
+                continue
+            links = links_by_act.setdefault(act_id, {})
+            for key, column in (
+                ("source_url", source_col),
+                ("mirror_url", mirror_col),
+                ("source_publisher", publisher_col),
+            ):
+                value = _value(row, column)
+                if value and not links.get(key):
+                    links[key] = value
+
+    client = chromadb.PersistentClient(path=DB_PATH)
+    collection = client.get_collection(collection_name)
+    records = collection.get(
+        where={"dataset": "vaquill-open-india-law"}, include=["metadatas"]
+    )
+    ids: list[str] = []
+    metadatas: list[dict[str, str]] = []
+    for record_id, metadata in zip(records["ids"], records["metadatas"]):
+        link_data = links_by_act.get(metadata.get("act_id", ""))
+        if not link_data:
+            continue
+        updated = {**metadata, **link_data}
+        if updated != metadata:
+            ids.append(record_id)
+            metadatas.append(updated)
+
+    for start in range(0, len(ids), 500):
+        collection.update(
+            ids=ids[start : start + 500],
+            metadatas=metadatas[start : start + 500],
+        )
+    print(f"Updated source-link metadata on {len(ids)} indexed chunks.")
+    return len(ids)
+
+
 def ingest(
     parquet_path: Path,
-    title_filters: list[str],
+    title_filters: list[str] | None = None,
     *,
+    reference_filters: list[str] | None = None,
     collection_name: str = DEFAULT_COLLECTION,
     include_obsolete: bool = False,
     batch_size: int = DEFAULT_BATCH_SIZE,
@@ -96,8 +151,11 @@ def ingest(
 ) -> tuple[int, int]:
     if not parquet_path.is_file():
         raise FileNotFoundError(f"Parquet file not found: {parquet_path}")
-    if not title_filters:
-        raise ValueError("Supply at least one --title-contains filter to limit ingestion.")
+    if not title_filters and not reference_filters:
+        raise ValueError(
+            "Supply at least one --title-contains or --reference-contains filter "
+            "to limit ingestion."
+        )
 
     parquet = pq.ParquetFile(parquet_path)
     columns = parquet.schema_arrow.names
@@ -113,7 +171,9 @@ def ingest(
     act_status_col = _column(columns, "act_status", "status")
     section_status_col = _column(columns, "section_status", "provision_status")
     in_force_col = _column(columns, "in_force")
+    reference_col = _column(columns, "acts_referenced", "references")
     source_col = _column(columns, "source_url", "source", "url")
+    mirror_col = _column(columns, "mirror_url")
     publisher_col = _column(columns, "source_publisher", "publisher")
 
     columns_to_read = sorted({
@@ -131,13 +191,16 @@ def ingest(
             act_status_col,
             section_status_col,
             in_force_col,
+            reference_col,
             source_col,
+            mirror_col,
             publisher_col,
         )
         if column is not None
     })
 
-    matchers = [filter_text.casefold() for filter_text in title_filters]
+    title_matchers = [term.casefold() for term in (title_filters or [])]
+    reference_matchers = [term.casefold() for term in (reference_filters or [])]
     excluded_statuses = {"repealed", "spent", "superseded", "repealed_in_part"}
     count = 0
     matched_records = 0
@@ -177,7 +240,16 @@ def ingest(
     for batch in parquet.iter_batches(batch_size=2048, columns=columns_to_read):
         for row in batch.to_pylist():
             act_title = _value(row, act_col)
-            if not act_title or not any(term in act_title.casefold() for term in matchers):
+            title_matches = any(term in act_title.casefold() for term in title_matchers)
+            references = row.get(reference_col) if reference_col else None
+            if isinstance(references, str):
+                references = [references]
+            reference_matches = any(
+                term in str(reference).casefold()
+                for term in reference_matchers
+                for reference in (references or [])
+            )
+            if not (title_matches or reference_matches):
                 continue
 
             act_status = _value(row, act_status_col)
@@ -229,6 +301,7 @@ def ingest(
                     "section_status": section_status,
                     "in_force": _value(row, in_force_col),
                     "source_url": _value(row, source_col),
+                    "mirror_url": _value(row, mirror_col),
                     "source_publisher": _value(row, publisher_col),
                     "dataset": "vaquill-open-india-law",
                     "ingested": date.today().isoformat(),
@@ -259,11 +332,20 @@ def main() -> None:
     parser.add_argument(
         "--title-contains",
         action="append",
-        required=True,
         help="Act/instrument title substring to include; repeat to include more titles",
+    )
+    parser.add_argument(
+        "--reference-contains",
+        action="append",
+        help="Referenced Act name substring to include; repeat to include more Acts",
     )
     parser.add_argument("--collection", default=DEFAULT_COLLECTION)
     parser.add_argument("--batch-size", type=int, default=DEFAULT_BATCH_SIZE)
+    parser.add_argument(
+        "--sync-source-links-only",
+        action="store_true",
+        help="Update publisher and mirror URL metadata without calculating embeddings",
+    )
     parser.add_argument(
         "--include-obsolete",
         action="store_true",
@@ -271,9 +353,13 @@ def main() -> None:
     )
     parser.add_argument("--dry-run", action="store_true", help="Count matches without indexing")
     args = parser.parse_args()
+    if args.sync_source_links_only:
+        sync_source_links(args.parquet, args.collection)
+        return
     ingest(
         args.parquet,
         args.title_contains,
+        reference_filters=args.reference_contains,
         collection_name=args.collection,
         include_obsolete=args.include_obsolete,
         batch_size=args.batch_size,
