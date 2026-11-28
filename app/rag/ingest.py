@@ -3,7 +3,7 @@ import sys
 from datetime import date
 import fitz  # PyMuPDF
 import chromadb
-from sentence_transformers import SentenceTransformer
+from app.rag.embeddings import BGEEncoder
 
 DB_PATH = "chroma_db"
 COLLECTION = "statutes"
@@ -74,7 +74,7 @@ def main(pdf_path: str, act_name: str, year: str, skip: set):
     for s in sections[:3]:
         print(f"  s.{s['section']}: {s['title']}")
 
-    model = SentenceTransformer(EMBED_MODEL)
+    model = BGEEncoder(EMBED_MODEL)
     client = chromadb.PersistentClient(path=DB_PATH)
     col = client.get_or_create_collection(COLLECTION, metadata={"hnsw:space": "cosine"})
 

@@ -1,14 +1,14 @@
 import sys
 import chromadb
-from sentence_transformers import SentenceTransformer
+from app.rag.embeddings import BGEEncoder
 
-_model = SentenceTransformer("BAAI/bge-small-en-v1.5")
+_model = BGEEncoder("BAAI/bge-small-en-v1.5")
 _col = chromadb.PersistentClient(path="chroma_db").get_collection("statutes")
 PREFIX = "Represent this sentence for searching relevant passages: "
 
 
 def search(query: str, k: int = 4) -> list[dict]:
-    emb = _model.encode(PREFIX + query, normalize_embeddings=True).tolist()
+    emb = _model.encode([PREFIX + query], normalize_embeddings=True)[0].tolist()
     res = _col.query(query_embeddings=[emb], n_results=k)
     return [
         {"text": d, "meta": m, "distance": dist}

@@ -4,7 +4,10 @@ pydantic
 python-dotenv
 langgraph
 chromadb
-sentence-transformers
+numpy
+torch
+transformers
+tqdm
 rank-bm25
 pymupdf
 pyarrow

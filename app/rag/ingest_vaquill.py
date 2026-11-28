@@ -16,6 +16,7 @@ from typing import Any
 
 import chromadb
 import pyarrow.parquet as pq
+from app.rag.embeddings import BGEEncoder
 
 
 DB_PATH = "chroma_db"
@@ -141,7 +142,7 @@ def ingest(
     count = 0
     matched_records = 0
     skipped_obsolete = 0
-    model: SentenceTransformer | None = None
+    model: BGEEncoder | None = None
     collection = None
     pending_ids: list[str] = []
     pending_docs: list[str] = []
@@ -153,9 +154,7 @@ def ingest(
             pending_ids, pending_docs, pending_metas = [], [], []
             return
         if model is None:
-            from sentence_transformers import SentenceTransformer
-
-            model = SentenceTransformer(EMBED_MODEL)
+            model = BGEEncoder(EMBED_MODEL)
         if collection is None:
             client = chromadb.PersistentClient(path=DB_PATH)
             collection = client.get_or_create_collection(
