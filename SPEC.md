@@ -1,85 +1,101 @@
-# Agentic Legal Intelligence Platform — Working Specification
+# Agentic Legal Intelligence Platform — Project Specification
 
-## Project goal
+## Product definition
 
-Build a demonstrable, lawyer-in-the-loop assistant for first-pass review of Indian corporate agreements. It should extract contract structure, identify a bounded set of risks, retrieve relevant statute provisions, check citation integrity, and let a lawyer accept, edit, or reject each finding.
+Build a lawyer-in-the-loop Indian corporate-law intelligence platform. A person should be able to ask a legal question or provide a supported document, receive research grounded in a bounded collection of statutes, rules, and selected judgments, inspect the evidence and provenance, and decide what to do next.
 
-The project claim to evaluate is: **for the selected contract types and statute corpus, a structured retrieval-and-review workflow produces more useful, supportable findings than a plain chat-model baseline.** This is a prototype, not legal advice or a production legal service.
+The platform is broader than contract review. Contract analysis is one way to start a research workflow; it is not the whole product. The project will grow in stages, but all stages below remain in the intended roadmap.
 
-## Scope
+## What the platform will do
 
-- Start with NDAs and vendor/service agreements; expand only if the core flow and evaluation are stable.
-- Use text-based TXT, DOCX, and PDF contracts. Scanned-document OCR is out of scope.
-- Ground legal citations in a small, curated corpus of Indian Contract Act, Arbitration and Conciliation Act, and selected Companies Act provisions.
-- Show the source text and provenance for every cited provision. Use statute text checked against official sources; do not generate statute text from model memory.
-- Require a human decision for every finding before it appears in an approved report.
-- Keep the app single-user and local for this prototype. Authentication, multi-tenant storage, and production confidentiality controls are future work.
+1. **Legal research:** take a question, find relevant authorities, synthesize an answer from retrieved text, and show source passages and links.
+2. **Document understanding:** extract document type, parties, dates, clauses, obligations, and material facts from text-based PDF, DOCX, or TXT files.
+3. **Issue and compliance analysis:** identify a bounded set of legal or corporate compliance issues and show the rules and facts behind each one.
+4. **Case-law research:** find selected judgments, identify the court and procedural history, and surface treatment or status information when verified data supports it.
+5. **Review and decision:** let the user accept, edit, reject, or flag findings, with an auditable record of those decisions.
+6. **Drafting support:** offer clearly labelled draft language based on reviewed templates and sources; the user remains responsible for approving it.
 
-## Current implementation (baseline)
+The system must say when the corpus does not answer a question. It must not imply that it contains all Indian law, all judgments, or the current state of every provision.
 
-- Streamlit UI supports saved reviews and live upload/analysis.
-- Parser reads TXT, DOCX, and text-based PDF, then segments sequentially numbered headings.
-- LLM calls extract metadata and classify clauses; results are cached locally.
-- Contract review currently targets termination, non-compete, liquidated damages, indemnity, and arbitration, plus simple missing-governing-law and confidentiality checks.
-- ChromaDB and BGE-small provide dense statute retrieval. BM25 is listed as a dependency but is **not currently implemented**.
-- A second model review checks clause-claim fit and citation applicability. A literal quote check exists, but it currently searches all retrieved evidence rather than confirming the quote against the exact cited provision.
-- SQLite stores lawyer decisions and a decision-change log. The UI supports accept/reject, edits, notes, and Markdown export.
-- There are five synthetic sample contracts and saved evaluation outputs. There is no full software test suite, no plain-model baseline, and no retrieval ablation yet.
+## Feasible scope and data boundaries
 
-These are baseline facts, not claims about the final deliverable. Do not describe the system as parallel, supervisor-routed, fully schema-validated, or citation-verified in code until those behaviors are implemented and demonstrated.
+- Jurisdiction: India. Initial domain: central corporate law, beginning with the Companies Act, 2013 and selected applicable Rules.
+- Add adjacent statutes such as the Indian Contract Act or Arbitration and Conciliation Act when they are relevant to a supported user task and their source text is checked.
+- Build a curated corpus, not a complete national legal database. Do not download or embed a huge collection just because it exists.
+- Include judgments in a later build stage using a selected, explainable collection. Store the court, case number/citation, decision date, source URL, case relationships, and any verified treatment/status metadata. Do not claim that a judgment is still good law unless the source supports that claim.
+- Prefer primary sources such as India Code, MCA, and official court repositories. A mirror or third-party dataset may help discover or process documents, but its provenance must remain visible and it must not be labelled as the publisher.
+- Keep source text, jurisdiction, authority type, dates/effective period, status, ingestion date, and source URL with every indexed record. Mark amendments and superseded text explicitly; never silently blend different versions.
+- Use public and synthetic materials during development. Do not send confidential user documents to hosted models or commit them to Git.
+- OCR, regional-language legal research, production access control, and external deployment are later capabilities. They remain on the roadmap after the core English-language workflow is reliable.
 
-## Target workflow
+## Architecture
 
-1. Parse the contract and identify clauses, parties, dates, and amounts.
-2. Build a visible review plan for the supported document type.
-3. Run focused analysis and risk checks. Keep the orchestration simple; use parallel execution only for independent steps and measure its benefit before claiming a speedup.
-4. Retrieve relevant statute provisions from the curated corpus.
-5. Validate each citation identifier and quoted text against the exact source record; separately record whether the source is relevant to the claim.
-6. Return structured findings with clause text, risk, severity, explanation, evidence, suggested wording, and confidence/status.
-7. Let the lawyer accept, edit, or reject each finding and preserve the decision history.
-8. Export a report containing accepted findings and clearly distinguishing AI output from lawyer approval.
+Use a small number of explicit stages. “Agentic” means the stages have clear responsibilities, structured inputs/outputs, traceable evidence, and controlled routing; it does not require several LLMs to run in parallel.
 
-An agent that finds no relevant source must say so rather than inventing one. Invalid or unverifiable citations must not be shown as supported.
+1. **Supervisor/router:** understand the request, select a supported workflow, and produce a visible research plan. Prefer deterministic routing until a model planner shows measurable value.
+2. **Document analysis:** parse supported files and extract facts and document structure without adding facts that are not present.
+3. **Legal researcher:** retrieve candidate provisions and judgments from the indexed corpus and return exact source IDs, text, metadata, and ranking details.
+4. **Compliance/issue checker:** apply documented checks to extracted facts and retrieved authorities. Keep each check bounded and explainable.
+5. **Answer and drafting stage:** synthesize a response or proposed language from the gathered evidence; identify inference and uncertainty.
+6. **Verifier:** in code, validate source IDs and exact quoted text against the cited record. Assessing whether a source legally supports a conclusion is a separate semantic or human review task.
+7. **Human review:** present the plan, trace, finding, evidence, and limitation; capture decisions and edits.
 
-## Agent boundaries
+Start sequentially. Add parallel work only for independent tasks, and measure the latency and quality impact before claiming a benefit. Validate model outputs at each boundary. Record stage names, timings, inputs, source IDs, and outcomes without retaining unnecessary sensitive content.
 
-- **Supervisor/router:** classify the agreement, choose applicable checks, display the plan, and combine results. A deterministic router is acceptable for the MVP; do not add an LLM planner without a measurable need.
-- **Document analysis:** extract structure and entities, classify clauses, and flag only simple, explainable internal inconsistencies.
-- **Contract review:** apply a documented, bounded checklist to supported clause types and identify missing terms.
-- **Legal research:** retrieve provisions and return exact source IDs, text, and provenance. No case-law claims unless a verified case corpus is added.
-- **Compliance lite:** implement only a few checks that can be grounded and evaluated (for example, presence of signatory/approval details); otherwise label this as future work.
-- **Drafting lite:** suggest replacement wording from reviewed patterns and label it as a draft. Cut this first if time is short.
-- **Review/verifier:** enforce citation existence and quote matching in code; use model review only for semantic relevance and claim-to-clause fit.
-- **Lawyer approval:** human decisions are final; preserve edits and notes.
+## Data ingestion and retrieval
 
-Every model boundary should have a validated output shape. Record enough trace data to explain which stages ran, their sources, outcome, and timing, while avoiding storage of sensitive real contracts in this prototype.
+- Keep the ingestion pipeline repeatable: discover/download, verify file type and provenance, parse, normalize, split at legal boundaries, attach metadata, embed, and upsert with stable IDs.
+- Statute and rule chunks should preserve Act/Rule number, chapter, heading, jurisdiction, year/version, status, and source link. Do not split short provisions unnecessarily; split long ones at paragraph/sub-rule boundaries.
+- Judgment chunks should preserve case identity, court, date, paragraph/page, cited authorities, and source URL. Retrieval should be able to return adjacent context without merging unrelated judgments.
+- Retrieval experiments begin with dense BGE and the current benchmark. BM25/RRF is available as an experiment; keep the default that performs better on held-out data. Fine-tuning is optional and only follows a representative, human-labelled dataset and a baseline that leaves a meaningful gap.
+- Keep raw data and generated indexes local/ignored by Git unless licensing and size permit redistribution. Commit ingestion code, manifests, and instructions.
 
-## Evaluation requirements
+## Evaluation and ground truth
 
-- Maintain a development set and a held-out contract-level evaluation set. Do not tune rules or prompts on held-out contracts.
-- Include synthetic planted issues for controlled checks and a smaller, independently reviewed set of realistic templates. Record provenance and licensing for public documents.
-- Have a second reviewer label a subset and report disagreements; legal labels are not assumed to be objective ground truth.
-- Compare the system with the same base model on the same contracts and task, without retrieval or the verifier. Report the prompt and model used.
-- Measure clause extraction precision/recall, risk precision/recall, citation validity, citation relevance, reviewer edit/reject rate, and latency.
-- Separate **citation validity** (the source ID exists and the quote matches that source) from **citation relevance** (the source supports the specific claim). Code can enforce validity; relevance needs human evaluation.
-- Add retrieval metrics such as Recall@k and MRR only after creating a human-checked query-to-provision relevance set. Establish dense BGE as the baseline before adding BM25 or fine-tuning.
-- Report measured results and failures, not targets as achievements. Treat a small test set as indicative only.
+There is no assumption that a ready-made Indian corporate-law answer benchmark exists. Build the evaluation set from source-linked questions and have a person verify every expected authority and answer. LLM-generated questions can help with coverage but are not ground truth until reviewed.
 
-## Build order and cut line
+- Retrieval set: begin with a small development set, then grow to roughly 150–200 reviewed query-to-authority examples where feasible. Split by Act, rule set, judgment, or legal topic so near-duplicate provisions do not leak across train/development/test partitions.
+- Answer set: record the expected answer points, required authorities, acceptable alternatives, and abstention conditions. Have a second reviewer label a subset and record disagreements.
+- Document set: if document review is evaluated, use synthetic/planted issues plus appropriately licensed public templates. Keep its held-out documents separate from prompt/checklist development.
+- Compare the same base model with and without retrieval on the same questions/documents. Add ablations for retrieval and the verifier. Report prompts, model/provider, corpus version, and dates.
+- Measure retrieval Recall@k/MRR, source-ID validity, quote-match rate, legal relevance, answer correctness/completeness, abstention quality, issue precision/recall where applicable, reviewer edits/rejections, and latency.
+- Treat early results as diagnostic. Do not present targets as achieved results, and do not claim legal correctness from quote matching alone.
 
-1. Freeze this scope and inventory the legal corpus and its provenance.
-2. Make citation validation exact and independently demonstrable with a deliberately fake citation and a mismatched quote.
-3. Create an end-to-end trace and a visible plan for the existing pipeline; keep it sequential unless parallel execution is justified.
-4. Add only the smallest useful compliance checks and decide whether drafting can fit after core reliability work.
-5. Build a clean evaluation split, baseline, and verifier/retrieval ablations; freeze features before final reporting.
-6. Prepare the demo, report, README, and reproducible setup instructions.
+## Frontend and user experience
 
-If time is short, cut drafting, then compliance depth, then extra contract types. Preserve citation verification, human approval, and evaluation. Do not claim a feature that was only designed but not implemented.
+- Primary interface: React + TypeScript web frontend backed by the Python FastAPI service. Streamlit remains a legacy/demo surface until equivalent workflows move over.
+- Make corpus coverage and limitations visible. Show the research question, research plan, answer, cited source, exact quote check, full source passage, provenance, and status.
+- Support saved research, follow-up questions, feedback, and a review history. Never make a non-functional control look active.
+- Keep legal review actions explicit. AI-generated work is a draft; human decisions are recorded separately.
+- Provide local setup, API documentation, and a demo mode using public/synthetic materials.
+
+## Current implementation status
+
+- Existing contract code: TXT/DOCX/text-PDF parsing, clause extraction/classification, a bounded contract-review checklist, second-model review, a local decision log, and a Streamlit review UI. This is an existing capability, not the complete product.
+- Retrieval: local Chroma with BGE-small dense search, experimental BM25/RRF, selective Vaquill Parquet ingestion, and a 14-query Companies Act retrieval seed. Baseline numbers are diagnostic and the labels are Act-only.
+- Legal research: an initial question-answering function retrieves passages, asks the model to use those passages, filters citations to retrieved sources, and verifies quoted text against the exact cited passage.
+- Web/API foundation: FastAPI health, corpus, and research endpoints plus a React/Vite research interface. TypeScript and Python syntax compilation passed; the Vite production bundle could not run in this Windows environment because Application Control blocked Rollup’s native module. The browser flow has not yet been end-to-end verified.
+- Data gap: the local MCA Parquet subset is mostly amendment/notification records, not a dependable consolidated Companies Act Rules collection. The local judgment PDF is not yet verified as an authority. A small retrieval benchmark exists; a human-reviewed answer benchmark does not.
+- Not implemented yet: supervisor/router and visible trace, authoritative Rules ingestion, verified judgment retrieval, source-support review for research answers, saved research and persisted frontend feedback, robust human-reviewed benchmarks, full API/UI integration verification, and complete setup/report material.
+
+## Completion roadmap
+
+These are planned stages toward the full project, not items to remove from scope:
+
+1. **Source inventory and Rules ingestion:** map supported topics to authoritative Acts and Rules; obtain a focused MCA Rules set; store publisher links, versions, effective/status fields, and a reproducible manifest; test chunk boundaries and index counts.
+2. **Research workflow and orchestration:** implement visible deterministic plans, explicit stage traces, corpus filters, error/abstention handling, and verified source links in the web app.
+3. **Judgment research:** select official-source judgments for the supported topics; ingest case metadata and passages; validate citation identity and track known subsequent treatment; add judgment questions to the benchmark.
+4. **Document and compliance workflows:** move supported upload/analysis into the web UI, add a few reviewable corporate compliance checks, and connect findings to the researcher. Keep contract review as one workflow among several.
+5. **Verifier and human review:** expand exact citation/quote checks, separate quote validity from legal relevance, persist decisions and feedback, and ensure accepted reports contain only reviewed findings.
+6. **Evaluation:** build the reviewed retrieval and answer sets, measure baseline and ablations, analyze failures and reviewer disagreements, and record corpus/model versions.
+7. **Frontend completion:** finish saved research, library, feedback/review history, loading/error/empty states, accessibility, responsive behavior, and a clean local demo.
+8. **Drafting and case analysis:** add reviewed drafting templates and richer judgment timelines/evidence summaries after the research core is stable.
+9. **Delivery:** document the data manifest and ingestion procedure, environment configuration, setup/run steps, known limitations, AI-use disclosure, results, and demo.
 
 ## Working agreements
 
-- Keep statute text and legal rules tied to verified sources and human review.
-- Use synthetic/public documents during development; do not put confidential contracts into hosted model calls or the repository.
-- Keep model/provider configuration in environment variables; never commit credentials, uploads, local caches, or the generated Chroma database.
-- For each implementation change, explain the behavior, validate it with a focused check, and update this specification if scope changes.
-- Disclose AI assistance according to university rules and be able to explain the code, legal labels, and evaluation choices.
+- Revisit this specification when a source is unavailable, a feature proves infeasible, or evaluation shows the scope should change. Explain the reason and record the decision here.
+- Keep all law tied to a source and a version. Ask for legal review when the correctness of a rule or label cannot be established from an authoritative source.
+- Do not claim comprehensive coverage, verified legal relevance, multi-agent coordination, or production readiness until implemented and measured.
+- Push code and documentation changes to the project GitHub branch in focused commits. Keep secrets, user documents, raw datasets, caches, and local vector databases out of Git.
+- Disclose AI assistance according to university rules. The project owner should be able to explain the data, legal labels, architecture, limitations, and evaluation.
