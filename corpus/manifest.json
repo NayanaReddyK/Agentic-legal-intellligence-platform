@@ -1,0 +1,150 @@
+{
+  "manifest_schema_version": 1,
+  "generated_at": "2026-11-29",
+  "jurisdiction": "India",
+  "collection": "statutes",
+  "sources": [
+    {
+      "id": "vaquill_open_india_central_legislation",
+      "source_name": "Vaquill Open India Law — central legislation Parquet",
+      "source_type": "curated_dataset",
+      "authority_type": "legislation",
+      "authority_title": "The Companies Act, 2013",
+      "primary_publisher": "Legislative Department, Ministry of Law and Justice (India Code)",
+      "primary_source_url": "https://www.indiacode.nic.in/handle/123456789/2114?view_type=browse",
+      "dataset_url": "https://huggingface.co/datasets/vaquill/open-india-law",
+      "dataset_repository_url": "https://github.com/Vaquill-AI/open-india-law",
+      "dataset_release_claim": "The upstream README describes snapshot v2026.08; the local file is not cryptographically tied to that release.",
+      "dataset_release_verified": false,
+      "license": "CC-BY-4.0 for the dataset compilation and metadata; underlying legal text retains its own legal status.",
+      "license_url": "https://github.com/Vaquill-AI/open-india-law/blob/main/data/LICENSE.md",
+      "required_attribution": "Structured Indian primary-law data from the Open India Law corpus by Vaquill AI (https://github.com/Vaquill-AI/open-india-law), used under CC BY 4.0.",
+      "local_files": [
+        {
+          "path": "data/vaquill/in_central_legislation.parquet",
+          "bytes": 26515484,
+          "sha256": "2a3aab1a2d7a8d3f2e87035870ff6f2f429d34d60b98dd6ab389502df0d4cb73"
+        }
+      ],
+      "selection": {
+        "column": "title",
+        "equals": "The Companies Act, 2013",
+        "local_record_count": 1192,
+        "records_with_section_number": 1190,
+        "records_without_section_number": 2,
+        "act_id": "IND_central_2114"
+      },
+      "dataset_reported_status": "All selected rows are marked in_force=true by the dataset; this is dataset metadata, not an independent current-law certification.",
+      "last_local_file_verified": "2026-11-29",
+      "ingestion_status": "indexed_subset",
+      "limitations": [
+        "Local snapshot release identity is unverified.",
+        "Verify the version and amendments against the primary publisher before presenting the collection as current law.",
+        "This is one Act subset, not complete Indian corporate law."
+      ]
+    },
+    {
+      "id": "vaquill_open_india_mca_regulations_partial",
+      "source_name": "Vaquill Open India Law — MCA regulations Parquet",
+      "source_type": "curated_dataset",
+      "authority_type": "regulatory_documents_and_amendments",
+      "primary_publisher": "Ministry of Corporate Affairs",
+      "dataset_url": "https://huggingface.co/datasets/vaquill/open-india-law",
+      "dataset_repository_url": "https://github.com/Vaquill-AI/open-india-law",
+      "dataset_release_claim": "The upstream README describes snapshot v2026.08; the local file is not cryptographically tied to that release.",
+      "dataset_release_verified": false,
+      "license": "CC-BY-4.0 for the dataset compilation and metadata; underlying legal text retains its own legal status.",
+      "license_url": "https://github.com/Vaquill-AI/open-india-law/blob/main/data/LICENSE.md",
+      "required_attribution": "Structured Indian primary-law data from the Open India Law corpus by Vaquill AI (https://github.com/Vaquill-AI/open-india-law), used under CC BY 4.0.",
+      "local_files": [
+        {
+          "path": "data/vaquill/in_mca_regulations.parquet",
+          "bytes": 18728221,
+          "sha256": "380756511d63bca380e611d7b7ae03f604869c2dc055dc57317c3d40e6c7c24c"
+        }
+      ],
+      "selection": {
+        "local_record_count": 46477,
+        "companies_act_referenced_count": 5142,
+        "companies_act_referenced_source_url_count": 0
+      },
+      "last_local_file_verified": "2026-11-29",
+      "ingestion_status": "not_authoritative_for_current_rules",
+      "limitations": [
+        "This file contains notifications and amendment fragments, not a complete consolidated Companies Act Rules text.",
+        "The selected Companies Act-referenced rows have no publisher source_url in the local Parquet.",
+        "Do not use these records alone to answer what the current rule says."
+      ]
+    },
+    {
+      "id": "mca_companies_act_rules_2014",
+      "source_name": "MCA e-Book — Companies Act, 2013 Rules",
+      "source_type": "official_portal_collection",
+      "authority_type": "rules",
+      "primary_publisher": "Ministry of Corporate Affairs, Government of India",
+      "primary_source_url": "https://www.mca.gov.in/content/mca/global/en/acts-rules/ebooks/rules.html",
+      "discovery_help_url": "https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/mca-website/e-book.html",
+      "local_files": [],
+      "last_portal_checked": "2026-11-29",
+      "ingestion_status": "pending_acquisition",
+      "initial_rule_sets": [
+        {
+          "title": "Companies (Incorporation) Rules, 2014",
+          "official_url": null,
+          "local_path": "data/raw/statutes/company_rules/IncorporationRules.pdf",
+          "status": "pending_acquisition"
+        },
+        {
+          "title": "Companies (Share Capital and Debentures) Rules, 2014",
+          "official_url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_2_11_00014_199215_1517807319932&filename=1492085873402.pdf&type=rule",
+          "local_path": "data/raw/statutes/company_rules/ShareCapitalRules.pdf",
+          "status": "pending_acquisition"
+        },
+        {
+          "title": "Companies (Acceptance of Deposits) Rules, 2014",
+          "official_url": null,
+          "local_path": "data/raw/statutes/company_rules/AcceptanceOfDepositsRules.pdf",
+          "status": "pending_acquisition",
+          "note": "Verify that the document is the principal consolidated rules text; search result may refer to an amendment PDF."
+        },
+        {
+          "title": "Companies (Management and Administration) Rules, 2014",
+          "official_url": null,
+          "local_path": "data/raw/statutes/company_rules/ManagementAndAdministrationRules.pdf",
+          "status": "pending_acquisition"
+        },
+        {
+          "title": "Companies (Declaration and Payment of Dividend) Rules, 2014",
+          "official_url": null,
+          "local_path": "data/raw/statutes/company_rules/DividendRules.pdf",
+          "status": "pending_acquisition"
+        },
+        {
+          "title": "Companies (Corporate Social Responsibility Policy) Rules, 2014",
+          "official_url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_22_29_00008_201318_1517807327856&filename=rules_2014_with_amendments.pdf&type=rule",
+          "local_path": "data/raw/statutes/company_rules/CorporateSocialResponsibilityRules.pdf",
+          "status": "pending_acquisition",
+          "note": "Publisher search metadata says inclusive of amendments as of the file's preparation; verify its date and compare subsequent amendments before treating it as current."
+        },
+        {
+          "title": "Companies (Appointment and Qualification of Directors) Rules, 2014",
+          "official_url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_22_29_00008_201318_1517807327856&filename=NCARules_Chapter11.pdf&type=rule",
+          "local_path": "data/raw/statutes/company_rules/DirectorsRules.pdf",
+          "status": "pending_acquisition"
+        },
+        {
+          "title": "Companies (Meetings of Board and its Powers) Rules, 2014",
+          "official_url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_22_29_00008_201318_1517807327856&filename=NCARules_Chapter12.pdf&type=rule",
+          "local_path": "data/raw/statutes/company_rules/BoardMeetingsRules.pdf",
+          "status": "pending_acquisition"
+        }
+      ],
+      "discovery_implementation_reference": "https://github.com/Vaquill-AI/open-india-law/blob/main/scripts/regulators/mca-scraper.ts",
+      "limitations": [
+        "The official portal page is public, but direct automated PDF retrieval was blocked from this environment.",
+        "A selected-rule export or MCA document API response must be checked for exact title, revision date, and publisher before indexing.",
+        "Rule-set coverage and amendment currentness must be recorded separately."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+# Legal corpus provenance
+
+`manifest.json` records where each local corpus came from, the identity of the downloaded file, its declared selection, license/attribution, and limits on using it. It is documentation and an integrity check; a matching checksum does not certify that a legal text is current or legally correct.
+
+## Inspect local files
+
+From the project root:
+
+```powershell
+python -m app.rag.corpus_manifest
+```
+
+The command reports whether each declared local file is present and, when present, verifies its byte count and SHA-256. It reports pending or absent sources without treating them as ingested.
+
+## Verify before re-ingesting the Companies Act subset
+
+Preview the local Parquet selection without changing Chroma:
+
+```powershell
+python -m app.rag.ingest_vaquill --parquet data/vaquill/in_central_legislation.parquet --title-contains "The Companies Act, 2013" --manifest-source vaquill_open_india_central_legislation --dry-run
+```
+
+Remove `--dry-run` to embed and upsert the selected provisions. The importer verifies the local file against the manifest and writes the manifest source ID, dataset release note, license, and attribution to each resulting record.
+
+## Add an official Companies Rules PDF
+
+The planned rules and verified source links are recorded under `mca_companies_act_rules_2014` in `manifest.json`. Download a PDF from its `official_url` into the matching `local_path` under `data/raw/statutes/company_rules/`. Check its title and date on the PDF itself before indexing; some India Code files are amendment instruments rather than consolidated rules.
+
+Preview extraction and rule-level chunking first:
+
+```powershell
+python -m app.rag.ingest_rules_pdf --title "Companies (Meetings of Board and its Powers) Rules, 2014" --dry-run
+```
+
+After checking the detected rules and titles, omit `--dry-run` to upsert into the `statutes` Chroma collection. Each chunk keeps the source title, official URL, local file path, PDF SHA-256, and attribution metadata. The file itself and Chroma database stay local and should not be committed.
+
+The importer currently requires a searchable PDF text layer and recognizable numbered rule headings. If the source is a scan, OCR it first and review extraction quality before ingestion. Rule numbering can be ambiguous in poorly structured PDFs, so inspect the dry-run output before writing vectors.
+
+## Current scope and restrictions
+
+- The central-legislation Parquet includes a 1,192-record Companies Act, 2013 subset labelled in force by the dataset. Its upstream snapshot identity is not verified against the local file. Check changes against India Code before claiming it is current.
+- The MCA regulations Parquet contains notifications and amendment fragments. Its Companies Act-referenced rows have no publisher `source_url`; do not present it as a consolidated/current Rules collection.
+- The MCA e-Book is the planned primary route for the selected Companies Rules. It is marked `pending_acquisition` until files and their dates can be independently checked.
+- Preserve the dataset's CC BY 4.0 attribution when redistributing its compilation or metadata. Do not commit raw legal datasets or Chroma indexes to this repository.

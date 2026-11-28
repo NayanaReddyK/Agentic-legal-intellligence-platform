@@ -73,16 +73,17 @@ There is no assumption that a ready-made Indian corporate-law answer benchmark e
 
 - Existing contract code: TXT/DOCX/text-PDF parsing, clause extraction/classification, a bounded contract-review checklist, second-model review, a local decision log, and a Streamlit review UI. This is an existing capability, not the complete product.
 - Retrieval: local Chroma with BGE-small dense search, experimental BM25/RRF, selective Vaquill Parquet ingestion, and a 14-query Companies Act retrieval seed. Baseline numbers are diagnostic and the labels are Act-only.
+- Provenance: `corpus/manifest.json` records dataset/publisher links, local file SHA-256 hashes, release uncertainty, license/attribution, and coverage limits. `app/rag/corpus_manifest.py` verifies local files; the Vaquill importer can require a matching manifest source and write its provenance into Chroma metadata. The Companies Act selection has 1,192 source rows, of which 1,190 have a section number accepted by the importer.
 - Legal research: an initial question-answering function retrieves passages, asks the model to use those passages, filters citations to retrieved sources, and verifies quoted text against the exact cited passage.
 - Web/API foundation: FastAPI health, corpus, and research endpoints plus a React/Vite research interface. TypeScript and Python syntax compilation passed; the Vite production bundle could not run in this Windows environment because Application Control blocked Rollup’s native module. The browser flow has not yet been end-to-end verified.
-- Data gap: the local MCA Parquet subset is mostly amendment/notification records, not a dependable consolidated Companies Act Rules collection. The local judgment PDF is not yet verified as an authority. A small retrieval benchmark exists; a human-reviewed answer benchmark does not.
+- Data gap: the local MCA Parquet subset is mostly amendment/notification records, not a dependable consolidated Companies Act Rules collection. The manifest records the MCA e-Book Rules source as pending acquisition. The local judgment PDF is not yet verified as an authority. A small retrieval benchmark exists; a human-reviewed answer benchmark does not.
 - Not implemented yet: supervisor/router and visible trace, authoritative Rules ingestion, verified judgment retrieval, source-support review for research answers, saved research and persisted frontend feedback, robust human-reviewed benchmarks, full API/UI integration verification, and complete setup/report material.
 
 ## Completion roadmap
 
 These are planned stages toward the full project, not items to remove from scope:
 
-1. **Source inventory and Rules ingestion:** map supported topics to authoritative Acts and Rules; obtain a focused MCA Rules set; store publisher links, versions, effective/status fields, and a reproducible manifest; test chunk boundaries and index counts.
+1. **Source inventory and Rules ingestion:** map supported topics to authoritative Acts and Rules; obtain a focused MCA Rules set; store publisher links, versions, effective/status fields, and a reproducible manifest; test chunk boundaries and index counts. The source manifest and file-integrity checks are now in place; acquiring the Rules text remains outstanding.
 2. **Research workflow and orchestration:** implement visible deterministic plans, explicit stage traces, corpus filters, error/abstention handling, and verified source links in the web app.
 3. **Judgment research:** select official-source judgments for the supported topics; ingest case metadata and passages; validate citation identity and track known subsequent treatment; add judgment questions to the benchmark.
 4. **Document and compliance workflows:** move supported upload/analysis into the web UI, add a few reviewable corporate compliance checks, and connect findings to the researcher. Keep contract review as one workflow among several.

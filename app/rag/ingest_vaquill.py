@@ -17,6 +17,7 @@ from typing import Any
 import chromadb
 import pyarrow.parquet as pq
 from app.rag.embeddings import BGEEncoder
+from app.rag.corpus_manifest import find_source, verify_source_file
 
 
 DB_PATH = "chroma_db"
@@ -46,6 +47,19 @@ def _value(row: dict[str, Any], column: str | None, default: str = "") -> str:
     if value is None:
         return default
     return str(value).strip()
+
+
+def _manifest_metadata(source: dict[str, Any] | None) -> dict[str, str]:
+    if source is None:
+        return {}
+    return {
+        "corpus_source_id": str(source.get("id", "")),
+        "corpus_snapshot": str(source.get("dataset_release_claim", "")),
+        "corpus_release_verified": str(bool(source.get("dataset_release_verified", False))).lower(),
+        "corpus_license": str(source.get("license", "")),
+        "corpus_attribution": str(source.get("required_attribution", "")),
+        "corpus_primary_url": str(source.get("primary_source_url", "")),
+    }
 
 
 def _chunks(text: str, limit: int = MAX_CHARS) -> list[str]:
@@ -97,10 +111,18 @@ def _stable_id(
     return f"vaquill-{digest}-{chunk_no}"
 
 
-def sync_source_links(parquet_path: Path, collection_name: str = DEFAULT_COLLECTION) -> int:
+def sync_source_links(
+    parquet_path: Path,
+    collection_name: str = DEFAULT_COLLECTION,
+    manifest_source_id: str | None = None,
+) -> int:
     """Refresh publisher and mirror-link metadata without recalculating embeddings."""
     if not parquet_path.is_file():
         raise FileNotFoundError(f"Parquet file not found: {parquet_path}")
+    manifest_source = None
+    if manifest_source_id:
+        manifest_source, project_root = find_source(manifest_source_id)
+        verify_source_file(manifest_source, parquet_path, project_root)
 
     parquet = pq.ParquetFile(parquet_path)
     columns = parquet.schema_arrow.names
@@ -155,7 +177,7 @@ def sync_source_links(parquet_path: Path, collection_name: str = DEFAULT_COLLECT
         )
         if not link_data:
             continue
-        updated = {**metadata, **link_data}
+        updated = {**metadata, **link_data, **_manifest_metadata(manifest_source)}
         if updated != metadata:
             ids.append(record_id)
             metadatas.append(updated)
@@ -178,6 +200,7 @@ def ingest(
     include_obsolete: bool = False,
     batch_size: int = DEFAULT_BATCH_SIZE,
     dry_run: bool = False,
+    manifest_source_id: str | None = None,
 ) -> tuple[int, int]:
     if not parquet_path.is_file():
         raise FileNotFoundError(f"Parquet file not found: {parquet_path}")
@@ -186,6 +209,11 @@ def ingest(
             "Supply at least one --title-contains or --reference-contains filter "
             "to limit ingestion."
         )
+
+    manifest_source: dict[str, Any] | None = None
+    if manifest_source_id:
+        manifest_source, project_root = find_source(manifest_source_id)
+        verify_source_file(manifest_source, parquet_path, project_root)
 
     parquet = pq.ParquetFile(parquet_path)
     columns = parquet.schema_arrow.names
@@ -235,6 +263,7 @@ def ingest(
     count = 0
     matched_records = 0
     skipped_obsolete = 0
+    skipped_missing_section = 0
     model: BGEEncoder | None = None
     collection = None
     pending_ids: list[str] = []
@@ -293,6 +322,7 @@ def ingest(
 
             section = _value(row, section_col)
             if not section:
+                skipped_missing_section += 1
                 continue
             matched_records += 1
             if dry_run:
@@ -338,6 +368,7 @@ def ingest(
                     "mirror_url": _value(row, mirror_col),
                     "source_publisher": _value(row, publisher_col),
                     "dataset": "vaquill-open-india-law",
+                    **_manifest_metadata(manifest_source),
                     "ingested": date.today().isoformat(),
                 })
                 count += 1
@@ -355,6 +386,8 @@ def ingest(
         print(f"Upserted {count} chunks into {collection_name}. Collection size: {size}")
     if skipped_obsolete:
         print(f"Skipped {skipped_obsolete} provisions marked repealed, spent, or superseded.")
+    if skipped_missing_section:
+        print(f"Skipped {skipped_missing_section} matching source records without a section number.")
     return count, skipped_obsolete
 
 
@@ -374,6 +407,10 @@ def main() -> None:
         help="Referenced Act name substring to include; repeat to include more Acts",
     )
     parser.add_argument("--collection", default=DEFAULT_COLLECTION)
+    parser.add_argument(
+        "--manifest-source",
+        help="Verify this Parquet file against corpus/manifest.json and attach source metadata",
+    )
     parser.add_argument("--batch-size", type=int, default=DEFAULT_BATCH_SIZE)
     parser.add_argument(
         "--sync-source-links-only",
@@ -388,7 +425,7 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true", help="Count matches without indexing")
     args = parser.parse_args()
     if args.sync_source_links_only:
-        sync_source_links(args.parquet, args.collection)
+        sync_source_links(args.parquet, args.collection, args.manifest_source)
         return
     ingest(
         args.parquet,
@@ -398,6 +435,7 @@ def main() -> None:
         include_obsolete=args.include_obsolete,
         batch_size=args.batch_size,
         dry_run=args.dry_run,
+        manifest_source_id=args.manifest_source,
     )
 
 
