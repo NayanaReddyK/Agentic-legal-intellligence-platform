@@ -36,3 +36,16 @@ These scores use the 14 Act-only labels and are diagnostic only. The initial hyb
 - Record every relevant provision, not only the first plausible section.
 - Split future development and held-out questions by Act or legal topic, not by random rows from the same section.
 - Preserve a dated baseline before changing the embedding model, retrieval settings, or corpus.
+
+## Candidate review and diagnostic run
+
+The 13 candidates have been checked against the Companies Act text on India Code. Two compound questions now include their additional Act provisions as retrieval labels: section 129 includes section 133, and section 184 includes section 189. Candidate labels remain `assistant_source_reviewed_pending_human`; this source review does not replace human legal verification. Related Rules are listed on the candidates but are not represented as retrievable labels because the current Chroma corpus does not contain a separately structured, complete Rules corpus. Scores on the candidate file therefore measure Act retrieval anchors only, not complete answers to Rules-dependent questions. Do not treat them as final ground-truth metrics.
+
+Latest dense BGE run (1 December 2026):
+
+| Dataset | Queries | Recall@1 | Recall@3 | Recall@5 | MRR@5 |
+|---|---:|---:|---:|---:|---:|
+| Existing Act-only seed | 14 | 71.4% | 78.6% | 85.7% | 76.4% |
+| New Act-anchor candidates | 13 | 69.2% | 76.9% | 84.6% | 75.0% |
+
+These are separate query sets, so the scores are descriptive and not a controlled before/after comparison. The candidate run found the target Act anchor within the top five for 11/13 queries. It missed section 8 and section 139. Full per-query runs are saved in `current_seed_dense_2026-12-01.json` and `candidate_act_anchor_dense_2026-12-01.json`. The labels remain pending human review; Rules-dependent answer quality was not measured.

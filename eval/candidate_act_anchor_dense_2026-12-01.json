@@ -1,0 +1,439 @@
+{
+  "dataset": "eval\\india_corporate_retrieval_candidates.jsonl",
+  "retrieval_mode": "dense",
+  "queries": 13,
+  "metrics": {
+    "recall@1": 0.6923076923076923,
+    "mrr@1": 0.6923076923076923,
+    "recall@3": 0.7692307692307693,
+    "mrr@3": 0.7307692307692307,
+    "recall@5": 0.8461538461538461,
+    "mrr@5": 0.75
+  },
+  "details": [
+    {
+      "id": "ca2013_candidate_s008",
+      "rank": null,
+      "expected": [
+        [
+          "IND_central_2114",
+          "8"
+        ]
+      ],
+      "retrieved": [
+        [
+          "REG_MCA_mcanotifications14220gsr349e",
+          "1"
+        ],
+        [
+          "IND_central_2114",
+          "1"
+        ],
+        [
+          "IND_central_2114",
+          "134"
+        ],
+        [
+          "IND_central_2114",
+          "470"
+        ],
+        [
+          "REG_MCA_mcanotifications246334245gsr42e",
+          "11"
+        ]
+      ]
+    },
+    {
+      "id": "ca2013_candidate_s013",
+      "rank": 2,
+      "expected": [
+        [
+          "IND_central_2114",
+          "13"
+        ]
+      ],
+      "retrieved": [
+        [
+          "REG_MCA_mcanotifications246334245gsr42e",
+          "3"
+        ],
+        [
+          "IND_central_2114",
+          "13"
+        ],
+        [
+          "REG_MCA_mcanotifications14289gsr250e",
+          "4"
+        ],
+        [
+          "REG_MCA_mcaacts2454913alterationofmemorandum",
+          "13"
+        ],
+        [
+          "IND_central_2114",
+          "378H"
+        ]
+      ]
+    },
+    {
+      "id": "ca2013_candidate_s014",
+      "rank": 1,
+      "expected": [
+        [
+          "IND_central_2114",
+          "14"
+        ]
+      ],
+      "retrieved": [
+        [
+          "IND_central_2114",
+          "14"
+        ],
+        [
+          "REG_MCA_mcaacts2801614alterationofarticles",
+          "14"
+        ],
+        [
+          "IND_central_2114",
+          "111"
+        ],
+        [
+          "IND_central_2114",
+          "101"
+        ],
+        [
+          "REG_MCA_mcaacts2454913alterationofmemorandum",
+          "13"
+        ]
+      ]
+    },
+    {
+      "id": "ca2013_candidate_s043",
+      "rank": 1,
+      "expected": [
+        [
+          "IND_central_2114",
+          "43"
+        ]
+      ],
+      "retrieved": [
+        [
+          "IND_central_2114",
+          "43"
+        ],
+        [
+          "IND_central_2114",
+          "3"
+        ],
+        [
+          "REG_MCA_mcanotifications14283gsr268e",
+          "2"
+        ],
+        [
+          "IND_central_2114",
+          "65"
+        ],
+        [
+          "IND_central_2114",
+          "470"
+        ]
+      ]
+    },
+    {
+      "id": "ca2013_candidate_s068",
+      "rank": 1,
+      "expected": [
+        [
+          "IND_central_2114",
+          "68"
+        ]
+      ],
+      "retrieved": [
+        [
+          "IND_central_2114",
+          "68"
+        ],
+        [
+          "IND_central_2114",
+          "70"
+        ],
+        [
+          "REG_MCA_mcanotifications14220gsr349e",
+          "1"
+        ],
+        [
+          "IND_central_2114",
+          "187"
+        ],
+        [
+          "IND_central_2114",
+          "55"
+        ]
+      ]
+    },
+    {
+      "id": "ca2013_candidate_s089",
+      "rank": 1,
+      "expected": [
+        [
+          "IND_central_2114",
+          "89"
+        ]
+      ],
+      "retrieved": [
+        [
+          "IND_central_2114",
+          "89"
+        ],
+        [
+          "REG_MCA_mcanotifications13998gsr561e",
+          "2"
+        ],
+        [
+          "REG_MCA_mcanotifications14303gsr100e",
+          "1"
+        ],
+        [
+          "REG_MCA_mcanotifications14296gsr260e",
+          "3"
+        ],
+        [
+          "REG_MCA_mcaacts28234scheduleiiigeneralinstructio",
+          "6"
+        ]
+      ]
+    },
+    {
+      "id": "ca2013_candidate_s128",
+      "rank": 1,
+      "expected": [
+        [
+          "IND_central_2114",
+          "128"
+        ]
+      ],
+      "retrieved": [
+        [
+          "IND_central_2114",
+          "128"
+        ],
+        [
+          "IND_central_2114",
+          "378ZE"
+        ],
+        [
+          "IND_central_2114",
+          "293"
+        ],
+        [
+          "REG_MCA_mcaacts28176378zebooksofaccount",
+          "378ZE"
+        ],
+        [
+          "REG_MCA_mcanotifications14296gsr260e",
+          "27"
+        ]
+      ]
+    },
+    {
+      "id": "ca2013_candidate_s129",
+      "rank": 4,
+      "expected": [
+        [
+          "IND_central_2114",
+          "129"
+        ],
+        [
+          "IND_central_2114",
+          "133"
+        ]
+      ],
+      "retrieved": [
+        [
+          "IND_central_2114",
+          "1"
+        ],
+        [
+          "REG_MCA_mcaacts33342129financialstatement",
+          "129"
+        ],
+        [
+          "REG_MCA_mcanotifications14299gsr239e",
+          "1"
+        ],
+        [
+          "IND_central_2114",
+          "129"
+        ],
+        [
+          "REG_MCA_mcaacts28234scheduleiiigeneralinstructio",
+          "4"
+        ]
+      ]
+    },
+    {
+      "id": "ca2013_candidate_s134",
+      "rank": 1,
+      "expected": [
+        [
+          "IND_central_2114",
+          "134"
+        ]
+      ],
+      "retrieved": [
+        [
+          "IND_central_2114",
+          "134"
+        ],
+        [
+          "IND_central_2114",
+          "143"
+        ],
+        [
+          "REG_MCA_mcanotifications540947478gsr357e",
+          "7"
+        ],
+        [
+          "REG_MCA_mcanotifications14120gsr742e",
+          "2"
+        ],
+        [
+          "IND_central_2114",
+          "177"
+        ]
+      ]
+    },
+    {
+      "id": "ca2013_candidate_s139",
+      "rank": null,
+      "expected": [
+        [
+          "IND_central_2114",
+          "139"
+        ]
+      ],
+      "retrieved": [
+        [
+          "REG_MCA_mcaacts6115chapterxauditandauditors",
+          "1"
+        ],
+        [
+          "IND_central_2114",
+          "232"
+        ],
+        [
+          "REG_MCA_mcanotifications14122gsr716e",
+          "4"
+        ],
+        [
+          "IND_central_2114",
+          "141"
+        ],
+        [
+          "REG_MCA_mcanotifications13555gsr128e",
+          "7"
+        ]
+      ]
+    },
+    {
+      "id": "ca2013_candidate_s143",
+      "rank": 1,
+      "expected": [
+        [
+          "IND_central_2114",
+          "143"
+        ]
+      ],
+      "retrieved": [
+        [
+          "IND_central_2114",
+          "143"
+        ],
+        [
+          "IND_central_2114",
+          "145"
+        ],
+        [
+          "IND_central_2114",
+          "206"
+        ],
+        [
+          "REG_MCA_mcanotifications14245gsr37e",
+          "5"
+        ],
+        [
+          "IND_central_2114",
+          "216"
+        ]
+      ]
+    },
+    {
+      "id": "ca2013_candidate_s164",
+      "rank": 1,
+      "expected": [
+        [
+          "IND_central_2114",
+          "164"
+        ]
+      ],
+      "retrieved": [
+        [
+          "IND_central_2114",
+          "164"
+        ],
+        [
+          "IND_central_2114",
+          "143"
+        ],
+        [
+          "REG_MCA_mcanotifications250656358gsr38e",
+          "2"
+        ],
+        [
+          "REG_MCA_mcanotifications14300gsr259e",
+          "3"
+        ],
+        [
+          "REG_MCA_mcanotifications14284gsr249e",
+          "11"
+        ]
+      ]
+    },
+    {
+      "id": "ca2013_candidate_s184",
+      "rank": 1,
+      "expected": [
+        [
+          "IND_central_2114",
+          "184"
+        ],
+        [
+          "IND_central_2114",
+          "189"
+        ]
+      ],
+      "retrieved": [
+        [
+          "IND_central_2114",
+          "184"
+        ],
+        [
+          "IND_central_2114",
+          "189"
+        ],
+        [
+          "REG_MCA_mcanotifications540947478gsr357e",
+          "7"
+        ],
+        [
+          "REG_MCA_mcanotifications14296gsr260e",
+          "6"
+        ],
+        [
+          "IND_central_2114",
+          "177"
+        ]
+      ]
+    }
+  ]
+}
