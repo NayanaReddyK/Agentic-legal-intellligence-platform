@@ -32,6 +32,12 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _instrument_id(title: str) -> str:
+    """Give each Rules instrument a stable identity distinct from the parent Act."""
+    slug = re.sub(r"[^a-z0-9]+", "_", title.casefold()).strip("_")
+    return f"IN_RULES_{slug}"
+
+
 def read_pdf(path: Path) -> tuple[str, int]:
     with fitz.open(path) as pdf:
         pages = [page.get_text("text", sort=True) for page in pdf]
@@ -135,11 +141,16 @@ def run(args: argparse.Namespace) -> None:
     docs: list[str] = []
     metadatas: list[dict] = []
     prefix = f"rules-{args.manifest_source}-{digest[:12]}"
+    instrument_id = _instrument_id(args.title)
     for rule, chunk_no, piece in chunks:
         ids.append(f"{prefix}-r{rule['number']}-{chunk_no}")
         docs.append(f"{args.title}, rule {rule['number']}: {rule['title']}\n{piece}")
         metadatas.append({
-            "act": "Companies Act, 2013",
+            "act": args.title,
+            "act_id": instrument_id,
+            "instrument_id": instrument_id,
+            "parent_act": "The Companies Act, 2013",
+            "provision_type": "rule",
             "year": "2014",
             "section": f"Rule {rule['number']}",
             "title": rule["title"],

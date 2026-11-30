@@ -146,6 +146,20 @@
           "official_url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_22_29_00008_201318_1517807327856&filename=NCARules_Chapter12.pdf&type=rule",
           "local_path": "data/raw/statutes/company_rules/BoardMeetingsRules.pdf",
           "status": "pending_acquisition"
+        },
+        {
+          "title": "Companies (Accounts) Rules, 2014",
+          "official_url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_22_29_00008_201318_1517807327856&filename=OCR27.03.2014.pdf&type=rule",
+          "local_path": "data/raw/statutes/company_rules/AccountsRules.pdf",
+          "status": "pending_acquisition",
+          "note": "Official principal notification; later amendment notifications must be included and checked before treating the ingested text as current."
+        },
+        {
+          "title": "Companies (Audit and Auditors) Rules, 2014",
+          "official_url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_22_29_00008_201318_1517807327856&filename=NCARules_Chapter10.pdf&type=rule",
+          "local_path": "data/raw/statutes/company_rules/AuditAndAuditorsRules.pdf",
+          "status": "pending_acquisition",
+          "note": "Official principal notification; later amendment notifications must be included and checked before treating the ingested text as current."
         }
       ],
       "discovery_implementation_reference": "https://github.com/Vaquill-AI/open-india-law/blob/main/scripts/regulators/mca-scraper.ts",

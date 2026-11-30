@@ -20,7 +20,7 @@ def _tokens(text: str) -> list[str]:
 
 def _provision_key(metadata: dict) -> tuple[str, str, str]:
     return (
-        metadata.get("act_id", metadata.get("act", "")),
+        metadata.get("instrument_id", metadata.get("act_id", metadata.get("act", ""))),
         metadata.get("chapter", ""),
         metadata.get("section", ""),
     )

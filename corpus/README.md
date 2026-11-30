@@ -24,7 +24,7 @@ Remove `--dry-run` to embed and upsert the selected provisions. The importer ver
 
 ## Add an official Companies Rules PDF
 
-The planned rules and verified source links are recorded under `mca_companies_act_rules_2014` in `manifest.json`. Download a PDF from its `official_url` into the matching `local_path` under `data/raw/statutes/company_rules/`. Check its title and date on the PDF itself before indexing; some India Code files are amendment instruments rather than consolidated rules.
+The planned rules and verified source links are recorded under `mca_companies_act_rules_2014` in `manifest.json`. Download a PDF from its `official_url` into the matching `local_path` under `data/raw/statutes/company_rules/`. Check its title and date on the PDF itself before indexing; some India Code files are amendment instruments rather than consolidated rules. Prioritize the rule sets referenced by the current evaluation candidates: Incorporation (Rule 30), Share Capital and Debentures (Rules 4 and 17), Management and Administration (Rule 9 and Forms MGT-4/5/6), Accounts (Rules 3, 5, 6, 8 and 8A), Audit and Auditors (Rules 3, 4 and 11), and Meetings of Board and its Powers (Rule 16). Use the [MCA Rules e-Book](https://www.mca.gov.in/content/mca/global/en/acts-rules/ebooks/rules.html) to export the selected instruments. Where only a principal notification or amendment is available, label it as such and do not mark it current. The ingestion metadata scopes each rule to an `instrument_id`; candidate rule references use the same ID convention.
 
 Preview extraction and rule-level chunking first:
 
@@ -33,6 +33,8 @@ python -m app.rag.ingest_rules_pdf --title "Companies (Meetings of Board and its
 ```
 
 After checking the detected rules and titles, omit `--dry-run` to upsert into the `statutes` Chroma collection. Each chunk keeps the source title, official URL, local file path, PDF SHA-256, and attribution metadata. The file itself and Chroma database stay local and should not be committed.
+
+Rules use an instrument-specific `act_id`/`instrument_id`, while `parent_act` points to the Companies Act, 2013. This keeps (for example) Rule 3 of the Accounts Rules distinct from Rule 3 of the Audit and Auditors Rules during result deduplication. The metadata still marks `currentness_verified` as false; do not treat a principal notification or amendment fragment as a complete current Rules text.
 
 The importer currently requires a searchable PDF text layer and recognizable numbered rule headings. If the source is a scan, OCR it first and review extraction quality before ingestion. Rule numbering can be ambiguous in poorly structured PDFs, so inspect the dry-run output before writing vectors.
 
