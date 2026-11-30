@@ -11,6 +11,7 @@ type Citation = {
   id: string; act: string; year?: string | number | null; section: string;
   title: string; text: string; source_url?: string; mirror_url?: string;
   source_publisher?: string; distance?: number | null;
+  source_warning?: string;
   quoted_passage?: string; quote_verified?: boolean;
 };
 type ResearchResult = {
@@ -129,7 +130,7 @@ function App() {
               <div className="hero-icon"><Gavel size={23} /></div>
               <h1>Legal research,<br /><em>with its sources.</em></h1>
               <p className="hero-subtitle">Ask a question. Get an answer grounded in the law,<br className="desktop-break" /> with the provisions behind it.</p>
-              {corpus && <div className="corpus-coverage"><strong>{corpus.indexed_records.toLocaleString()} legal text chunks in the searchable collection</strong>{Boolean(corpus.historical_records) && <span>{corpus.historical_records?.toLocaleString()} Vaquill regulatory-history chunks are stored separately and are not searched as current Rules.</span>}</div>}
+              {corpus && <div className="corpus-coverage"><strong>{corpus.indexed_records.toLocaleString()} legal text chunks in the searchable collection</strong>{Boolean(corpus.historical_records) && <span>{corpus.historical_records?.toLocaleString()} Vaquill MCA notification/amendment fragments are searched for Rules-related questions; they are not consolidated current Rules.</span>}</div>}
 
               <form className="question-card" onSubmit={(event) => submit(event)}>
                 <label htmlFor="legal-question">What would you like to research?</label>
@@ -174,7 +175,7 @@ function App() {
                       <div className="source-main"><div className="source-kind">{source.act}{source.year ? ` · ${source.year}` : ""}</div><h3>{source.title || `Section ${source.section}`}</h3><div className="source-meta"><span>Section {source.section}</span>{source.source_publisher && <><b>·</b><span>{source.source_publisher}</span></>}</div></div>
                       <div className="source-relevance"><span>{source.quote_verified ? "QUOTE CHECKED" : "RETRIEVED"}</span><ChevronDown size={16} className={expanded ? "rotate" : ""} /></div>
                     </button>
-                    {expanded && <div className="source-detail">{source.quoted_passage && <><div className="source-text-label">QUOTE VERIFIED AGAINST THIS SOURCE</div><blockquote className="verified-quote">“{source.quoted_passage}”</blockquote></>}<div className="source-text-label">FULL SOURCE TEXT <span>{source.id}</span></div><blockquote>{source.text}</blockquote><div className="source-links">{source.source_url ? <a href={source.source_url} target="_blank" rel="noreferrer">Official source <ExternalLink size={13} /></a> : source.mirror_url ? <a href={source.mirror_url} target="_blank" rel="noreferrer">Dataset mirror <ExternalLink size={13} /></a> : <span className="no-link">No publisher URL in indexed metadata</span>}<span className="source-id">Source ID: {source.id}</span></div></div>}
+                    {expanded && <div className="source-detail">{source.source_warning && <div className="answer-limitation">{source.source_warning}</div>}{source.quoted_passage && <><div className="source-text-label">QUOTE VERIFIED AGAINST THIS SOURCE</div><blockquote className="verified-quote">“{source.quoted_passage}”</blockquote></>}<div className="source-text-label">FULL SOURCE TEXT <span>{source.id}</span></div><blockquote>{source.text}</blockquote><div className="source-links">{source.source_url ? <a href={source.source_url} target="_blank" rel="noreferrer">Official source <ExternalLink size={13} /></a> : source.mirror_url ? <a href={source.mirror_url} target="_blank" rel="noreferrer">Dataset mirror <ExternalLink size={13} /></a> : <span className="no-link">No publisher URL in indexed metadata</span>}<span className="source-id">Source ID: {source.id}</span></div></div>}
                   </article>;
                 })}</div> : <div className="no-sources"><BookOpen size={18} /><span>No provisions were cited. Try a more specific question or check the corpus coverage.</span></div>}
               </div>

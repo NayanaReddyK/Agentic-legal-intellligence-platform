@@ -56,6 +56,8 @@ if workspace == "Legal research":
                 for source in result.get("citations", []):
                     label = f"{source['act']} {source['year']} — section/rule {source['section']}: {source['title']}"
                     with st.expander(label):
+                        if source.get("source_warning"):
+                            st.warning(source["source_warning"])
                         st.text(source["text"])
                         publisher = source.get("source_publisher")
                         if publisher:

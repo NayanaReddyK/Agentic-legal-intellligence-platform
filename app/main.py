@@ -49,6 +49,7 @@ class Citation(BaseModel):
     source_url: str = ""
     mirror_url: str = ""
     source_publisher: str = ""
+    source_warning: str = ""
     distance: float | None = None
 
 
