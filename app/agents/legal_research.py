@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+import chromadb
 from app.core.cache import cached_ask
 from app.core.jsonutil import extract_json
 from app.rag.citation_checks import quote_occurs_in_source
@@ -29,7 +30,25 @@ def corpus_inventory() -> dict[str, Any]:
         str(meta.get("act") or "Unlabelled instrument")
         for meta in metadatas if isinstance(meta, dict)
     })
-    return {"indexed_records": len(records.get("ids") or []), "instruments": instruments}
+    history_records = 0
+    try:
+        history = chromadb.PersistentClient(path="chroma_db").get_collection(
+            "mca_regulatory_history"
+        )
+        history_records = history.count()
+    except Exception:
+        # The separate history collection is optional and must not make the
+        # primary legal research endpoint unavailable.
+        pass
+    return {
+        "indexed_records": len(records.get("ids") or []),
+        "instruments": instruments,
+        "historical_records": history_records,
+        "historical_collection_note": (
+            "Vaquill MCA notification/amendment fragments are stored separately "
+            "and are not searched as current Rules."
+        ),
+    }
 
 
 def answer_legal_question(question: str, *, k: int = 5) -> dict[str, Any]:
@@ -40,6 +59,11 @@ def answer_legal_question(question: str, *, k: int = 5) -> dict[str, Any]:
     if k < 1 or k > 10:
         raise ValueError("k must be between 1 and 10.")
 
+    workflow = [{
+        "name": "Scope",
+        "status": "complete",
+        "detail": "This request is answered only from the locally indexed corpus.",
+    }]
     hits = search(question, k=k, mode="dense")
     sources = []
     for idx, hit in enumerate(hits, start=1):
@@ -64,7 +88,30 @@ def answer_legal_question(question: str, *, k: int = 5) -> dict[str, Any]:
             "limitation": "No answer was generated because no evidence was retrieved.",
             "citations": [],
             "abstained": True,
+            "workflow": workflow + [
+                {
+                    "name": "Retrieve",
+                    "status": "complete",
+                    "detail": "Dense BGE search returned no source passages.",
+                },
+                {
+                    "name": "Synthesize",
+                    "status": "skipped",
+                    "detail": "No answer was generated without retrieved evidence.",
+                },
+                {
+                    "name": "Verify citations",
+                    "status": "skipped",
+                    "detail": "There were no citations to check.",
+                },
+            ],
         }
+
+    workflow.append({
+        "name": "Retrieve",
+        "status": "complete",
+        "detail": f"Dense BGE search returned {len(sources)} passages (requested up to {k}).",
+    })
 
     evidence = "\n\n".join(
         f"[{s['id']}] {s['act']} {s['year']} section {s['section']} — {s['title']}\n{s['text']}"
@@ -112,6 +159,26 @@ paraphrase inside a quotation. Mention uncertainty or missing context in limitat
     if invalid_quote_count:
         warning = f"{invalid_quote_count} citation quotation(s) failed the source-text check and were removed."
         limitation = f"{limitation} {warning}".strip()
+    workflow.extend([
+        {
+            "name": "Synthesize",
+            "status": "complete",
+            "detail": "The answer was generated with retrieved passages as its permitted evidence.",
+        },
+        {
+            "name": "Verify citations",
+            "status": "complete" if citations and not invalid_quote_count else "attention",
+            "detail": (
+                f"Verified exact quotes for {len(citations)} cited source(s)."
+                if citations and not invalid_quote_count
+                else (
+                    f"No verified citation was retained; {invalid_quote_count} proposed quote(s) failed the exact-text check."
+                    if invalid_quote_count
+                    else "The model did not cite a source, so no quote could be checked."
+                )
+            ),
+        },
+    ])
     return {
         "question": question,
         "answer": answer,
@@ -122,4 +189,5 @@ paraphrase inside a quotation. Mention uncertainty or missing context in limitat
             "partial" if citations else "none_verified"
         ),
         "retrieved_count": len(sources),
+        "workflow": workflow,
     }

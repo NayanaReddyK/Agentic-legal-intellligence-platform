@@ -15,9 +15,13 @@ type Citation = {
 };
 type ResearchResult = {
   question: string; answer: string; limitation: string; citations: Citation[];
-  abstained: boolean; retrieved_count: number;
+  abstained: boolean; retrieved_count: number; workflow: WorkflowStep[];
 };
-type Corpus = { indexed_records: number; instruments: string[] };
+type WorkflowStep = { name: string; status: string; detail: string };
+type Corpus = {
+  indexed_records: number; instruments: string[]; historical_records?: number;
+  historical_collection_note?: string;
+};
 
 const examples = [
   "What duties does the Companies Act place on directors?",
@@ -125,6 +129,7 @@ function App() {
               <div className="hero-icon"><Gavel size={23} /></div>
               <h1>Legal research,<br /><em>with its sources.</em></h1>
               <p className="hero-subtitle">Ask a question. Get an answer grounded in the law,<br className="desktop-break" /> with the provisions behind it.</p>
+              {corpus && <div className="corpus-coverage"><strong>{corpus.indexed_records.toLocaleString()} legal text chunks in the searchable collection</strong>{Boolean(corpus.historical_records) && <span>{corpus.historical_records?.toLocaleString()} Vaquill regulatory-history chunks are stored separately and are not searched as current Rules.</span>}</div>}
 
               <form className="question-card" onSubmit={(event) => submit(event)}>
                 <label htmlFor="legal-question">What would you like to research?</label>
@@ -149,6 +154,16 @@ function App() {
                 {result.abstained && <div className="limitation-alert"><ShieldCheck size={17} /><span>No source was cited for this response. The available corpus may not contain enough evidence to answer.</span></div>}
                 {result.limitation && <p className="answer-limitation">{result.limitation}</p>}
               </div>
+              <section className="workflow-panel" aria-labelledby="workflow-heading">
+                <div className="workflow-heading"><div><span className="section-overline">PROCESS TRACE</span><h2 id="workflow-heading">What the system did</h2></div><span>For this response</span></div>
+                <ol className="workflow-list">{result.workflow.map((step, index) => (
+                  <li className="workflow-step" key={`${step.name}-${index}`}>
+                    <span className={`workflow-status status-${step.status}`} aria-hidden="true">{step.status === "complete" ? "✓" : step.status === "skipped" ? "–" : "!"}</span>
+                    <div><strong>{step.name}</strong><p>{step.detail}</p></div>
+                    <span className={`workflow-state state-${step.status}`}>{step.status === "attention" ? "CHECK" : step.status.toUpperCase()}</span>
+                  </li>
+                ))}</ol>
+              </section>
               <div className="source-section">
                 <div className="source-heading"><div><span className="section-overline">EVIDENCE</span><h2>Sources used <span>{result.citations.length}</span></h2></div><div className="sort-button">Retrieved for this question</div></div>
                 {result.citations.length ? <div className="source-list">{result.citations.map((source) => {

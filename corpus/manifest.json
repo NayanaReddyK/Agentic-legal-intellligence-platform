@@ -68,6 +68,15 @@
         "companies_act_referenced_count": 5142,
         "companies_act_referenced_source_url_count": 0
       },
+      "local_index": {
+        "collection": "mca_regulatory_history",
+        "indexed_chunks": 3584,
+        "source_filter": "acts_referenced contains 'Companies Act, 2013'",
+        "dry_run_matching_source_rows": 4129,
+        "dry_run_rows_without_section_number": 564,
+        "complete": false,
+        "indexed_at": "2026-12-01"
+      },
       "last_local_file_verified": "2026-11-29",
       "ingestion_status": "not_authoritative_for_current_rules",
       "limitations": [

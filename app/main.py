@@ -52,6 +52,12 @@ class Citation(BaseModel):
     distance: float | None = None
 
 
+class WorkflowStep(BaseModel):
+    name: str
+    status: str
+    detail: str
+
+
 class ResearchResponse(BaseModel):
     question: str
     answer: str
@@ -60,6 +66,7 @@ class ResearchResponse(BaseModel):
     abstained: bool
     citation_quote_check: str = "none_verified"
     retrieved_count: int = 0
+    workflow: list[WorkflowStep] = Field(default_factory=list)
 
 
 @app.get("/api/health")

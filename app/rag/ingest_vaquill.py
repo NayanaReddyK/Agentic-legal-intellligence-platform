@@ -52,14 +52,21 @@ def _value(row: dict[str, Any], column: str | None, default: str = "") -> str:
 def _manifest_metadata(source: dict[str, Any] | None) -> dict[str, str]:
     if source is None:
         return {}
-    return {
+    metadata = {
         "corpus_source_id": str(source.get("id", "")),
         "corpus_snapshot": str(source.get("dataset_release_claim", "")),
         "corpus_release_verified": str(bool(source.get("dataset_release_verified", False))).lower(),
         "corpus_license": str(source.get("license", "")),
         "corpus_attribution": str(source.get("required_attribution", "")),
         "corpus_primary_url": str(source.get("primary_source_url", "")),
+        "corpus_currentness_verified": "false",
     }
+    if source.get("ingestion_status") == "not_authoritative_for_current_rules":
+        metadata["corpus_usage_warning"] = (
+            "This source contains regulatory notifications/amendment fragments, not a "
+            "consolidated current Rules text. Do not cite it as the current rule."
+        )
+    return metadata
 
 
 def _chunks(text: str, limit: int = MAX_CHARS) -> list[str]:
@@ -269,9 +276,10 @@ def ingest(
     pending_ids: list[str] = []
     pending_docs: list[str] = []
     pending_metas: list[dict[str, str]] = []
+    skipped_existing = 0
 
     def flush() -> None:
-        nonlocal model, collection, pending_ids, pending_docs, pending_metas
+        nonlocal model, collection, pending_ids, pending_docs, pending_metas, skipped_existing
         if not pending_docs or dry_run:
             pending_ids, pending_docs, pending_metas = [], [], []
             return
@@ -282,16 +290,27 @@ def ingest(
             collection = client.get_or_create_collection(
                 collection_name, metadata={"hnsw:space": "cosine"}
             )
+        existing_ids = set(collection.get(ids=pending_ids, include=[]) ["ids"])
+        new_rows = [
+            (record_id, document, metadata)
+            for record_id, document, metadata in zip(pending_ids, pending_docs, pending_metas)
+            if record_id not in existing_ids
+        ]
+        skipped_existing += len(pending_ids) - len(new_rows)
+        if not new_rows:
+            pending_ids, pending_docs, pending_metas = [], [], []
+            return
+        new_ids, new_docs, new_metas = map(list, zip(*new_rows))
         vectors = model.encode(
-            pending_docs,
+            new_docs,
             batch_size=32,
             normalize_embeddings=True,
-            show_progress_bar=False,
+            show_progress_bar=True,
         )
         collection.upsert(
-            ids=pending_ids,
-            documents=pending_docs,
-            metadatas=pending_metas,
+            ids=new_ids,
+            documents=new_docs,
+            metadatas=new_metas,
             embeddings=vectors.tolist(),
         )
         pending_ids, pending_docs, pending_metas = [], [], []
@@ -383,7 +402,10 @@ def ingest(
         )
     else:
         size = collection.count() if collection is not None else 0
-        print(f"Upserted {count} chunks into {collection_name}. Collection size: {size}")
+        print(
+            f"Processed {count} chunks into {collection_name}; "
+            f"skipped {skipped_existing} stable IDs already present. Collection size: {size}"
+        )
     if skipped_obsolete:
         print(f"Skipped {skipped_obsolete} provisions marked repealed, spent, or superseded.")
     if skipped_missing_section:
