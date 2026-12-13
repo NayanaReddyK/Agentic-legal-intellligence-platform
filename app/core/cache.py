@@ -11,5 +11,6 @@ def cached_ask(prompt: str, system: str = "", max_tokens: int = 2048, model: str
     if os.path.exists(path):
         return json.load(open(path, encoding="utf-8"))["reply"]
     reply = llm.ask(prompt, system=system, max_tokens=max_tokens, model=model)
-    json.dump({"reply": reply}, open(path, "w", encoding="utf-8"))
+    if reply and reply.strip():           # an empty reply is a failure; caching it would make it permanent
+        json.dump({"reply": reply}, open(path, "w", encoding="utf-8"))
     return reply

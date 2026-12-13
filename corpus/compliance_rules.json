@@ -1,0 +1,374 @@
+{
+  "schema_version": 1,
+  "domain": "Indian corporate law — company-law compliance and commercial agreements",
+  "disclaimer": "Starter rule library for legal screening. Does not certify compliance; thresholds and wording must be confirmed by a qualified Indian corporate lawyer.",
+  "rules": [
+    {
+      "rule_id": "CORP-AUTH-01",
+      "name": "Signatory authority and designation evidenced",
+      "category": "Authority and approvals",
+      "source": {
+        "type": "statute_and_policy",
+        "ref": "Companies Act, 2013 s.21 & s.179; Corporate Delegation of Authority",
+        "version": "2026-12"
+      },
+      "applies_if": {
+        "all": [
+          { "fact": "has_company_party", "eq": true }
+        ]
+      },
+      "check": {
+        "type": "hybrid",
+        "deterministic": "has_signatory_designation",
+        "model_question": "Does the agreement state the name and designation/capacity (e.g., Director, Authorised Signatory) or board/delegation authority under which each corporate party executes it?"
+      },
+      "severity": "medium",
+      "owner": "Company Secretary / Legal",
+      "remediation": "Record the signatory's full name, designation, and attach or reference the enabling Board Resolution / Power of Attorney.",
+      "effective_from": "2026-01-01",
+      "reviewed_by": "pending_lawyer_review"
+    },
+    {
+      "rule_id": "CORP-AUTH-02",
+      "name": "Board or shareholder approval referenced for material corporate commitments",
+      "category": "Authority and approvals",
+      "source": {
+        "type": "statute",
+        "ref": "Companies Act, 2013 s.179 & s.180",
+        "version": "2026-12"
+      },
+      "applies_if": {
+        "all": [
+          { "fact": "has_company_party", "eq": true },
+          { "fact": "has_material_financial_commitment", "eq": true }
+        ]
+      },
+      "check": {
+        "type": "model",
+        "model_question": "Does the document evidence or represent that requisite corporate approvals (Board resolution / shareholder special resolution under s.180 where applicable) have been obtained?"
+      },
+      "severity": "high",
+      "owner": "Company Secretary / Legal",
+      "remediation": "Verify Board / shareholder approval thresholds under Companies Act s.179/s.180 and add a representation or attach the certified true copy of the resolution.",
+      "effective_from": "2026-01-01",
+      "reviewed_by": "pending_lawyer_review"
+    },
+    {
+      "rule_id": "CORP-AUTH-03",
+      "name": "Loans, guarantees, security, or investments compliance (s.186)",
+      "category": "Authority and approvals",
+      "source": {
+        "type": "statute",
+        "ref": "Companies Act, 2013 s.185 & s.186",
+        "version": "2026-12"
+      },
+      "applies_if": {
+        "all": [
+          { "fact": "has_company_party", "eq": true },
+          { "fact": "involves_loan_guarantee_or_investment", "eq": true }
+        ]
+      },
+      "check": {
+        "type": "model",
+        "model_question": "Does the document address compliance with Companies Act s.185/s.186 (board/special resolution, statutory limits, interest rate/disclosure) for the loan, guarantee, security, or investment?"
+      },
+      "severity": "high",
+      "owner": "Company Secretary / CFO",
+      "remediation": "Confirm s.185/s.186 eligibility, pass unanimous Board / special resolution if required, and update Register MBP-2.",
+      "effective_from": "2026-01-01",
+      "reviewed_by": "pending_lawyer_review"
+    },
+    {
+      "rule_id": "CORP-RPT-01",
+      "name": "Related-party transaction approval and arm's-length check (s.188)",
+      "category": "Related-party and director dealings",
+      "source": {
+        "type": "statute",
+        "ref": "Companies Act, 2013 s.188 & Companies (Meetings of Board and its Powers) Rules, 2014 r.15",
+        "version": "2026-12"
+      },
+      "applies_if": {
+        "all": [
+          { "fact": "has_company_party", "eq": true },
+          { "fact": "possible_related_party", "eq": true }
+        ]
+      },
+      "check": {
+        "type": "model",
+        "model_question": "Does the agreement state whether the transaction is in the ordinary course of business and on an arm's-length basis, or reference Audit Committee / Board / shareholder approval under s.188?"
+      },
+      "severity": "high",
+      "owner": "Company Secretary / Audit Committee",
+      "remediation": "Obtain Audit Committee / Board approval (and shareholder approval if Rule 15 thresholds are crossed), document arm's-length pricing, and record in Register MBP-4.",
+      "effective_from": "2026-01-01",
+      "reviewed_by": "pending_lawyer_review"
+    },
+    {
+      "rule_id": "CORP-RPT-02",
+      "name": "Director interest disclosure and abstention check (s.184)",
+      "category": "Related-party and director dealings",
+      "source": {
+        "type": "statute",
+        "ref": "Companies Act, 2013 s.184",
+        "version": "2026-12"
+      },
+      "applies_if": {
+        "all": [
+          { "fact": "has_company_party", "eq": true },
+          { "fact": "possible_related_party", "eq": true }
+        ]
+      },
+      "check": {
+        "type": "model",
+        "model_question": "Is there any disclosure of director interest or confirmation that interested directors did not participate in approving the arrangement?"
+      },
+      "severity": "medium",
+      "owner": "Company Secretary",
+      "remediation": "Confirm Form MBP-1 disclosures are on file and interested directors recuse themselves from the Board vote under s.184(2).",
+      "effective_from": "2026-01-01",
+      "reviewed_by": "pending_lawyer_review"
+    },
+    {
+      "rule_id": "CORP-XB-01",
+      "name": "Cross-border / FEMA payment and reporting compliance",
+      "category": "Cross-border",
+      "source": {
+        "type": "statute",
+        "ref": "Foreign Exchange Management Act, 1999 (FEMA) & RBI Master Directions",
+        "version": "2026-12"
+      },
+      "applies_if": {
+        "all": [
+          { "fact": "has_foreign_party", "eq": true }
+        ]
+      },
+      "check": {
+        "type": "model",
+        "model_question": "Does the agreement address foreign exchange / FEMA compliance, permitted currency/remittance mechanics, or regulatory reporting for the cross-border party?"
+      },
+      "severity": "high",
+      "owner": "Finance / Legal",
+      "remediation": "Review transaction under FEMA current/capital account rules, confirm AD Bank documentation (e.g. Form 15CA/15CB, FC-GPR/FC-TRS if equity), and add a compliance covenant.",
+      "effective_from": "2026-01-01",
+      "reviewed_by": "pending_lawyer_review"
+    },
+    {
+      "rule_id": "CORP-XB-02",
+      "name": "Cross-border withholding tax (TDS) and gross-up clarity",
+      "category": "Cross-border",
+      "source": {
+        "type": "statute_and_policy",
+        "ref": "Income-tax Act, 1961 s.195; Corporate Tax Policy",
+        "version": "2026-12"
+      },
+      "applies_if": {
+        "all": [
+          { "fact": "has_foreign_party", "eq": true }
+        ]
+      },
+      "check": {
+        "type": "model",
+        "model_question": "Does the payment/tax clause clearly specify who bears withholding taxes (TDS under s.195 / DTAA documentation) and whether payments are subject to gross-up?"
+      },
+      "severity": "medium",
+      "owner": "Tax / Finance",
+      "remediation": "Add explicit withholding-tax, Tax Residency Certificate (TRC) / Form 10F, and no-gross-up (or agreed allocation) language.",
+      "effective_from": "2026-01-01",
+      "reviewed_by": "pending_lawyer_review"
+    },
+    {
+      "rule_id": "CORP-EXEC-01",
+      "name": "Execution or effective date is stated",
+      "category": "Execution formalities",
+      "source": {
+        "type": "internal_policy",
+        "ref": "Commercial Contracting Standards",
+        "version": "2026-12"
+      },
+      "applies_if": {
+        "all": [
+          { "fact": "is_agreement", "eq": true }
+        ]
+      },
+      "check": {
+        "type": "deterministic",
+        "deterministic": "has_effective_or_agreement_date"
+      },
+      "severity": "medium",
+      "owner": "Legal",
+      "remediation": "Insert an explicit execution date or Effective Date before signing.",
+      "effective_from": "2026-01-01",
+      "reviewed_by": "pending_lawyer_review"
+    },
+    {
+      "rule_id": "CORP-EXEC-02",
+      "name": "Stamp duty allocation and execution formality",
+      "category": "Execution formalities",
+      "source": {
+        "type": "statute",
+        "ref": "Indian Stamp Act, 1899 (and applicable State Stamp Act)",
+        "version": "2026-12"
+      },
+      "applies_if": {
+        "all": [
+          { "fact": "is_agreement", "eq": true },
+          { "fact": "governing_law_india", "eq": true }
+        ]
+      },
+      "check": {
+        "type": "hybrid",
+        "deterministic": "mentions_stamp_duty",
+        "model_question": "Does the agreement specify stamp duty payment responsibility or execution formalities in India?"
+      },
+      "severity": "low",
+      "owner": "Legal / Operations",
+      "remediation": "Confirm applicable state stamp duty before execution (e-stamping/franking) and clarify which party bears stamp duty.",
+      "effective_from": "2026-01-01",
+      "reviewed_by": "pending_lawyer_review"
+    },
+    {
+      "rule_id": "CORP-EXEC-03",
+      "name": "Signature block and witness/counterparts formality",
+      "category": "Execution formalities",
+      "source": {
+        "type": "internal_policy",
+        "ref": "Commercial Contracting Standards",
+        "version": "2026-12"
+      },
+      "applies_if": {
+        "all": [
+          { "fact": "is_agreement", "eq": true }
+        ]
+      },
+      "check": {
+        "type": "deterministic",
+        "deterministic": "has_signature_block"
+      },
+      "severity": "low",
+      "owner": "Legal",
+      "remediation": "Include a complete signature block for all parties (and witness lines where required by statute/deed format).",
+      "effective_from": "2026-01-01",
+      "reviewed_by": "pending_lawyer_review"
+    },
+    {
+      "rule_id": "CORP-DPDP-01",
+      "name": "Personal data processing & DPDP Act, 2023 obligations",
+      "category": "Data protection",
+      "source": {
+        "type": "statute",
+        "ref": "Digital Personal Data Protection Act, 2023 s.8",
+        "version": "2026-12"
+      },
+      "applies_if": {
+        "all": [
+          { "fact": "involves_personal_data", "eq": true }
+        ]
+      },
+      "check": {
+        "type": "model",
+        "model_question": "Does the agreement define Data Fiduciary / Data Processor roles, purpose limitation, and lawful processing obligations aligned with India's DPDP Act, 2023?"
+      },
+      "severity": "high",
+      "owner": "Data Protection / Legal",
+      "remediation": "Add a Data Processing Addendum (DPA) or DPDP clause defining controller/processor duties, purpose limitation, retention, and sub-processor controls.",
+      "effective_from": "2026-01-01",
+      "reviewed_by": "pending_lawyer_review"
+    },
+    {
+      "rule_id": "CORP-DPDP-02",
+      "name": "Personal data breach notification and security safeguards",
+      "category": "Data protection",
+      "source": {
+        "type": "statute",
+        "ref": "Digital Personal Data Protection Act, 2023 s.8(5)-s.8(6)",
+        "version": "2026-12"
+      },
+      "applies_if": {
+        "all": [
+          { "fact": "involves_personal_data", "eq": true }
+        ]
+      },
+      "check": {
+        "type": "model",
+        "model_question": "Does the agreement require reasonable security safeguards and prompt personal data breach notification?"
+      },
+      "severity": "medium",
+      "owner": "InfoSec / Legal",
+      "remediation": "Require technical/organisational security safeguards and a defined breach-notification SLA (e.g., 24-48 hours).",
+      "effective_from": "2026-01-01",
+      "reviewed_by": "pending_lawyer_review"
+    },
+    {
+      "rule_id": "CORP-POL-01",
+      "name": "Governing law and dispute resolution / seat specified",
+      "category": "Contract policy",
+      "source": {
+        "type": "internal_policy",
+        "ref": "Corporate Contract Policy",
+        "version": "2026-12"
+      },
+      "applies_if": {
+        "all": [
+          { "fact": "is_agreement", "eq": true }
+        ]
+      },
+      "check": {
+        "type": "deterministic",
+        "deterministic": "has_governing_law_and_forum"
+      },
+      "severity": "medium",
+      "owner": "Legal",
+      "remediation": "Specify Indian governing law and an exclusive court jurisdiction or arbitral seat.",
+      "effective_from": "2026-01-01",
+      "reviewed_by": "pending_lawyer_review"
+    },
+    {
+      "rule_id": "CORP-POL-02",
+      "name": "Confidentiality obligation and survival included",
+      "category": "Contract policy",
+      "source": {
+        "type": "internal_policy",
+        "ref": "Corporate Contract Policy",
+        "version": "2026-12"
+      },
+      "applies_if": {
+        "all": [
+          { "fact": "is_agreement", "eq": true }
+        ]
+      },
+      "check": {
+        "type": "deterministic",
+        "deterministic": "has_confidentiality_clause"
+      },
+      "severity": "medium",
+      "owner": "Legal",
+      "remediation": "Add mutual or appropriate confidentiality obligations with standard exclusions and a defined survival period.",
+      "effective_from": "2026-01-01",
+      "reviewed_by": "pending_lawyer_review"
+    },
+    {
+      "rule_id": "CORP-POL-03",
+      "name": "Limitation of liability cap present",
+      "category": "Contract policy",
+      "source": {
+        "type": "internal_policy",
+        "ref": "Corporate Contract Policy",
+        "version": "2026-12"
+      },
+      "applies_if": {
+        "all": [
+          { "fact": "is_agreement", "eq": true }
+        ]
+      },
+      "check": {
+        "type": "model",
+        "model_question": "Does the agreement include a monetary cap on liability or clearly bound each party's financial exposure?"
+      },
+      "severity": "high",
+      "owner": "Legal / Commercial",
+      "remediation": "Insert a limitation of liability clause capping direct damages (e.g., 12 months' fees) and excluding indirect/consequential loss.",
+      "effective_from": "2026-01-01",
+      "reviewed_by": "pending_lawyer_review"
+    }
+  ]
+}

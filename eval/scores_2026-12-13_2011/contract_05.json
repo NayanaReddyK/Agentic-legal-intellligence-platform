@@ -1,0 +1,358 @@
+{
+  "contract": "contract_05",
+  "seconds": 88.4,
+  "groq_calls": 8,
+  "steps": [
+    "document_intelligence",
+    "risk_analysis",
+    "legal_research",
+    "evidence_validator",
+    "citation_verifier",
+    "report_generator"
+  ],
+  "clause_types": {
+    "C1": "other",
+    "C2": "payment",
+    "C3": "termination",
+    "C4": "penalty_liquidated_damages",
+    "C5": "non_compete",
+    "C6": "non_compete",
+    "C7": "indemnity",
+    "C8": "arbitration",
+    "C9": "general_boilerplate"
+  },
+  "risk_flags": [
+    {
+      "clause_id": "C3",
+      "flagged": true,
+      "severity": "high",
+      "reason": "Unilateral termination right for Supplier, no termination option for Distributor, auto\u2011renewal with 12\u2011month notice"
+    },
+    {
+      "clause_id": "C4",
+      "flagged": true,
+      "severity": "high",
+      "reason": "Fixed liquidated damages Rs10,00,000 per quarter, likely excessive and not tied to actual loss"
+    },
+    {
+      "clause_id": "C5",
+      "flagged": true,
+      "severity": "medium",
+      "reason": "Geographic non\u2011compete in Karnataka; check reasonableness and enforceability"
+    },
+    {
+      "clause_id": "C6",
+      "flagged": true,
+      "severity": "high",
+      "reason": "Nationwide 2\u2011year post\u2011termination non\u2011compete, broad restriction"
+    },
+    {
+      "clause_id": "C7",
+      "flagged": false,
+      "severity": "none",
+      "reason": "Balanced indemnity with a clear cap per contract year"
+    },
+    {
+      "clause_id": "C8",
+      "flagged": false,
+      "severity": "none",
+      "reason": "Standard arbitration clause with clear seat, language, and appointment procedure"
+    }
+  ],
+  "raw_findings": [
+    {
+      "clause_id": "C3",
+      "type": "termination",
+      "has_issue": true,
+      "status": null,
+      "severity": "high",
+      "issue": "Unilateral termination rights for Supplier",
+      "research_skipped": false,
+      "supporting_quote": "",
+      "citations": [],
+      "evidence": {
+        "The Companies Act, 2013 s.378ZN": "have been continued or commenced by or against any erstwhile company before the amalgamation, merger or division, may be continued or commenced by, or against, the concerned resulting company, or merged company, as the case may be.\n\n( _15_ ) The Registrar shall strike off the names of every Producer Company deemed to have been dissolved under sub-sections ( _11_ ) to ( _14_ ).",
+        "The Companies Act, 2013 s.340": "( _2_ ) An application under sub-section ( _1_ ) shall be made within five years from the date of the winding up order, or of the first appointment of the Company Liquidator in the winding up, or of the misapplication, retainer, misfeasance or breach of trust, as the case may be, whichever is longer.",
+        "The Companies Act, 2013 s.248": "he shall send a notice to the company and all the directors of the company, of his intention to remove the name of the company from the register of companies and requesting them to send their representations along with copies of the relevant documents, if any, within a period of thirty days from the date of the notice.\n\n> 1. Subs. by Notification No. S.O. 3400(E), s. 2 for certain words (w.e.f. 23-10-2017)."
+      },
+      "redraft": null,
+      "citation_verifier": null
+    },
+    {
+      "clause_id": "C4",
+      "type": "penalty_liquidated_damages",
+      "has_issue": true,
+      "status": null,
+      "severity": "high",
+      "issue": "Excessive liquidated damages clause",
+      "research_skipped": false,
+      "supporting_quote": "reasonable compensation not exceeding the amount so named or, as the case may be, the penalty stipulated for",
+      "citations": [
+        {
+          "act": "Indian Contract Act",
+          "section": "74",
+          "title": "Compensation for breach of contract where penalty stipulated for",
+          "ref": "Indian Contract Act s.74"
+        }
+      ],
+      "evidence": {
+        "Indian Contract Act s.74": "Indian Contract Act 1872, section 74: Compensation for breach of contract where penalty stipulated for\n74. Compensation for breach of contract where penalty stipulated for.\u20141[When a contract has\nbeen broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the\ncontract contains any other stipulation by way of penalty, the party complaining of the breach is entitled,\nwhether or not actual damage or loss is proved to have been caused thereby, to receive from the party who\nhas broken the contract reasonable compensation not exceeding the amount so named or, as the case may be, the penalty stipulated for.       \n   Explanation.\u2014A stipulation for increased interest from the date of default may be a stipulation by\nway of penalty.]\n   Exception.\u2014When any person enters into any bail-bond, recognizance or other instrument of the\nsame nature, or, under the provisions of any law, or under the orders of the 2[Central Government] or of\nany 3[State Government], gives any bond for the performance of any public duty or act in which the\npublic are interested, he shall be liable, upon breach of the condition of any such instrument, to pay the\nwhole sum mention",
+        "The Companies Act, 2013 s.171": "> **1** \u2014 **[172. Penalty.** If a company is in default in complying with any of the provisions of this Chapter and for which no specific penalty or punishment is provided therein, the company and every officer of the company who is in default shall be liable to a penalty of fifty thousand rupees, and in case of continuing failure, with a further penalty of five hundred rupees for each day during which such failure continues, subject to a maximum of three lakh rupees in case of a company and one lakh rupees in case of an officer who is in default.]\n\n> 1. Subs. by Act 29 of 2020, s. 35, for section 35 (w.e.f. 21-12-2020)."
+      },
+      "redraft": null,
+      "citation_verifier": null
+    },
+    {
+      "clause_id": "C5",
+      "type": "non_compete",
+      "has_issue": true,
+      "status": null,
+      "severity": "high",
+      "issue": "Restraint of trade clause",
+      "research_skipped": false,
+      "supporting_quote": "Every agreement by which any one is restrained from exercising a lawful profession, trade or business of any kind, is to that extent void.",
+      "citations": [
+        {
+          "act": "Indian Contract Act",
+          "section": "27",
+          "title": "Agreement in restraint of trade, void",
+          "ref": "Indian Contract Act s.27"
+        }
+      ],
+      "evidence": {
+        "Indian Contract Act s.27": "Indian Contract Act 1872, section 27: Agreement in restraint of trade, void\n27. Agreement in restraint of trade, void.\u2014Every agreement by which any one is restrained from\nexercising a lawful profession, trade or business of any kind, is to that extent void.\n    Exception 1.\u2014Saving of agreement not to carry on business of which good-will is sold.\u2014One\nwho sells the good-will of a business may agree with the buyer to refrain from carrying on a similarbusiness, within specified local limits, so long as the buyer, or any person deriving title to the good-will\nfrom him, carries on a like business therein, provided that such limits appear to the Court reasonable,\nregard being had to the nature of the business.\n    1*               *                   *                   *       *.",
+        "The Companies Act, 2013 s.1": ")<br>Disputed<br>Trade<br>Receivables<br>considered<br>good<br>(iv)<br>Disputed<br>Trade<br>Receivables<br>considered<br>doubtful|||||||"
+      },
+      "redraft": null,
+      "citation_verifier": null
+    },
+    {
+      "clause_id": "C6",
+      "type": "non_compete",
+      "has_issue": true,
+      "status": null,
+      "severity": "high",
+      "issue": "Void restraint of trade",
+      "research_skipped": false,
+      "supporting_quote": "Every agreement by which any one is restrained from exercising a lawful profession, trade or business of any kind, is to that extent void.",
+      "citations": [
+        {
+          "act": "Indian Contract Act",
+          "section": "27",
+          "title": "Agreement in restraint of trade, void",
+          "ref": "Indian Contract Act s.27"
+        }
+      ],
+      "evidence": {
+        "Indian Contract Act s.27": "Indian Contract Act 1872, section 27: Agreement in restraint of trade, void\n27. Agreement in restraint of trade, void.\u2014Every agreement by which any one is restrained from\nexercising a lawful profession, trade or business of any kind, is to that extent void.\n    Exception 1.\u2014Saving of agreement not to carry on business of which good-will is sold.\u2014One\nwho sells the good-will of a business may agree with the buyer to refrain from carrying on a similarbusiness, within specified local limits, so long as the buyer, or any person deriving title to the good-will\nfrom him, carries on a like business therein, provided that such limits appear to the Court reasonable,\nregard being had to the nature of the business.\n    1*               *                   *                   *       *.",
+        "The Companies Act, 2013 s.470": "Act: The Companies Act, 2013 (2013) | India | Central | In Force\nChapter XXVIII: ## SPECIAL COURTS | Section 470: Power to remove difficulties.** \u2014( _1_ ) If any difficulty arises in giving effect to the provisions\n\n**2.** ( _i_ ) Every person whose name is entered as a member in the register of members shall be entitled to receive within two months after incorporation, in case of subscribers to the memorandum or after allotment or within one month after the application for the registration of transfer or transmission or within such other period as the conditions of issue shall be provided,\u2014\n\n( _a_ ) one certificate for all his shares without payment of any charges; or\n\n( _b_ ) several certificates, each for one or more of his shares, upon payment of twenty rupees for each certificate after the first.\n\n> 1[( _ii_ ) Every certificate shall specify the shares to which it relates and the amount paid-up thereon and shall be signed by two directors or by a director and the company secretary, wherever the company has appointed a company secretary:\n\nProvided that in case the company has a common seal it shall be affixed in the presence of the persons required to sign the certificate."
+      },
+      "redraft": null,
+      "citation_verifier": null
+    },
+    {
+      "clause_id": "C7",
+      "type": "indemnity",
+      "has_issue": false,
+      "status": null,
+      "severity": "none",
+      "issue": "No risk flagged",
+      "research_skipped": true,
+      "supporting_quote": null,
+      "citations": [],
+      "evidence": null,
+      "redraft": null,
+      "citation_verifier": null
+    },
+    {
+      "clause_id": "C8",
+      "type": "arbitration",
+      "has_issue": false,
+      "status": null,
+      "severity": "none",
+      "issue": "No risk flagged",
+      "research_skipped": true,
+      "supporting_quote": null,
+      "citations": [],
+      "evidence": null,
+      "redraft": null,
+      "citation_verifier": null
+    },
+    {
+      "clause_id": null,
+      "type": "missing_governing_law",
+      "has_issue": true,
+      "status": null,
+      "severity": "medium",
+      "issue": "Missing governing law clause",
+      "research_skipped": null,
+      "supporting_quote": null,
+      "citations": [],
+      "evidence": null,
+      "redraft": null,
+      "citation_verifier": null
+    },
+    {
+      "clause_id": null,
+      "type": "missing_confidentiality",
+      "has_issue": true,
+      "status": null,
+      "severity": "medium",
+      "issue": "Missing confidentiality clause",
+      "research_skipped": null,
+      "supporting_quote": null,
+      "citations": [],
+      "evidence": null,
+      "redraft": null,
+      "citation_verifier": null
+    }
+  ],
+  "findings": [
+    {
+      "clause_id": "C3",
+      "type": "termination",
+      "has_issue": true,
+      "status": "unchecked",
+      "severity": "high",
+      "issue": "Unilateral termination rights for Supplier",
+      "research_skipped": false,
+      "supporting_quote": "",
+      "citations": [],
+      "evidence": {
+        "The Companies Act, 2013 s.378ZN": "have been continued or commenced by or against any erstwhile company before the amalgamation, merger or division, may be continued or commenced by, or against, the concerned resulting company, or merged company, as the case may be.\n\n( _15_ ) The Registrar shall strike off the names of every Producer Company deemed to have been dissolved under sub-sections ( _11_ ) to ( _14_ ).",
+        "The Companies Act, 2013 s.340": "( _2_ ) An application under sub-section ( _1_ ) shall be made within five years from the date of the winding up order, or of the first appointment of the Company Liquidator in the winding up, or of the misapplication, retainer, misfeasance or breach of trust, as the case may be, whichever is longer.",
+        "The Companies Act, 2013 s.248": "he shall send a notice to the company and all the directors of the company, of his intention to remove the name of the company from the register of companies and requesting them to send their representations along with copies of the relevant documents, if any, within a period of thirty days from the date of the notice.\n\n> 1. Subs. by Notification No. S.O. 3400(E), s. 2 for certain words (w.e.f. 23-10-2017)."
+      },
+      "redraft": null,
+      "citation_verifier": null
+    },
+    {
+      "clause_id": "C4",
+      "type": "penalty_liquidated_damages",
+      "has_issue": true,
+      "status": "unchecked",
+      "severity": "high",
+      "issue": "Excessive liquidated damages clause",
+      "research_skipped": false,
+      "supporting_quote": "reasonable compensation not exceeding the amount so named or, as the case may be, the penalty stipulated for",
+      "citations": [
+        {
+          "act": "Indian Contract Act",
+          "section": "74",
+          "title": "Compensation for breach of contract where penalty stipulated for",
+          "ref": "Indian Contract Act s.74"
+        }
+      ],
+      "evidence": {
+        "Indian Contract Act s.74": "Indian Contract Act 1872, section 74: Compensation for breach of contract where penalty stipulated for\n74. Compensation for breach of contract where penalty stipulated for.\u20141[When a contract has\nbeen broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the\ncontract contains any other stipulation by way of penalty, the party complaining of the breach is entitled,\nwhether or not actual damage or loss is proved to have been caused thereby, to receive from the party who\nhas broken the contract reasonable compensation not exceeding the amount so named or, as the case may be, the penalty stipulated for.       \n   Explanation.\u2014A stipulation for increased interest from the date of default may be a stipulation by\nway of penalty.]\n   Exception.\u2014When any person enters into any bail-bond, recognizance or other instrument of the\nsame nature, or, under the provisions of any law, or under the orders of the 2[Central Government] or of\nany 3[State Government], gives any bond for the performance of any public duty or act in which the\npublic are interested, he shall be liable, upon breach of the condition of any such instrument, to pay the\nwhole sum mention",
+        "The Companies Act, 2013 s.171": "> **1** \u2014 **[172. Penalty.** If a company is in default in complying with any of the provisions of this Chapter and for which no specific penalty or punishment is provided therein, the company and every officer of the company who is in default shall be liable to a penalty of fifty thousand rupees, and in case of continuing failure, with a further penalty of five hundred rupees for each day during which such failure continues, subject to a maximum of three lakh rupees in case of a company and one lakh rupees in case of an officer who is in default.]\n\n> 1. Subs. by Act 29 of 2020, s. 35, for section 35 (w.e.f. 21-12-2020)."
+      },
+      "redraft": null,
+      "citation_verifier": null
+    },
+    {
+      "clause_id": "C5",
+      "type": "non_compete",
+      "has_issue": true,
+      "status": "unchecked",
+      "severity": "high",
+      "issue": "Restraint of trade clause",
+      "research_skipped": false,
+      "supporting_quote": "Every agreement by which any one is restrained from exercising a lawful profession, trade or business of any kind, is to that extent void.",
+      "citations": [
+        {
+          "act": "Indian Contract Act",
+          "section": "27",
+          "title": "Agreement in restraint of trade, void",
+          "ref": "Indian Contract Act s.27"
+        }
+      ],
+      "evidence": {
+        "Indian Contract Act s.27": "Indian Contract Act 1872, section 27: Agreement in restraint of trade, void\n27. Agreement in restraint of trade, void.\u2014Every agreement by which any one is restrained from\nexercising a lawful profession, trade or business of any kind, is to that extent void.\n    Exception 1.\u2014Saving of agreement not to carry on business of which good-will is sold.\u2014One\nwho sells the good-will of a business may agree with the buyer to refrain from carrying on a similarbusiness, within specified local limits, so long as the buyer, or any person deriving title to the good-will\nfrom him, carries on a like business therein, provided that such limits appear to the Court reasonable,\nregard being had to the nature of the business.\n    1*               *                   *                   *       *.",
+        "The Companies Act, 2013 s.1": ")<br>Disputed<br>Trade<br>Receivables<br>considered<br>good<br>(iv)<br>Disputed<br>Trade<br>Receivables<br>considered<br>doubtful|||||||"
+      },
+      "redraft": null,
+      "citation_verifier": null
+    },
+    {
+      "clause_id": "C6",
+      "type": "non_compete",
+      "has_issue": true,
+      "status": "unchecked",
+      "severity": "high",
+      "issue": "Void restraint of trade",
+      "research_skipped": false,
+      "supporting_quote": "Every agreement by which any one is restrained from exercising a lawful profession, trade or business of any kind, is to that extent void.",
+      "citations": [
+        {
+          "act": "Indian Contract Act",
+          "section": "27",
+          "title": "Agreement in restraint of trade, void",
+          "ref": "Indian Contract Act s.27"
+        }
+      ],
+      "evidence": {
+        "Indian Contract Act s.27": "Indian Contract Act 1872, section 27: Agreement in restraint of trade, void\n27. Agreement in restraint of trade, void.\u2014Every agreement by which any one is restrained from\nexercising a lawful profession, trade or business of any kind, is to that extent void.\n    Exception 1.\u2014Saving of agreement not to carry on business of which good-will is sold.\u2014One\nwho sells the good-will of a business may agree with the buyer to refrain from carrying on a similarbusiness, within specified local limits, so long as the buyer, or any person deriving title to the good-will\nfrom him, carries on a like business therein, provided that such limits appear to the Court reasonable,\nregard being had to the nature of the business.\n    1*               *                   *                   *       *.",
+        "The Companies Act, 2013 s.470": "Act: The Companies Act, 2013 (2013) | India | Central | In Force\nChapter XXVIII: ## SPECIAL COURTS | Section 470: Power to remove difficulties.** \u2014( _1_ ) If any difficulty arises in giving effect to the provisions\n\n**2.** ( _i_ ) Every person whose name is entered as a member in the register of members shall be entitled to receive within two months after incorporation, in case of subscribers to the memorandum or after allotment or within one month after the application for the registration of transfer or transmission or within such other period as the conditions of issue shall be provided,\u2014\n\n( _a_ ) one certificate for all his shares without payment of any charges; or\n\n( _b_ ) several certificates, each for one or more of his shares, upon payment of twenty rupees for each certificate after the first.\n\n> 1[( _ii_ ) Every certificate shall specify the shares to which it relates and the amount paid-up thereon and shall be signed by two directors or by a director and the company secretary, wherever the company has appointed a company secretary:\n\nProvided that in case the company has a common seal it shall be affixed in the presence of the persons required to sign the certificate."
+      },
+      "redraft": null,
+      "citation_verifier": null
+    },
+    {
+      "clause_id": "C7",
+      "type": "indemnity",
+      "has_issue": false,
+      "status": "no_issue",
+      "severity": "none",
+      "issue": "No risk flagged",
+      "research_skipped": true,
+      "supporting_quote": null,
+      "citations": [],
+      "evidence": null,
+      "redraft": null,
+      "citation_verifier": null
+    },
+    {
+      "clause_id": "C8",
+      "type": "arbitration",
+      "has_issue": false,
+      "status": "no_issue",
+      "severity": "none",
+      "issue": "No risk flagged",
+      "research_skipped": true,
+      "supporting_quote": null,
+      "citations": [],
+      "evidence": null,
+      "redraft": null,
+      "citation_verifier": null
+    },
+    {
+      "clause_id": null,
+      "type": "missing_governing_law",
+      "has_issue": true,
+      "status": "rule_based",
+      "severity": "medium",
+      "issue": "Missing governing law clause",
+      "research_skipped": null,
+      "supporting_quote": null,
+      "citations": [],
+      "evidence": null,
+      "redraft": null,
+      "citation_verifier": null
+    },
+    {
+      "clause_id": null,
+      "type": "missing_confidentiality",
+      "has_issue": true,
+      "status": "rule_based",
+      "severity": "medium",
+      "issue": "Missing confidentiality clause",
+      "research_skipped": null,
+      "supporting_quote": null,
+      "citations": [],
+      "evidence": null,
+      "redraft": null,
+      "citation_verifier": null
+    }
+  ]
+}

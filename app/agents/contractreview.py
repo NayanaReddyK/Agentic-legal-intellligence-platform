@@ -37,7 +37,88 @@ SYSTEM = (
 )
 
 
-def review_clause(clause: dict) -> dict | None:
+RISK_SYSTEM = (
+    "You are a legal risk triage assistant for Indian startup contracts, assisting a lawyer. "
+    "Decide from the clause text alone, before any legal research, whether each clause needs a legal check: "
+    "terms that are one-sided, uncapped, open-ended, missing a notice period, procedure, seat or limit, "
+    "or unusually harsh. Do not cite law. Reply with JSON only."
+)
+
+
+def triage_clauses(clauses: list[dict], user_party: str | None = None) -> list[dict]:
+    """Risk flag for every clause type worth a legal check, decided before any retrieval.
+
+    One model call covers all candidate clauses. If the call fails, every candidate is flagged so
+    research still runs (fail open toward checking, never toward silently skipping)."""
+    candidates = [c for c in clauses if (c.get("analysis") or {}).get("type") in PINNED]
+    if not candidates:
+        return []
+    party_line = f"Represented party: {user_party.strip()} (assess risk from this party's perspective).\n\n" \
+        if user_party and user_party.strip() else ""
+    blocks = "\n\n".join(f"CLAUSE {c['id']} ({c['heading']}, type {c['analysis']['type']}):\n{c['text'][:1200]}"
+                         for c in candidates)
+    prompt = f"""{party_line}For each clause, decide whether it carries legal or commercial risk that a lawyer should check.
+
+Return a JSON list: [{{"clause_id": str, "flagged": true|false, "severity": "high"|"medium"|"low"|"none",
+"reason": "max 25 words naming the problem, or why the clause looks balanced"}}]
+
+{blocks}"""
+    try:
+        out = extract_json(cached_ask(prompt, system=RISK_SYSTEM, max_tokens=3000))
+        by_id = {o.get("clause_id"): o for o in out if isinstance(o, dict)}
+        error = None
+    except Exception as e:
+        by_id, error = {}, str(e)[:150]
+    flags = []
+    for c in candidates:
+        o = by_id.get(c["id"])
+        if error or o is None:
+            flags.append({"clause_id": c["id"], "flagged": True, "severity": "medium",
+                          "reason": "Risk triage unavailable; researched by default.", "triage_error": True})
+        else:
+            flags.append({"clause_id": c["id"], "flagged": o.get("flagged") is not False,
+                          "severity": o.get("severity", "medium"), "reason": str(o.get("reason") or "")})
+    return flags
+
+
+def skipped_finding(clause: dict, flag: dict) -> dict:
+    """A clause the risk step did not flag: no retrieval, no research call, no issue raised."""
+    return {"clause_id": clause["id"], "clause_heading": clause["heading"], "type": clause["analysis"]["type"],
+            "has_issue": False, "basis": "commercial", "severity": "none", "issue": "No risk flagged",
+            "explanation": flag.get("reason", ""), "suggested_fix": "", "confidence": "medium",
+            "citations": [], "retrieved": [], "research_skipped": True, "risk_flag": flag}
+
+
+def research_flagged(clauses: list[dict], flags: list[dict], user_party: str | None = None) -> list[dict]:
+    """Run statute retrieval and the research call only for clauses the risk step flagged."""
+    by_id = {c["id"]: c for c in clauses}
+    findings = []
+    for flag in flags:
+        clause = by_id.get(flag["clause_id"])
+        if clause is None:
+            continue
+        if not flag.get("flagged"):
+            findings.append(skipped_finding(clause, flag))
+            continue
+        f = review_clause(clause, user_party=user_party)
+        if f:
+            findings.append({**f, "research_skipped": False, "risk_flag": flag})
+    return findings
+
+
+def missing_clause_findings(missing: list[str]) -> list[dict]:
+    findings = []
+    for m in missing:
+        if m in MISSING_FINDINGS:
+            text, sev = MISSING_FINDINGS[m]
+            findings.append({"clause_id": None, "clause_heading": "(missing)", "type": f"missing_{m}",
+                             "has_issue": True, "severity": sev, "issue": f"Missing {m.replace('_', ' ')} clause",
+                             "explanation": text, "suggested_fix": text, "confidence": "high",
+                             "citations": [], "retrieved": []})
+    return findings
+
+
+def review_clause(clause: dict, user_party: str | None = None) -> dict | None:
     ctype = clause["analysis"]["type"]
     if ctype not in PINNED:
         return None
@@ -45,7 +126,9 @@ def review_clause(clause: dict) -> dict | None:
     sources = gather_sources(f"{ctype.replace('_', ' ')} {clause['text'][:400]}", PINNED[ctype], k_semantic=k)
     src_text = "\n\n".join(
         f"[{s['id']}] {s['act']} {s['year']}, s.{s['section']} ({s['title']})\n{s['text']}" for s in sources)
-    prompt = f"""Review this contract clause for legal risk under Indian law.
+    party_line = f"\nRepresented party: {user_party.strip()} (assess risk from this party's perspective).\n" if user_party and user_party.strip() else ""
+    guidance = f"\n{clause['critic_guidance']}\n" if clause.get("critic_guidance") else ""
+    prompt = f"""Review this contract clause for legal risk under Indian law.{party_line}{guidance}
 
 CLAUSE {clause['id']} ({clause['heading']}):
 {clause['text'][:1500]}
@@ -95,13 +178,26 @@ Return JSON:
     return finding
 
 
-def review_contract(clauses: list[dict], missing: list[str]) -> list[dict]:
-    findings = [f for f in (review_clause(c) for c in clauses) if f]
-    for m in missing:
-        if m in MISSING_FINDINGS:
-            text, sev = MISSING_FINDINGS[m]
-            findings.append({"clause_id": None, "clause_heading": "(missing)", "type": f"missing_{m}",
-                             "has_issue": True, "severity": sev, "issue": f"Missing {m.replace('_', ' ')} clause",
-                             "explanation": text, "suggested_fix": text, "confidence": "high",
-                             "citations": [], "retrieved": []})
-    return findings
+def extract_obligations_register(clauses: list[dict]) -> list[dict]:
+    """Build a structured obligations register (clause, summary, obligations, amounts, periods)."""
+    register: list[dict] = []
+    for c in clauses:
+        analysis = c.get("analysis") or {}
+        obligations = analysis.get("obligations") or []
+        amounts = analysis.get("amounts") or []
+        periods = analysis.get("periods") or []
+        if obligations or amounts or periods:
+            register.append({
+                "clause_id": c.get("id"),
+                "clause_heading": c.get("heading", ""),
+                "clause_type": analysis.get("type", "other"),
+                "obligations": obligations,
+                "amounts": amounts,
+                "periods": periods,
+            })
+    return register
+
+
+def review_contract(clauses: list[dict], missing: list[str], user_party: str | None = None) -> list[dict]:
+    flags = triage_clauses(clauses, user_party=user_party)
+    return research_flagged(clauses, flags, user_party=user_party) + missing_clause_findings(missing)

@@ -1,0 +1,310 @@
+{
+  "contract": "contract_03",
+  "seconds": 124.3,
+  "groq_calls": 13,
+  "steps": [
+    "document_intelligence",
+    "risk_analysis",
+    "legal_research",
+    "evidence_validator",
+    "citation_verifier",
+    "drafting",
+    "critic",
+    "drafting",
+    "critic",
+    "report_generator"
+  ],
+  "clause_types": {
+    "C1": "definitions",
+    "C2": "payment",
+    "C3": "termination",
+    "C4": "penalty_liquidated_damages",
+    "C5": "intellectual_property",
+    "C6": "indemnity",
+    "C7": "non_compete",
+    "C8": "arbitration",
+    "C9": "governing_law",
+    "C10": "general_boilerplate"
+  },
+  "risk_flags": [
+    {
+      "clause_id": "C3",
+      "flagged": true,
+      "severity": "high",
+      "reason": "Vendor has limited termination rights; automatic renewal; one\u2011sided notice period."
+    },
+    {
+      "clause_id": "C4",
+      "flagged": true,
+      "severity": "high",
+      "reason": "Uncapped daily liquidated damages; could exceed actual loss."
+    },
+    {
+      "clause_id": "C6",
+      "flagged": true,
+      "severity": "high",
+      "reason": "Unrestricted indemnity; no counter\u2011indemnity; unlimited liability."
+    },
+    {
+      "clause_id": "C7",
+      "flagged": true,
+      "severity": "high",
+      "reason": "Broad 5\u2011year non\u2011compete across all Indian retailers; overly restrictive."
+    },
+    {
+      "clause_id": "C8",
+      "flagged": false,
+      "severity": "none",
+      "reason": "Standard arbitration clause; balanced seat and language."
+    }
+  ],
+  "raw_findings": [
+    {
+      "clause_id": "C3",
+      "type": "termination",
+      "has_issue": true,
+      "status": null,
+      "severity": "high",
+      "issue": "Unbalanced termination rights",
+      "research_skipped": false,
+      "supporting_quote": "",
+      "citations": [],
+      "evidence": {
+        "The Companies Act, 2013 s.378ZN": "have been continued or commenced by or against any erstwhile company before the amalgamation, merger or division, may be continued or commenced by, or against, the concerned resulting company, or merged company, as the case may be.\n\n( _15_ ) The Registrar shall strike off the names of every Producer Company deemed to have been dissolved under sub-sections ( _11_ ) to ( _14_ ).",
+        "Arbitration and Conciliation Act s.76": "Arbitration and Conciliation Act 1996, section 76: Termination of conciliation proceedings\n76. Termination of conciliation proceedings.\u2014The conciliation proceedings shall be terminated\u2014\n\n        (a) by the signing of the settlement agreement by the parties, on the date of the agreement; or\n\n        (b) by a written declaration of the conciliator, after consultation with the parties, to the effect that\n    further efforts at conciliation are no longer justified, on the date of the declaration; or\n\n         (c) by a written declaration of the parties addressed to the conciliator to the effect that the\n    conciliation proceedings are terminated, on the date of the declaration; or\n\n        (d) by a written declaration of a party to the other party and the conciliator, if appointed, to the\n    effect that the conciliation proceedings are terminated, on the date of the declaration.",
+        "The Companies Act, 2013 s.333": "( _4_ ) The Company Liquidator shall not be entitled to disclaim any property in any case where an application in writing has been made to him by any person interested in the property requiring him to decide whether he will or will not disclaim and the Company Liquidator has not, within a period of twenty-eight days after the receipt of the application or such extended period as may be allowed by the Tribunal, give notice to the applicant that he intends to apply to the Tribunal for leave to disclaim, and in case the property is under a contract, if the Company Liquidator after such an application as aforesaid does not within the said period or extended period disclaim the contract, he shall be deemed to have adopted it."
+      },
+      "redraft": null,
+      "citation_verifier": null
+    },
+    {
+      "clause_id": "C4",
+      "type": "penalty_liquidated_damages",
+      "has_issue": true,
+      "status": null,
+      "severity": "high",
+      "issue": "Uncapped liquidated damages may be penalty",
+      "research_skipped": false,
+      "supporting_quote": "\"reasonable compensation not exceeding the amount so named or, as the case may be, the penalty stipulated for.\"",
+      "citations": [
+        {
+          "act": "Indian Contract Act",
+          "section": "74",
+          "title": "Compensation for breach of contract where penalty stipulated for",
+          "ref": "Indian Contract Act s.74"
+        }
+      ],
+      "evidence": {
+        "Indian Contract Act s.74": "Indian Contract Act 1872, section 74: Compensation for breach of contract where penalty stipulated for\n74. Compensation for breach of contract where penalty stipulated for.\u20141[When a contract has\nbeen broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the\ncontract contains any other stipulation by way of penalty, the party complaining of the breach is entitled,\nwhether or not actual damage or loss is proved to have been caused thereby, to receive from the party who\nhas broken the contract reasonable compensation not exceeding the amount so named or, as the case may be, the penalty stipulated for.       \n   Explanation.\u2014A stipulation for increased interest from the date of default may be a stipulation by\nway of penalty.]\n   Exception.\u2014When any person enters into any bail-bond, recognizance or other instrument of the\nsame nature, or, under the provisions of any law, or under the orders of the 2[Central Government] or of\nany 3[State Government], gives any bond for the performance of any public duty or act in which the\npublic are interested, he shall be liable, upon breach of the condition of any such instrument, to pay the\nwhole sum mention",
+        "Specific Relief Act s.23": "Specific Relief Act 1963, section 23: Liquidation of damages not a bar to specific performance\n23. Liquidation of damages not a bar to specific performance.\u2014(1) A contract, otherwise proper to\nbe specifically enforced, may be so enforced, though a sum be named in it as the amount to be paid in case\nof its breach and the party in default is willing to pay the same, if the court, having regard to the terms of\nthe contract and other attending circumstances, is satisfied that the sum was named only for the purpose of\nsecuring performance of the contract and not for the purpose of giving to the party in default an option of\npaying money in lieu of specific performance.\n\n    (2) When enforcing specific performance under this section, the court shall not also decree payment of\nthe sum so named in the contract."
+      },
+      "redraft": null,
+      "citation_verifier": null
+    },
+    {
+      "clause_id": "C6",
+      "type": "indemnity",
+      "has_issue": true,
+      "status": null,
+      "severity": "high",
+      "issue": "Uncapped indemnity obligation",
+      "research_skipped": false,
+      "supporting_quote": "",
+      "citations": [],
+      "evidence": {
+        "Indian Contract Act s.124": "Indian Contract Act 1872, section 124: \u201cContract of indemnity\u201d defined\n124.\u201cContract of indemnity\u201d defined.\u2014A contract by which one party promises to save the other\nfrom loss caused to him by the conduct of the promisor himself, or by the conduct of any other person, is\ncalled a \u201ccontract of indemnity\u201d.\n\n                                                   Illustration\n\n   A contracts to indemnify B against the consequences of any proceedings which C may take against B in respect of a certain\nsum of 200 rupees. This is a contract of indemnity.",
+        "Indian Contract Act s.125": "Indian Contract Act 1872, section 125: Rights of indemnity-holder when sued\n125.Rights of indemnity-holder when sued.\u2014The promisee in a contract of indemnity, acting\nwithin the scope of his authority, is entitled to recover from the promisor\u2014\n\n        (1) all damages which he may be compelled to pay in any suit in respect of any matter to which\n    the promise to indemnify applies;\n\n        (2) all costs which he may be compelled to pay in any such suit if, in bringing or defending it, he\n    did not contravene the orders of the promisor, and acted as it would have been prudent for him to act    in the absence of any contract of indemnity, or if the promisor authorized him to bring or defend the\n     suit;\n\n        (3) all sums which he may have paid under the terms of any compromise of any such suit, if the\n   compromise was not contrary to the orders of the promisor, and was one which it would have been\n    prudent for the promisee to make in the absence of any contract of indemnity, or if the promisor\n    authorized him to compromise the suit.",
+        "The Companies Act, 2013 s.1": "Act: The Companies Act, 2013 (2013) | India | Central | In Force\nChapter XXVIII: ## SPECIAL COURTS | Section 1: The _Explanation_ ins. by Notification No. G.S.R. 362(E) dated 10[th] April, 2018 (w.e.f. 10-4-2018)\n\n( _ii_ ) For the purpose aforesaid, the liquidator may set such value as he deems fair upon any property to be divided as aforesaid and may determine how such division shall be carried out as between the members or different classes of members.\n\n( _iii_ ) The liquidator may, with the like sanction, vest the whole or any part of such assets in trustees upon such trusts for the benefit of the contributories if he considers necessary, but so that no member shall be compelled to accept any shares or other securities whereon there is any liability.\n\n## _**Indemnity**_\n\n**91.** Every officer of the company shall be indemnified out of the assets of the company against any liability incurred by him in defending any proceedings, whether civil or criminal, in which judgment is given in his favour or in which he is acquitted or in which relief is granted to him by the court or the Tribunal.\n\n_Note_ : The Articles shall be signed by each subscriber of the memorandum of association wh"
+      },
+      "redraft": null,
+      "citation_verifier": null
+    },
+    {
+      "clause_id": "C7",
+      "type": "non_compete",
+      "has_issue": true,
+      "status": null,
+      "severity": "high",
+      "issue": "Unreasonable non\u2011compete restriction",
+      "research_skipped": false,
+      "supporting_quote": "Every agreement by which any one is restrained from exercising a lawful profession, trade or business of any kind, is to that extent void.",
+      "citations": [
+        {
+          "act": "Indian Contract Act",
+          "section": "27",
+          "title": "Agreement in restraint of trade, void",
+          "ref": "Indian Contract Act s.27"
+        }
+      ],
+      "evidence": {
+        "Indian Contract Act s.27": "Indian Contract Act 1872, section 27: Agreement in restraint of trade, void\n27. Agreement in restraint of trade, void.\u2014Every agreement by which any one is restrained from\nexercising a lawful profession, trade or business of any kind, is to that extent void.\n    Exception 1.\u2014Saving of agreement not to carry on business of which good-will is sold.\u2014One\nwho sells the good-will of a business may agree with the buyer to refrain from carrying on a similarbusiness, within specified local limits, so long as the buyer, or any person deriving title to the good-will\nfrom him, carries on a like business therein, provided that such limits appear to the Court reasonable,\nregard being had to the nature of the business.\n    1*               *                   *                   *       *.",
+        "The Companies Act, 2013 s.470": "Act: The Companies Act, 2013 (2013) | India | Central | In Force\nChapter XXVIII: ## SPECIAL COURTS | Section 470: Power to remove difficulties.** \u2014( _1_ ) If any difficulty arises in giving effect to the provisions\n\n**2.** ( _i_ ) Every person whose name is entered as a member in the register of members shall be entitled to receive within two months after incorporation, in case of subscribers to the memorandum or after allotment or within one month after the application for the registration of transfer or transmission or within such other period as the conditions of issue shall be provided,\u2014\n\n( _a_ ) one certificate for all his shares without payment of any charges; or\n\n( _b_ ) several certificates, each for one or more of his shares, upon payment of twenty rupees for each certificate after the first.\n\n> 1[( _ii_ ) Every certificate shall specify the shares to which it relates and the amount paid-up thereon and shall be signed by two directors or by a director and the company secretary, wherever the company has appointed a company secretary:\n\nProvided that in case the company has a common seal it shall be affixed in the presence of the persons required to sign the certificate."
+      },
+      "redraft": null,
+      "citation_verifier": null
+    },
+    {
+      "clause_id": "C8",
+      "type": "arbitration",
+      "has_issue": false,
+      "status": null,
+      "severity": "none",
+      "issue": "No risk flagged",
+      "research_skipped": true,
+      "supporting_quote": null,
+      "citations": [],
+      "evidence": null,
+      "redraft": null,
+      "citation_verifier": null
+    },
+    {
+      "clause_id": null,
+      "type": "missing_confidentiality",
+      "has_issue": true,
+      "status": null,
+      "severity": "medium",
+      "issue": "Missing confidentiality clause",
+      "research_skipped": null,
+      "supporting_quote": null,
+      "citations": [],
+      "evidence": null,
+      "redraft": null,
+      "citation_verifier": null
+    }
+  ],
+  "findings": [
+    {
+      "clause_id": "C3",
+      "type": "termination",
+      "has_issue": true,
+      "status": "commercial_risk",
+      "severity": "high",
+      "issue": "Unbalanced termination rights",
+      "research_skipped": false,
+      "supporting_quote": "",
+      "citations": [],
+      "evidence": {
+        "The Companies Act, 2013 s.378ZN": "have been continued or commenced by or against any erstwhile company before the amalgamation, merger or division, may be continued or commenced by, or against, the concerned resulting company, or merged company, as the case may be.\n\n( _15_ ) The Registrar shall strike off the names of every Producer Company deemed to have been dissolved under sub-sections ( _11_ ) to ( _14_ ).",
+        "Arbitration and Conciliation Act s.76": "Arbitration and Conciliation Act 1996, section 76: Termination of conciliation proceedings\n76. Termination of conciliation proceedings.\u2014The conciliation proceedings shall be terminated\u2014\n\n        (a) by the signing of the settlement agreement by the parties, on the date of the agreement; or\n\n        (b) by a written declaration of the conciliator, after consultation with the parties, to the effect that\n    further efforts at conciliation are no longer justified, on the date of the declaration; or\n\n         (c) by a written declaration of the parties addressed to the conciliator to the effect that the\n    conciliation proceedings are terminated, on the date of the declaration; or\n\n        (d) by a written declaration of a party to the other party and the conciliator, if appointed, to the\n    effect that the conciliation proceedings are terminated, on the date of the declaration.",
+        "The Companies Act, 2013 s.333": "( _4_ ) The Company Liquidator shall not be entitled to disclaim any property in any case where an application in writing has been made to him by any person interested in the property requiring him to decide whether he will or will not disclaim and the Company Liquidator has not, within a period of twenty-eight days after the receipt of the application or such extended period as may be allowed by the Tribunal, give notice to the applicant that he intends to apply to the Tribunal for leave to disclaim, and in case the property is under a contract, if the Company Liquidator after such an application as aforesaid does not within the said period or extended period disclaim the contract, he shall be deemed to have adopted it."
+      },
+      "redraft": null,
+      "citation_verifier": null
+    },
+    {
+      "clause_id": "C4",
+      "type": "penalty_liquidated_damages",
+      "has_issue": true,
+      "status": "needs_review",
+      "severity": "high",
+      "issue": "Uncapped liquidated damages may be penalty",
+      "research_skipped": false,
+      "supporting_quote": "\"reasonable compensation not exceeding the amount so named or, as the case may be, the penalty stipulated for.\"",
+      "citations": [
+        {
+          "act": "Indian Contract Act",
+          "section": "74",
+          "title": "Compensation for breach of contract where penalty stipulated for",
+          "ref": "Indian Contract Act s.74",
+          "verdict": "supports",
+          "verifier_passed": false
+        }
+      ],
+      "evidence": {
+        "Indian Contract Act s.74": "Indian Contract Act 1872, section 74: Compensation for breach of contract where penalty stipulated for\n74. Compensation for breach of contract where penalty stipulated for.\u20141[When a contract has\nbeen broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the\ncontract contains any other stipulation by way of penalty, the party complaining of the breach is entitled,\nwhether or not actual damage or loss is proved to have been caused thereby, to receive from the party who\nhas broken the contract reasonable compensation not exceeding the amount so named or, as the case may be, the penalty stipulated for.       \n   Explanation.\u2014A stipulation for increased interest from the date of default may be a stipulation by\nway of penalty.]\n   Exception.\u2014When any person enters into any bail-bond, recognizance or other instrument of the\nsame nature, or, under the provisions of any law, or under the orders of the 2[Central Government] or of\nany 3[State Government], gives any bond for the performance of any public duty or act in which the\npublic are interested, he shall be liable, upon breach of the condition of any such instrument, to pay the\nwhole sum mention",
+        "Specific Relief Act s.23": "Specific Relief Act 1963, section 23: Liquidation of damages not a bar to specific performance\n23. Liquidation of damages not a bar to specific performance.\u2014(1) A contract, otherwise proper to\nbe specifically enforced, may be so enforced, though a sum be named in it as the amount to be paid in case\nof its breach and the party in default is willing to pay the same, if the court, having regard to the terms of\nthe contract and other attending circumstances, is satisfied that the sum was named only for the purpose of\nsecuring performance of the contract and not for the purpose of giving to the party in default an option of\npaying money in lieu of specific performance.\n\n    (2) When enforcing specific performance under this section, the court shall not also decree payment of\nthe sum so named in the contract."
+      },
+      "redraft": null,
+      "citation_verifier": {
+        "supported": false,
+        "note": "No cited quote occurs in its source text."
+      }
+    },
+    {
+      "clause_id": "C6",
+      "type": "indemnity",
+      "has_issue": true,
+      "status": "commercial_risk",
+      "severity": "high",
+      "issue": "Uncapped indemnity obligation",
+      "research_skipped": false,
+      "supporting_quote": "",
+      "citations": [],
+      "evidence": {
+        "Indian Contract Act s.124": "Indian Contract Act 1872, section 124: \u201cContract of indemnity\u201d defined\n124.\u201cContract of indemnity\u201d defined.\u2014A contract by which one party promises to save the other\nfrom loss caused to him by the conduct of the promisor himself, or by the conduct of any other person, is\ncalled a \u201ccontract of indemnity\u201d.\n\n                                                   Illustration\n\n   A contracts to indemnify B against the consequences of any proceedings which C may take against B in respect of a certain\nsum of 200 rupees. This is a contract of indemnity.",
+        "Indian Contract Act s.125": "Indian Contract Act 1872, section 125: Rights of indemnity-holder when sued\n125.Rights of indemnity-holder when sued.\u2014The promisee in a contract of indemnity, acting\nwithin the scope of his authority, is entitled to recover from the promisor\u2014\n\n        (1) all damages which he may be compelled to pay in any suit in respect of any matter to which\n    the promise to indemnify applies;\n\n        (2) all costs which he may be compelled to pay in any such suit if, in bringing or defending it, he\n    did not contravene the orders of the promisor, and acted as it would have been prudent for him to act    in the absence of any contract of indemnity, or if the promisor authorized him to bring or defend the\n     suit;\n\n        (3) all sums which he may have paid under the terms of any compromise of any such suit, if the\n   compromise was not contrary to the orders of the promisor, and was one which it would have been\n    prudent for the promisee to make in the absence of any contract of indemnity, or if the promisor\n    authorized him to compromise the suit.",
+        "The Companies Act, 2013 s.1": "Act: The Companies Act, 2013 (2013) | India | Central | In Force\nChapter XXVIII: ## SPECIAL COURTS | Section 1: The _Explanation_ ins. by Notification No. G.S.R. 362(E) dated 10[th] April, 2018 (w.e.f. 10-4-2018)\n\n( _ii_ ) For the purpose aforesaid, the liquidator may set such value as he deems fair upon any property to be divided as aforesaid and may determine how such division shall be carried out as between the members or different classes of members.\n\n( _iii_ ) The liquidator may, with the like sanction, vest the whole or any part of such assets in trustees upon such trusts for the benefit of the contributories if he considers necessary, but so that no member shall be compelled to accept any shares or other securities whereon there is any liability.\n\n## _**Indemnity**_\n\n**91.** Every officer of the company shall be indemnified out of the assets of the company against any liability incurred by him in defending any proceedings, whether civil or criminal, in which judgment is given in his favour or in which he is acquitted or in which relief is granted to him by the court or the Tribunal.\n\n_Note_ : The Articles shall be signed by each subscriber of the memorandum of association wh"
+      },
+      "redraft": null,
+      "citation_verifier": null
+    },
+    {
+      "clause_id": "C7",
+      "type": "non_compete",
+      "has_issue": true,
+      "status": "verified",
+      "severity": "high",
+      "issue": "Unreasonable non\u2011compete restriction",
+      "research_skipped": false,
+      "supporting_quote": "Every agreement by which any one is restrained from exercising a lawful profession, trade or business of any kind, is to that extent void.",
+      "citations": [
+        {
+          "act": "Indian Contract Act",
+          "section": "27",
+          "title": "Agreement in restraint of trade, void",
+          "ref": "Indian Contract Act s.27",
+          "verdict": "supports",
+          "verifier_passed": true
+        }
+      ],
+      "evidence": {
+        "Indian Contract Act s.27": "Indian Contract Act 1872, section 27: Agreement in restraint of trade, void\n27. Agreement in restraint of trade, void.\u2014Every agreement by which any one is restrained from\nexercising a lawful profession, trade or business of any kind, is to that extent void.\n    Exception 1.\u2014Saving of agreement not to carry on business of which good-will is sold.\u2014One\nwho sells the good-will of a business may agree with the buyer to refrain from carrying on a similarbusiness, within specified local limits, so long as the buyer, or any person deriving title to the good-will\nfrom him, carries on a like business therein, provided that such limits appear to the Court reasonable,\nregard being had to the nature of the business.\n    1*               *                   *                   *       *.",
+        "The Companies Act, 2013 s.470": "Act: The Companies Act, 2013 (2013) | India | Central | In Force\nChapter XXVIII: ## SPECIAL COURTS | Section 470: Power to remove difficulties.** \u2014( _1_ ) If any difficulty arises in giving effect to the provisions\n\n**2.** ( _i_ ) Every person whose name is entered as a member in the register of members shall be entitled to receive within two months after incorporation, in case of subscribers to the memorandum or after allotment or within one month after the application for the registration of transfer or transmission or within such other period as the conditions of issue shall be provided,\u2014\n\n( _a_ ) one certificate for all his shares without payment of any charges; or\n\n( _b_ ) several certificates, each for one or more of his shares, upon payment of twenty rupees for each certificate after the first.\n\n> 1[( _ii_ ) Every certificate shall specify the shares to which it relates and the amount paid-up thereon and shall be signed by two directors or by a director and the company secretary, wherever the company has appointed a company secretary:\n\nProvided that in case the company has a common seal it shall be affixed in the presence of the persons required to sign the certificate."
+      },
+      "redraft": {
+        "outcome": "accepted",
+        "proposed_clause": "7.1 During the term of this Agreement, the Vendor shall not provide software services to any other retailer in India.",
+        "reason": "The revised clause removes the post\u2011termination non\u2011compete period, limiting the restriction solely to the duration of the Agreement, thereby complying with Indian Contract Act s.27 and addressing the critic\u2019s objection.",
+        "critic_rounds": 2,
+        "critic_retries": 1,
+        "critic_notes": [
+          "Post-term non\u2011compete restraint. Eliminate the post\u2011termination period or limit the restraint to the term of the agreement, or convert it to a sale\u2011of\u2011goodwill exception."
+        ],
+        "previous_draft": null,
+        "candidate": null
+      },
+      "citation_verifier": {
+        "supported": true,
+        "note": "The answer correctly applies the Indian Contract Act s.27, which declares any agreement restraining a person from exercising a lawful profession, trade or business void. It does not add claims beyond what the cited passage states."
+      }
+    },
+    {
+      "clause_id": "C8",
+      "type": "arbitration",
+      "has_issue": false,
+      "status": "no_issue",
+      "severity": "none",
+      "issue": "No risk flagged",
+      "research_skipped": true,
+      "supporting_quote": null,
+      "citations": [],
+      "evidence": null,
+      "redraft": null,
+      "citation_verifier": null
+    },
+    {
+      "clause_id": null,
+      "type": "missing_confidentiality",
+      "has_issue": true,
+      "status": "rule_based",
+      "severity": "medium",
+      "issue": "Missing confidentiality clause",
+      "research_skipped": null,
+      "supporting_quote": null,
+      "citations": [],
+      "evidence": null,
+      "redraft": null,
+      "citation_verifier": null
+    }
+  ]
+}

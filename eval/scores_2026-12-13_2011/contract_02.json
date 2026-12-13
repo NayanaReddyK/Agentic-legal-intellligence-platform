@@ -1,0 +1,333 @@
+{
+  "contract": "contract_02",
+  "seconds": 151.2,
+  "groq_calls": 16,
+  "steps": [
+    "document_intelligence",
+    "risk_analysis",
+    "legal_research",
+    "evidence_validator",
+    "citation_verifier",
+    "drafting",
+    "critic",
+    "drafting",
+    "critic",
+    "drafting",
+    "critic",
+    "report_generator"
+  ],
+  "clause_types": {
+    "C1": "other",
+    "C2": "payment",
+    "C3": "termination",
+    "C4": "confidentiality",
+    "C5": "non_compete",
+    "C6": "non_compete",
+    "C7": "penalty_liquidated_damages",
+    "C8": "indemnity",
+    "C9": "arbitration",
+    "C10": "governing_law",
+    "C11": "general_boilerplate"
+  },
+  "risk_flags": [
+    {
+      "clause_id": "C3",
+      "flagged": true,
+      "severity": "high",
+      "reason": "Unbalanced notice periods, company can terminate with 7 days no reason, employee must give 90 days."
+    },
+    {
+      "clause_id": "C5",
+      "flagged": true,
+      "severity": "medium",
+      "reason": "Requires prior consent for any other employment, potentially restrictive to employee's earning opportunities."
+    },
+    {
+      "clause_id": "C6",
+      "flagged": true,
+      "severity": "high",
+      "reason": "24-month non-compete in India is lengthy and broad, may be unenforceable."
+    },
+    {
+      "clause_id": "C7",
+      "flagged": true,
+      "severity": "high",
+      "reason": "Penalty of Rs 6,00,000 regardless of actual training cost, harsh liquidated damages."
+    },
+    {
+      "clause_id": "C8",
+      "flagged": false,
+      "severity": "none",
+      "reason": "Indemnity capped at annual remuneration, balanced and reasonable."
+    },
+    {
+      "clause_id": "C9",
+      "flagged": false,
+      "severity": "none",
+      "reason": "Standard arbitration clause, no issues."
+    }
+  ],
+  "raw_findings": [
+    {
+      "clause_id": "C3",
+      "type": "termination",
+      "has_issue": true,
+      "status": null,
+      "severity": "medium",
+      "issue": "Unequal notice periods and lack of reason for termination",
+      "research_skipped": false,
+      "supporting_quote": "",
+      "citations": [],
+      "evidence": {
+        "The Companies Act, 2013 s.248": "he shall send a notice to the company and all the directors of the company, of his intention to remove the name of the company from the register of companies and requesting them to send their representations along with copies of the relevant documents, if any, within a period of thirty days from the date of the notice.\n\n> 1. Subs. by Notification No. S.O. 3400(E), s. 2 for certain words (w.e.f. 23-10-2017).",
+        "The Companies Act, 2013 s.243": "Act: The Companies Act, 2013 (2013) | India | Central | In Force\nChapter XVI: PREVENTION OF OPPRESSION AND MISMANAGEMENT | Section 243: Consequence of termination or modification of certain agreements.** \u2014( _1_ ) Where an order made und\n\n**243. Consequence of termination or modification of certain agreements.** \u2014( _1_ ) Where an order made under section 242 terminates, sets aside or modifies an agreement such as is referred to in sub-section ( _2_ ) of that section,\u2014\n\n( _a_ ) such order shall not give rise to any claims whatever against the company by any person for damages or for compensation for loss of office or in any other respect either in pursuance of the agreement or otherwise;\n\n( _b_ ) no managing director or other director or manager whose agreement is so terminated or set aside shall, for a period of five years from the date of the order terminating or setting aside the agreement, without the leave of the Tribunal, be appointed, or act, as the managing director or other director or manager of the company:\n\nProvided that the Tribunal shall not grant leave under this clause unless notice of the intention to apply for leave has been served on the Central Government and that",
+        "The Companies Act, 2013 s.168": "Act: The Companies Act, 2013 (2013) | India | Central | In Force\nChapter XI: ## APPOINTMENT AND QUALIFICATIONS OF DIRECTORS | Section 168: Resignation of director.** \u2014( _1_ ) A director may resign from his office by giving a notice in writ\n\n**168. Resignation of director.** \u2014( _1_ ) A director may resign from his office by giving a notice in writing to the company and the Board shall on receipt of such notice take note of the same and the company shall intimate the Registrar in such manner, within such time and in such form as may be prescribed and shall also place the fact of such resignation in the report of directors laid in the immediately following general meeting by the company:\n\nProvided that a[3] [director may also forward] a copy of his resignation along with detailed reasons for the resignation to the Registrar within thirty days of resignation in such manner as may be prescribed.\n\n( _2_ ) The resignation of a director shall take effect from the date on which the notice is received by the company or the date, if any, specified by the director in the notice, whichever is later:\n\nProvided that the director who has resigned shall be liable even after his resignation for the "
+      },
+      "redraft": null,
+      "citation_verifier": null
+    },
+    {
+      "clause_id": "C5",
+      "type": "non_compete",
+      "has_issue": true,
+      "status": null,
+      "severity": "high",
+      "issue": "Unreasonable restraint of trade",
+      "research_skipped": false,
+      "supporting_quote": "\"Every agreement by which any one is restrained from exercising a lawful profession, trade or business of any kind, is to that extent void.\",",
+      "citations": [
+        {
+          "act": "Indian Contract Act",
+          "section": "27",
+          "title": "Agreement in restraint of trade, void",
+          "ref": "Indian Contract Act s.27"
+        }
+      ],
+      "evidence": {
+        "Indian Contract Act s.27": "Indian Contract Act 1872, section 27: Agreement in restraint of trade, void\n27. Agreement in restraint of trade, void.\u2014Every agreement by which any one is restrained from\nexercising a lawful profession, trade or business of any kind, is to that extent void.\n    Exception 1.\u2014Saving of agreement not to carry on business of which good-will is sold.\u2014One\nwho sells the good-will of a business may agree with the buyer to refrain from carrying on a similarbusiness, within specified local limits, so long as the buyer, or any person deriving title to the good-will\nfrom him, carries on a like business therein, provided that such limits appear to the Court reasonable,\nregard being had to the nature of the business.\n    1*               *                   *                   *       *.",
+        "The Companies Act, 2013 s.3": "Act: The Companies Act, 2013 (2013) | India | Central | In Force\nChapter II: INCORPORATION OF COMPANY AND MATTERS INCIDENTAL THERETO | Section 3: Formation of company.** \u2014( _1_ ) A company may be formed for any lawful purpose by\u2014\n\n( _7_ ) Any provision in the memorandum or articles, in the case of a company limited by guarantee and not having a share capital, purporting to give any person a right to participate in the divisible profits of the company otherwise than as a member, shall be void."
+      },
+      "redraft": null,
+      "citation_verifier": null
+    },
+    {
+      "clause_id": "C6",
+      "type": "non_compete",
+      "has_issue": true,
+      "status": null,
+      "severity": "high",
+      "issue": "Unreasonable restraint of trade",
+      "research_skipped": false,
+      "supporting_quote": "Every agreement by which any one is restrained from exercising a lawful profession, trade or business of any kind, is to that extent void.",
+      "citations": [
+        {
+          "act": "Indian Contract Act",
+          "section": "27",
+          "title": "Agreement in restraint of trade, void",
+          "ref": "Indian Contract Act s.27"
+        }
+      ],
+      "evidence": {
+        "Indian Contract Act s.27": "Indian Contract Act 1872, section 27: Agreement in restraint of trade, void\n27. Agreement in restraint of trade, void.\u2014Every agreement by which any one is restrained from\nexercising a lawful profession, trade or business of any kind, is to that extent void.\n    Exception 1.\u2014Saving of agreement not to carry on business of which good-will is sold.\u2014One\nwho sells the good-will of a business may agree with the buyer to refrain from carrying on a similarbusiness, within specified local limits, so long as the buyer, or any person deriving title to the good-will\nfrom him, carries on a like business therein, provided that such limits appear to the Court reasonable,\nregard being had to the nature of the business.\n    1*               *                   *                   *       *.",
+        "The Companies Act, 2013 s.218": "Act: The Companies Act, 2013 (2013) | India | Central | In Force\nChapter XIV: INSPECTION, INQUIRY AND INVESTIGATION | Section 218: Protection of employees during investigation.** \u2014( _1_ ) Notwithstanding anything contained in any other law for the time being in force, if\u2014\n\n( _2_ ) If the company, other body corporate or person concerned does not receive within thirty days of making of application under sub-section ( _1_ ), the approval of the Tribunal, then and only then, the company, other body corporate or person concerned may proceed to take against the employee, the action proposed.\n\n( _3_ ) If the company, other body corporate or person concerned is dissatisfied with the objection raised by the Tribunal, it may, within a period of thirty days of the receipt of the notice of the objection, prefer an appeal to the Appellate Tribunal in such manner and on payment of such fees as may be prescribed.\n\n( _4_ ) The decision of the Appellate Tribunal on such appeal shall be final and binding on the Tribunal and on the company, other body corporate or person concerned.\n\n( _5_ ) For the removal of doubts, it is hereby declared that the provisions of this section shall have effect without"
+      },
+      "redraft": null,
+      "citation_verifier": null
+    },
+    {
+      "clause_id": "C7",
+      "type": "penalty_liquidated_damages",
+      "has_issue": true,
+      "status": null,
+      "severity": "high",
+      "issue": "Penalty clause for early resignation",
+      "research_skipped": false,
+      "supporting_quote": "reasonable compensation not exceeding the amount so named or, as the case may be, the penalty stipulated for.",
+      "citations": [
+        {
+          "act": "Indian Contract Act",
+          "section": "74",
+          "title": "Compensation for breach of contract where penalty stipulated for",
+          "ref": "Indian Contract Act s.74"
+        }
+      ],
+      "evidence": {
+        "Indian Contract Act s.74": "Indian Contract Act 1872, section 74: Compensation for breach of contract where penalty stipulated for\n74. Compensation for breach of contract where penalty stipulated for.\u20141[When a contract has\nbeen broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the\ncontract contains any other stipulation by way of penalty, the party complaining of the breach is entitled,\nwhether or not actual damage or loss is proved to have been caused thereby, to receive from the party who\nhas broken the contract reasonable compensation not exceeding the amount so named or, as the case may be, the penalty stipulated for.       \n   Explanation.\u2014A stipulation for increased interest from the date of default may be a stipulation by\nway of penalty.]\n   Exception.\u2014When any person enters into any bail-bond, recognizance or other instrument of the\nsame nature, or, under the provisions of any law, or under the orders of the 2[Central Government] or of\nany 3[State Government], gives any bond for the performance of any public duty or act in which the\npublic are interested, he shall be liable, upon breach of the condition of any such instrument, to pay the\nwhole sum mention",
+        "The Companies Act, 2013 s.352": "( _8_ ) Any liquidator retaining any money which should have been paid by him into the Company Liquidation Dividend and Undistributed Assets Account under this section shall\u2014\n\n( _a_ ) pay interest on the amount so retained at the rate of twelve per cent. per annum and also pay such penalty as may be determined by the Registrar:"
+      },
+      "redraft": null,
+      "citation_verifier": null
+    },
+    {
+      "clause_id": "C8",
+      "type": "indemnity",
+      "has_issue": false,
+      "status": null,
+      "severity": "none",
+      "issue": "No risk flagged",
+      "research_skipped": true,
+      "supporting_quote": null,
+      "citations": [],
+      "evidence": null,
+      "redraft": null,
+      "citation_verifier": null
+    },
+    {
+      "clause_id": "C9",
+      "type": "arbitration",
+      "has_issue": false,
+      "status": null,
+      "severity": "none",
+      "issue": "No risk flagged",
+      "research_skipped": true,
+      "supporting_quote": null,
+      "citations": [],
+      "evidence": null,
+      "redraft": null,
+      "citation_verifier": null
+    }
+  ],
+  "findings": [
+    {
+      "clause_id": "C3",
+      "type": "termination",
+      "has_issue": true,
+      "status": "commercial_risk",
+      "severity": "medium",
+      "issue": "Unequal notice periods and lack of reason for termination",
+      "research_skipped": false,
+      "supporting_quote": "",
+      "citations": [],
+      "evidence": {
+        "The Companies Act, 2013 s.248": "he shall send a notice to the company and all the directors of the company, of his intention to remove the name of the company from the register of companies and requesting them to send their representations along with copies of the relevant documents, if any, within a period of thirty days from the date of the notice.\n\n> 1. Subs. by Notification No. S.O. 3400(E), s. 2 for certain words (w.e.f. 23-10-2017).",
+        "The Companies Act, 2013 s.243": "Act: The Companies Act, 2013 (2013) | India | Central | In Force\nChapter XVI: PREVENTION OF OPPRESSION AND MISMANAGEMENT | Section 243: Consequence of termination or modification of certain agreements.** \u2014( _1_ ) Where an order made und\n\n**243. Consequence of termination or modification of certain agreements.** \u2014( _1_ ) Where an order made under section 242 terminates, sets aside or modifies an agreement such as is referred to in sub-section ( _2_ ) of that section,\u2014\n\n( _a_ ) such order shall not give rise to any claims whatever against the company by any person for damages or for compensation for loss of office or in any other respect either in pursuance of the agreement or otherwise;\n\n( _b_ ) no managing director or other director or manager whose agreement is so terminated or set aside shall, for a period of five years from the date of the order terminating or setting aside the agreement, without the leave of the Tribunal, be appointed, or act, as the managing director or other director or manager of the company:\n\nProvided that the Tribunal shall not grant leave under this clause unless notice of the intention to apply for leave has been served on the Central Government and that",
+        "The Companies Act, 2013 s.168": "Act: The Companies Act, 2013 (2013) | India | Central | In Force\nChapter XI: ## APPOINTMENT AND QUALIFICATIONS OF DIRECTORS | Section 168: Resignation of director.** \u2014( _1_ ) A director may resign from his office by giving a notice in writ\n\n**168. Resignation of director.** \u2014( _1_ ) A director may resign from his office by giving a notice in writing to the company and the Board shall on receipt of such notice take note of the same and the company shall intimate the Registrar in such manner, within such time and in such form as may be prescribed and shall also place the fact of such resignation in the report of directors laid in the immediately following general meeting by the company:\n\nProvided that a[3] [director may also forward] a copy of his resignation along with detailed reasons for the resignation to the Registrar within thirty days of resignation in such manner as may be prescribed.\n\n( _2_ ) The resignation of a director shall take effect from the date on which the notice is received by the company or the date, if any, specified by the director in the notice, whichever is later:\n\nProvided that the director who has resigned shall be liable even after his resignation for the "
+      },
+      "redraft": null,
+      "citation_verifier": null
+    },
+    {
+      "clause_id": "C5",
+      "type": "non_compete",
+      "has_issue": true,
+      "status": "disputed",
+      "severity": "low",
+      "issue": "Unreasonable restraint of trade",
+      "research_skipped": false,
+      "supporting_quote": "\"Every agreement by which any one is restrained from exercising a lawful profession, trade or business of any kind, is to that extent void.\",",
+      "citations": [
+        {
+          "act": "Indian Contract Act",
+          "section": "27",
+          "title": "Agreement in restraint of trade, void",
+          "ref": "Indian Contract Act s.27",
+          "verdict": "related"
+        }
+      ],
+      "evidence": {
+        "Indian Contract Act s.27": "Indian Contract Act 1872, section 27: Agreement in restraint of trade, void\n27. Agreement in restraint of trade, void.\u2014Every agreement by which any one is restrained from\nexercising a lawful profession, trade or business of any kind, is to that extent void.\n    Exception 1.\u2014Saving of agreement not to carry on business of which good-will is sold.\u2014One\nwho sells the good-will of a business may agree with the buyer to refrain from carrying on a similarbusiness, within specified local limits, so long as the buyer, or any person deriving title to the good-will\nfrom him, carries on a like business therein, provided that such limits appear to the Court reasonable,\nregard being had to the nature of the business.\n    1*               *                   *                   *       *.",
+        "The Companies Act, 2013 s.3": "Act: The Companies Act, 2013 (2013) | India | Central | In Force\nChapter II: INCORPORATION OF COMPANY AND MATTERS INCIDENTAL THERETO | Section 3: Formation of company.** \u2014( _1_ ) A company may be formed for any lawful purpose by\u2014\n\n( _7_ ) Any provision in the memorandum or articles, in the case of a company limited by guarantee and not having a share capital, purporting to give any person a right to participate in the divisible profits of the company otherwise than as a member, shall be void."
+      },
+      "redraft": null,
+      "citation_verifier": null
+    },
+    {
+      "clause_id": "C6",
+      "type": "non_compete",
+      "has_issue": true,
+      "status": "verified",
+      "severity": "high",
+      "issue": "Unreasonable restraint of trade",
+      "research_skipped": false,
+      "supporting_quote": "Every agreement by which any one is restrained from exercising a lawful profession, trade or business of any kind, is to that extent void.",
+      "citations": [
+        {
+          "act": "Indian Contract Act",
+          "section": "27",
+          "title": "Agreement in restraint of trade, void",
+          "ref": "Indian Contract Act s.27",
+          "verdict": "supports",
+          "verifier_passed": true
+        }
+      ],
+      "evidence": {
+        "Indian Contract Act s.27": "Indian Contract Act 1872, section 27: Agreement in restraint of trade, void\n27. Agreement in restraint of trade, void.\u2014Every agreement by which any one is restrained from\nexercising a lawful profession, trade or business of any kind, is to that extent void.\n    Exception 1.\u2014Saving of agreement not to carry on business of which good-will is sold.\u2014One\nwho sells the good-will of a business may agree with the buyer to refrain from carrying on a similarbusiness, within specified local limits, so long as the buyer, or any person deriving title to the good-will\nfrom him, carries on a like business therein, provided that such limits appear to the Court reasonable,\nregard being had to the nature of the business.\n    1*               *                   *                   *       *.",
+        "The Companies Act, 2013 s.218": "Act: The Companies Act, 2013 (2013) | India | Central | In Force\nChapter XIV: INSPECTION, INQUIRY AND INVESTIGATION | Section 218: Protection of employees during investigation.** \u2014( _1_ ) Notwithstanding anything contained in any other law for the time being in force, if\u2014\n\n( _2_ ) If the company, other body corporate or person concerned does not receive within thirty days of making of application under sub-section ( _1_ ), the approval of the Tribunal, then and only then, the company, other body corporate or person concerned may proceed to take against the employee, the action proposed.\n\n( _3_ ) If the company, other body corporate or person concerned is dissatisfied with the objection raised by the Tribunal, it may, within a period of thirty days of the receipt of the notice of the objection, prefer an appeal to the Appellate Tribunal in such manner and on payment of such fees as may be prescribed.\n\n( _4_ ) The decision of the Appellate Tribunal on such appeal shall be final and binding on the Tribunal and on the company, other body corporate or person concerned.\n\n( _5_ ) For the removal of doubts, it is hereby declared that the provisions of this section shall have effect without"
+      },
+      "redraft": {
+        "outcome": "accepted",
+        "proposed_clause": "6.1 During the term of employment, the Employee shall not join, advise or work for any business in India that competes with the Company.",
+        "reason": "Eliminates the post\u2011termination restraint, thereby removing the unreasonable restraint of trade and ensuring compliance with Indian Contract Act s.27. The clause now limits the restriction to the employment period only, preserving the intended protection for the Company while remaining reasonable and enforceable.",
+        "critic_rounds": 3,
+        "critic_retries": 2,
+        "critic_notes": [
+          "Post-Employment Restraint of Trade. Limit the restriction to the employment term or reduce the period to a reasonable duration, e.g., 6 months.",
+          "post-term restraint of trade. Eliminate the post\u2011termination restriction or restrict it to the employment period."
+        ],
+        "previous_draft": null,
+        "candidate": null
+      },
+      "citation_verifier": {
+        "supported": true,
+        "note": "The answer correctly applies the Indian Contract Act s.27, which declares agreements restraining trade void, and does not add any claims beyond what the cited passage states."
+      }
+    },
+    {
+      "clause_id": "C7",
+      "type": "penalty_liquidated_damages",
+      "has_issue": true,
+      "status": "needs_review",
+      "severity": "high",
+      "issue": "Penalty clause for early resignation",
+      "research_skipped": false,
+      "supporting_quote": "reasonable compensation not exceeding the amount so named or, as the case may be, the penalty stipulated for.",
+      "citations": [
+        {
+          "act": "Indian Contract Act",
+          "section": "74",
+          "title": "Compensation for breach of contract where penalty stipulated for",
+          "ref": "Indian Contract Act s.74",
+          "verdict": "supports",
+          "verifier_passed": false
+        }
+      ],
+      "evidence": {
+        "Indian Contract Act s.74": "Indian Contract Act 1872, section 74: Compensation for breach of contract where penalty stipulated for\n74. Compensation for breach of contract where penalty stipulated for.\u20141[When a contract has\nbeen broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the\ncontract contains any other stipulation by way of penalty, the party complaining of the breach is entitled,\nwhether or not actual damage or loss is proved to have been caused thereby, to receive from the party who\nhas broken the contract reasonable compensation not exceeding the amount so named or, as the case may be, the penalty stipulated for.       \n   Explanation.\u2014A stipulation for increased interest from the date of default may be a stipulation by\nway of penalty.]\n   Exception.\u2014When any person enters into any bail-bond, recognizance or other instrument of the\nsame nature, or, under the provisions of any law, or under the orders of the 2[Central Government] or of\nany 3[State Government], gives any bond for the performance of any public duty or act in which the\npublic are interested, he shall be liable, upon breach of the condition of any such instrument, to pay the\nwhole sum mention",
+        "The Companies Act, 2013 s.352": "( _8_ ) Any liquidator retaining any money which should have been paid by him into the Company Liquidation Dividend and Undistributed Assets Account under this section shall\u2014\n\n( _a_ ) pay interest on the amount so retained at the rate of twelve per cent. per annum and also pay such penalty as may be determined by the Registrar:"
+      },
+      "redraft": null,
+      "citation_verifier": {
+        "supported": false,
+        "note": "The answer adds an interpretation that the clause is likely unenforceable under s.74, which is not directly supported by the cited passage that only states the complainant is entitled to reasonable compensation not exceeding the named amount."
+      }
+    },
+    {
+      "clause_id": "C8",
+      "type": "indemnity",
+      "has_issue": false,
+      "status": "no_issue",
+      "severity": "none",
+      "issue": "No risk flagged",
+      "research_skipped": true,
+      "supporting_quote": null,
+      "citations": [],
+      "evidence": null,
+      "redraft": null,
+      "citation_verifier": null
+    },
+    {
+      "clause_id": "C9",
+      "type": "arbitration",
+      "has_issue": false,
+      "status": "no_issue",
+      "severity": "none",
+      "issue": "No risk flagged",
+      "research_skipped": true,
+      "supporting_quote": null,
+      "citations": [],
+      "evidence": null,
+      "redraft": null,
+      "citation_verifier": null
+    }
+  ]
+}

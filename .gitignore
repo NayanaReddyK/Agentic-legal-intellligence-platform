@@ -9,3 +9,6 @@ uploads/
 frontend/node_modules/
 frontend/dist/
 frontend/*.tsbuildinfo
+nyaya_app.db
+app.zip
+chroma_db.zip

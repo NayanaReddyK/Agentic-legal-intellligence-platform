@@ -24,14 +24,61 @@ def _squash(s: str) -> str:
     return re.sub(r"[^a-z0-9]", "", _norm(s))
 
 
-def quote_verified(f: dict) -> bool:
-    """Code check: is the model's supporting quote really in the cited source text?"""
+def quote_matches_citation(f: dict, citation: dict) -> bool:
+    """Code check: is the model's supporting quote really in this citation's source text?"""
     q = _norm(f.get("supporting_quote") or "")
     parts = [p for p in re.split(r"\.\.\.|…", q) if len(re.sub(r"[^a-z0-9]", "", p)) >= 12]
     if not parts:
         return False
-    texts = [_squash(t) for t in (f.get("evidence") or {}).values()]
-    return all(any(_squash(p) in t for t in texts) for p in parts)
+    evidence = f.get("evidence") or {}
+    if citation.get("ref") not in evidence:
+        return False
+    text = _squash(evidence.get(citation.get("ref"), ""))
+    # The prompt asks for one source. Keep every excerpt in the same cited provision.
+    return all(_squash(part) in text for part in parts)
+
+
+def quote_verified(f: dict) -> bool:
+    """Code check: is the model's supporting quote really in the cited source text?"""
+    return any(quote_matches_citation(f, c) for c in f.get("citations", []))
+
+
+def withhold_unverified_citations(f: dict) -> None:
+    """Citations whose quote was not found in their source are not presented as law."""
+    kept, unverified = [], []
+    for c in f.get("citations") or []:
+        (kept if quote_matches_citation(f, c) else unverified).append(c)
+    f["citations"] = kept
+    f["unverified_citations"] = unverified
+
+
+def validate_citations(f: dict) -> list[dict]:
+    """Keep citations only when their reference and text match a retrieved record."""
+    evidence = f.get("evidence") if isinstance(f.get("evidence"), dict) else {}
+    retrieved = set(f.get("retrieved") or [])
+    valid, invalid = [], []
+    for citation in f.get("citations") or []:
+        if not isinstance(citation, dict):
+            invalid.append({"citation": citation, "reason": "Citation is not a record."})
+            continue
+        ref = citation.get("ref")
+        expected_ref = f"{citation.get('act', '')} s.{citation.get('section', '')}"
+        reason = None
+        if not ref or ref != expected_ref:
+            reason = "Reference does not match its act and section fields."
+        elif ref not in retrieved:
+            reason = "Reference was not in the retrieved source list."
+        elif not isinstance(evidence.get(ref), str) or not evidence[ref].strip():
+            reason = "No source text was stored for this reference."
+        if reason:
+            invalid.append({**citation, "reason": reason})
+        else:
+            valid.append(citation)
+
+    f["citations"] = valid
+    f["invalid_citations"] = invalid
+    f["citation_integrity"] = "rejected_invalid" if invalid else ("passed" if valid else "not_applicable")
+    return invalid
 
 
 def _check_applicability(todo: list[dict], clause_text: dict) -> dict:
@@ -62,6 +109,7 @@ Return a JSON list: [{{"i": int, "claim_matches_clause": bool, "citations": [{{"
 
 def review(findings: list[dict], clauses: list[dict]) -> list[dict]:
     clause_text = {c["id"]: c["text"] for c in clauses}
+    invalid_by_finding = {id(f): validate_citations(f) for f in findings}
     todo = [f for f in findings if f.get("has_issue") and f.get("clause_id")]
     try:
         results = _check_applicability(todo, clause_text) if todo else {}
@@ -78,7 +126,16 @@ def review(findings: list[dict], clauses: list[dict]) -> list[dict]:
         if not f.get("clause_id"):
             f["status"] = "rule_based"; continue          # missing-clause findings come from code, not the model
         if failed:
-            f["status"] = "unchecked"; f["reviewer_note"] = f"Review step failed: {failed}"; continue
+            f["status"] = "unchecked"
+            f["quote_verified"] = quote_verified(f)
+            withhold_unverified_citations(f)
+            note = f"Review step failed: {failed}"
+            invalid = invalid_by_finding[id(f)]
+            if invalid:
+                refs = ", ".join(c.get("ref", "(missing reference)") for c in invalid)
+                note += f" Citation integrity check removed invalid citation(s): {refs}."
+            f["reviewer_note"] = note
+            continue
         res = results.get(todo_ids[id(f)], {})
         verdicts = {c.get("ref"): c.get("verdict") for c in res.get("citations", [])}
         kept, dropped = [], []
@@ -89,13 +146,23 @@ def review(findings: list[dict], clauses: list[dict]) -> list[dict]:
         f["quote_verified"] = quote_verified(f)
         f["overstated"] = bool(res.get("overstated"))
         f["claim_matches_clause"] = res.get("claim_matches_clause", True) is not False
-        f["reviewer_note"] = res.get("note", "")
+        notes = [res.get("note", "")] if res.get("note") else []
+        invalid = invalid_by_finding[id(f)]
+        if invalid:
+            refs = ", ".join(c.get("ref", "(missing reference)") for c in invalid)
+            notes.append(f"Citation integrity check removed invalid citation(s): {refs}.")
         supported = any(c["verdict"] == "supports" for c in kept)
+        withhold_unverified_citations(f)
+        if f["unverified_citations"]:
+            refs = ", ".join(c.get("ref", "(missing reference)") for c in f["unverified_citations"])
+            notes.append(f"Not relied on: supporting quote was not found in {refs}.")
+        f["reviewer_note"] = " ".join(notes)
+        quote_supported = any(c["verdict"] == "supports" for c in f["citations"])
         if not f["claim_matches_clause"] or (f["overstated"] and not supported):
             f["status"] = "disputed"                      # reviewer thinks the finding is wrong: demote, keep for transparency
             f["original_severity"] = f["severity"]
             f["severity"], f["confidence"] = "low", "low"
-        elif supported and f["quote_verified"] and not f["overstated"]:
+        elif quote_supported and not f["overstated"]:
             f["status"] = "verified"
         elif supported:
             f["status"] = "needs_review"
@@ -106,6 +173,56 @@ def review(findings: list[dict], clauses: list[dict]) -> list[dict]:
     return findings
 
 
+def _quote_in_source(quote: str, source_text: str) -> bool:
+    from app.rag.citation_checks import quote_occurs_in_source
+
+    if quote_occurs_in_source(quote, source_text):
+        return True
+    parts = [p for p in re.split(r"\.\.\.|…", quote or "") if len(re.sub(r"[^a-z0-9]", "", p.lower())) >= 20]
+    return len(parts) > 1 and all(quote_occurs_in_source(p, source_text) for p in parts)
+
+
+def verify_citations_for_drafting(findings: list[dict], clauses: list[dict], ask=None) -> list[dict]:
+    """Run the research citation verifier on verified findings; only citations that pass may reach drafting.
+
+    A citation passes when the reviewer said it supports the claim and the supporting quote occurs in
+    its source text. The passing set must then pass the semantic support check, or none of it passes and
+    the finding is no longer treated as verified."""
+    from app.agents.legal_research import _verify_answer_support
+
+    clause_text = {c["id"]: c.get("text", "") for c in clauses}
+    for f in findings:
+        f.setdefault("verified_citations", [])
+        if f.get("status") != "verified" or not f.get("clause_id"):
+            continue
+        evidence = f.get("evidence") or {}
+        passed = [c for c in f.get("citations") or []
+                  if c.get("verdict") == "supports" and c.get("ref") in evidence
+                  and _quote_in_source(f.get("supporting_quote") or "", evidence[c["ref"]])]
+        if not passed:
+            f["citation_verifier"] = {"supported": False, "note": "No cited quote occurs in its source text."}
+        else:
+            support = _verify_answer_support(
+                f"Does Clause {f['clause_id']} carry this risk? Clause text: {clause_text.get(f['clause_id'], '')[:800]}",
+                f"{f.get('issue', '')}. {f.get('explanation', '')}",
+                [{"id": c["ref"], "label": c["ref"], "act": c.get("act", ""), "section": c.get("section", ""),
+                  "text": evidence[c["ref"]]} for c in passed],
+                ask=ask,
+            )
+            f["citation_verifier"] = support
+            if support.get("supported"):
+                f["verified_citations"] = passed
+                for c in f.get("citations") or []:
+                    c["verifier_passed"] = any(c is p for p in passed)
+                continue
+        for c in f.get("citations") or []:
+            c["verifier_passed"] = False
+        f["status"] = "needs_review"
+        note = f"Citation verifier did not confirm support: {f['citation_verifier'].get('note') or 'no reason given'}"
+        f["reviewer_note"] = f"{f.get('reviewer_note', '')} {note}".strip()
+    return findings
+
+
 STATUS_TEXT = {
     "verified": "Verified: cited statute supports the finding and the quoted words were found in the source.",
     "needs_review": "Needs lawyer review: statute is relevant, but the reviewer flagged the wording or the quote.",
@@ -113,6 +230,7 @@ STATUS_TEXT = {
     "rule_based": "Gap detected by rule: expected clause is absent.",
     "disputed": "Disputed: the reviewer believes this finding is inaccurate or overstated. Shown for transparency only.",
     "unchecked": "Not checked: the review step failed.",
+    "needs_human_review": "Needs human review: the automatic redraft failed the critic after 2 retries and was withheld.",
 }
 
 
@@ -134,6 +252,9 @@ def render_markdown(report: dict) -> str:
               f["explanation"], "", f"**Suggested fix:** {f['suggested_fix']}", ""]
         if f["citations"]:
             L.append("**Sources:** " + "; ".join(c["ref"] for c in f["citations"]))
+        if f.get("unverified_citations"):
+            L.append("**Unverified references (quote not found in source; not relied on):** "
+                     + "; ".join(c["ref"] for c in f["unverified_citations"]))
         L.append(f"**Review status:** {STATUS_TEXT.get(f['status'], f['status'])}")
         if f.get("overstated") and f["status"] != "disputed":
             L.append("**Warning:** the reviewer judged this explanation overstated. Treat the legal claim with caution.")

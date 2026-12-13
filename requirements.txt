@@ -2,6 +2,13 @@ fastapi
 uvicorn
 pydantic
 python-dotenv
+python-multipart
+sqlalchemy==2.0.38
+psycopg[binary]
+argon2-cffi
+pyjwt
+cryptography
+requests
 langgraph
 chromadb
 numpy
@@ -10,7 +17,10 @@ transformers
 tqdm
 rank-bm25
 pymupdf
+pypdf
 pyarrow
 python-docx
 streamlit
 openai
+pytest
+httpx

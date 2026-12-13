@@ -4,10 +4,9 @@ import sys
 import chromadb
 from rank_bm25 import BM25Okapi
 
-from app.rag.embeddings import BGEEncoder
 
-
-_model = BGEEncoder("BAAI/bge-small-en-v1.5")
+_model = None
+_model_attempted = False
 _col = chromadb.PersistentClient(path="chroma_db").get_collection("statutes")
 _history_col = None
 _history_collection_checked = False
@@ -54,6 +53,39 @@ def _get_history_collection():
     return _history_col
 
 
+def _get_model():
+    """Lazy-load BGE encoder once; return None if torch cannot initialize (e.g. reload)."""
+    global _model, _model_attempted
+    if not _model_attempted:
+        _model_attempted = True
+        try:
+            from app.rag.embeddings import BGEEncoder
+
+            _model = BGEEncoder("BAAI/bge-small-en-v1.5")
+        except Exception:
+            _model = None
+    return _model
+
+
+def _bm25_only_search(query: str, k: int) -> list[dict]:
+    bm25, records = _get_bm25()
+    if not records:
+        return []
+    scores = bm25.get_scores(_tokens(query))
+    top = sorted(range(len(scores)), key=scores.__getitem__, reverse=True)[: max(k * 4, k)]
+    out, seen = [], set()
+    for idx in top:
+        document, metadata = records[idx]
+        key = _provision_key(metadata)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append({"text": document, "meta": metadata, "distance": None})
+        if len(out) >= k:
+            break
+    return out
+
+
 def search(query: str, k: int = 4, mode: str = "dense") -> list[dict]:
     if k <= 0 or not query.strip():
         return []
@@ -63,7 +95,11 @@ def search(query: str, k: int = 4, mode: str = "dense") -> list[dict]:
     if collection_size == 0:
         return []
 
-    emb = _model.encode([PREFIX + query], normalize_embeddings=True)[0].tolist()
+    model = _get_model()
+    if model is None:
+        return _bm25_only_search(query, k)
+
+    emb = model.encode([PREFIX + query], normalize_embeddings=True)[0].tolist()
     candidate_k = min(collection_size, max(k * 8, k + 16))
     dense = _col.query(query_embeddings=[emb], n_results=candidate_k)
 
@@ -124,7 +160,11 @@ def search_mca_history(query: str, k: int = 3) -> list[dict]:
     if collection is None or collection.count() == 0:
         return []
 
-    embedding = _model.encode([PREFIX + query], normalize_embeddings=True)[0].tolist()
+    model = _get_model()
+    if model is None:
+        return []
+
+    embedding = model.encode([PREFIX + query], normalize_embeddings=True)[0].tolist()
     candidate_k = min(collection.count(), max(k * 8, k + 16))
     result = collection.query(
         query_embeddings=[embedding],
