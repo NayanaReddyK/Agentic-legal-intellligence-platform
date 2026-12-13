@@ -1,0 +1,652 @@
+{
+  "date": "2026-12-13T20:31",
+  "model": "openai/gpt-oss-20b",
+  "review_model": "qwen/qwen3.8-27b",
+  "cache": "fresh (C:\\Users\\NAYANA~1\\AppData\\Local\\Temp\\nyaya_eval_cache_svxfs24c)",
+  "contracts": [
+    "contract_01",
+    "contract_02",
+    "contract_03",
+    "contract_04",
+    "contract_05"
+  ],
+  "clause_type": {
+    "per_type": {
+      "arbitration": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "fp_unlabelled": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "indemnity": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "fp_unlabelled": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "non_compete": {
+        "tp": 5,
+        "fp": 3,
+        "fn": 0,
+        "fp_unlabelled": 3,
+        "precision": 0.625,
+        "recall": 1.0,
+        "f1": 0.769
+      },
+      "penalty_liquidated_damages": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "fp_unlabelled": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "termination": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "fp_unlabelled": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "micro": {
+      "tp": 19,
+      "fp": 3,
+      "fn": 0,
+      "fp_unlabelled": 3,
+      "precision": 0.864,
+      "recall": 1.0,
+      "f1": 0.927
+    },
+    "macro": {
+      "precision": 0.925,
+      "recall": 1.0,
+      "f1": 0.954
+    }
+  },
+  "recall_at_k": {
+    "dense": {
+      "n": 13,
+      "R@1": 0.077,
+      "R@3": 0.154,
+      "R@5": 0.154,
+      "per_clause": [
+        {
+          "contract": "contract_01",
+          "clause": "C4",
+          "gold": [
+            "Indian Contract Act s.27"
+          ],
+          "top5": [
+            "The Companies Act, 2013 s.48",
+            "The Companies Act, 2013 s.3",
+            "The Companies Act, 2013 s.470",
+            "The Companies Act, 2013 s.10A",
+            "The Companies Act, 2013 s.89"
+          ],
+          "R@1": 0.0,
+          "R@3": 0.0,
+          "R@5": 0.0
+        },
+        {
+          "contract": "contract_01",
+          "clause": "C5",
+          "gold": [
+            "Indian Contract Act s.74"
+          ],
+          "top5": [
+            "The Companies Act, 2013 s.171",
+            "The Companies Act, 2013 s.197",
+            "The Companies Act, 2013 s.124",
+            "The Companies Act, 2013 s.94",
+            "The Companies Act, 2013 s.247"
+          ],
+          "R@1": 0.0,
+          "R@3": 0.0,
+          "R@5": 0.0
+        },
+        {
+          "contract": "contract_01",
+          "clause": "C6",
+          "gold": [
+            "Indian Contract Act s.124",
+            "Indian Contract Act s.125"
+          ],
+          "top5": [
+            "Indian Contract Act s.124",
+            "The Companies Act, 2013 s.1",
+            "The Companies Act, 2013 s.8",
+            "Indian Contract Act s.224",
+            "The Companies Act, 2013 s.447"
+          ],
+          "R@1": 0.5,
+          "R@3": 0.5,
+          "R@5": 0.5
+        },
+        {
+          "contract": "contract_01",
+          "clause": "C8",
+          "gold": [
+            "Arbitration and Conciliation Act s.10",
+            "Arbitration and Conciliation Act s.11",
+            "Arbitration and Conciliation Act s.12",
+            "Arbitration and Conciliation Act s.20"
+          ],
+          "top5": [
+            "Arbitration and Conciliation Act s.8",
+            "Arbitration and Conciliation Act s.21",
+            "Arbitration and Conciliation Act s.2",
+            "Arbitration and Conciliation Act s.28",
+            "Arbitration and Conciliation Act s.26"
+          ],
+          "R@1": 0.0,
+          "R@3": 0.0,
+          "R@5": 0.0
+        },
+        {
+          "contract": "contract_02",
+          "clause": "C6",
+          "gold": [
+            "Indian Contract Act s.27"
+          ],
+          "top5": [
+            "The Companies Act, 2013 s.218",
+            "The Companies Act, 2013 s.470",
+            "The Companies Act, 2013 s.89",
+            "The Companies Act, 2013 s.233",
+            "The Companies Act, 2013 s.1"
+          ],
+          "R@1": 0.0,
+          "R@3": 0.0,
+          "R@5": 0.0
+        },
+        {
+          "contract": "contract_02",
+          "clause": "C7",
+          "gold": [
+            "Indian Contract Act s.74"
+          ],
+          "top5": [
+            "The Companies Act, 2013 s.352",
+            "The Companies Act, 2013 s.171",
+            "Indian Contract Act s.74",
+            "The Companies Act, 2013 s.247",
+            "The Companies Act, 2013 s.121"
+          ],
+          "R@1": 0.0,
+          "R@3": 1.0,
+          "R@5": 1.0
+        },
+        {
+          "contract": "contract_03",
+          "clause": "C4",
+          "gold": [
+            "Indian Contract Act s.74"
+          ],
+          "top5": [
+            "Specific Relief Act s.23",
+            "The Companies Act, 2013 s.352",
+            "The Companies Act, 2013 s.275",
+            "The Companies Act, 2013 s.403",
+            "The Companies Act, 2013 s.299"
+          ],
+          "R@1": 0.0,
+          "R@3": 0.0,
+          "R@5": 0.0
+        },
+        {
+          "contract": "contract_03",
+          "clause": "C6",
+          "gold": [
+            "Indian Contract Act s.124",
+            "Indian Contract Act s.125"
+          ],
+          "top5": [
+            "Indian Contract Act s.124",
+            "The Companies Act, 2013 s.1",
+            "Indian Contract Act s.224",
+            "Indian Contract Act s.222",
+            "The Companies Act, 2013 s.299"
+          ],
+          "R@1": 0.5,
+          "R@3": 0.5,
+          "R@5": 0.5
+        },
+        {
+          "contract": "contract_03",
+          "clause": "C7",
+          "gold": [
+            "Indian Contract Act s.27"
+          ],
+          "top5": [
+            "The Companies Act, 2013 s.470",
+            "The Companies Act, 2013 s.387",
+            "The Companies Act, 2013 s.233",
+            "The Companies Act, 2013 s.366",
+            "The Companies Act, 2013 s.333"
+          ],
+          "R@1": 0.0,
+          "R@3": 0.0,
+          "R@5": 0.0
+        },
+        {
+          "contract": "contract_04",
+          "clause": "C6",
+          "gold": [
+            "Indian Contract Act s.27"
+          ],
+          "top5": [
+            "The Companies Act, 2013 s.333",
+            "The Companies Act, 2013 s.233",
+            "The Companies Act, 2013 s.470",
+            "The Companies Act, 2013 s.387",
+            "The Companies Act, 2013 s.243"
+          ],
+          "R@1": 0.0,
+          "R@3": 0.0,
+          "R@5": 0.0
+        },
+        {
+          "contract": "contract_04",
+          "clause": "C7",
+          "gold": [
+            "Indian Contract Act s.74"
+          ],
+          "top5": [
+            "The Companies Act, 2013 s.1",
+            "The Companies Act, 2013 s.121",
+            "The Companies Act, 2013 s.352",
+            "The Companies Act, 2013 s.147",
+            "The Companies Act, 2013 s.171"
+          ],
+          "R@1": 0.0,
+          "R@3": 0.0,
+          "R@5": 0.0
+        },
+        {
+          "contract": "contract_05",
+          "clause": "C4",
+          "gold": [
+            "Indian Contract Act s.74"
+          ],
+          "top5": [
+            "The Companies Act, 2013 s.171",
+            "The Companies Act, 2013 s.247",
+            "The Companies Act, 2013 s.352",
+            "The Companies Act, 2013 s.94",
+            "The Companies Act, 2013 s.39"
+          ],
+          "R@1": 0.0,
+          "R@3": 0.0,
+          "R@5": 0.0
+        },
+        {
+          "contract": "contract_05",
+          "clause": "C6",
+          "gold": [
+            "Indian Contract Act s.27"
+          ],
+          "top5": [
+            "The Companies Act, 2013 s.470",
+            "The Companies Act, 2013 s.233",
+            "The Companies Act, 2013 s.393",
+            "The Companies Act, 2013 s.433",
+            "The Companies Act, 2013 s.236"
+          ],
+          "R@1": 0.0,
+          "R@3": 0.0,
+          "R@5": 0.0
+        }
+      ]
+    },
+    "hybrid": {
+      "n": 13,
+      "R@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.327,
+      "per_clause": [
+        {
+          "contract": "contract_01",
+          "clause": "C4",
+          "gold": [
+            "Indian Contract Act s.27"
+          ],
+          "top5": [
+            "The Companies Act, 2013 s.470",
+            "The Companies Act, 2013 s.1",
+            "The Companies Act, 2013 s.3",
+            "The Companies Act, 2013 s.149",
+            "The Companies Act, 2013 s.89"
+          ],
+          "R@1": 0.0,
+          "R@3": 0.0,
+          "R@5": 0.0
+        },
+        {
+          "contract": "contract_01",
+          "clause": "C5",
+          "gold": [
+            "Indian Contract Act s.74"
+          ],
+          "top5": [
+            "The Companies Act, 2013 s.470",
+            "The Companies Act, 2013 s.1",
+            "The Companies Act, 2013 s.89",
+            "The Companies Act, 2013 s.352",
+            "Indian Contract Act s.74"
+          ],
+          "R@1": 0.0,
+          "R@3": 0.0,
+          "R@5": 1.0
+        },
+        {
+          "contract": "contract_01",
+          "clause": "C6",
+          "gold": [
+            "Indian Contract Act s.124",
+            "Indian Contract Act s.125"
+          ],
+          "top5": [
+            "The Companies Act, 2013 s.470",
+            "The Companies Act, 2013 s.1",
+            "The Companies Act, 2013 s.89",
+            "The Companies Act, 2013 s.333",
+            "The Companies Act, 2013 s.3"
+          ],
+          "R@1": 0.0,
+          "R@3": 0.0,
+          "R@5": 0.0
+        },
+        {
+          "contract": "contract_01",
+          "clause": "C8",
+          "gold": [
+            "Arbitration and Conciliation Act s.10",
+            "Arbitration and Conciliation Act s.11",
+            "Arbitration and Conciliation Act s.12",
+            "Arbitration and Conciliation Act s.20"
+          ],
+          "top5": [
+            "Arbitration and Conciliation Act s.1",
+            "Arbitration and Conciliation Act s.34",
+            "Arbitration and Conciliation Act s.28",
+            "Arbitration and Conciliation Act s.8",
+            "Arbitration and Conciliation Act s.12"
+          ],
+          "R@1": 0.0,
+          "R@3": 0.0,
+          "R@5": 0.25
+        },
+        {
+          "contract": "contract_02",
+          "clause": "C6",
+          "gold": [
+            "Indian Contract Act s.27"
+          ],
+          "top5": [
+            "The Companies Act, 2013 s.1",
+            "The Companies Act, 2013 s.470",
+            "The Companies Act, 2013 s.327",
+            "The Companies Act, 2013 s.218",
+            "The Companies Act, 2013 s.89"
+          ],
+          "R@1": 0.0,
+          "R@3": 0.0,
+          "R@5": 0.0
+        },
+        {
+          "contract": "contract_02",
+          "clause": "C7",
+          "gold": [
+            "Indian Contract Act s.74"
+          ],
+          "top5": [
+            "The Companies Act, 2013 s.1",
+            "The Companies Act, 2013 s.470",
+            "The Companies Act, 2013 s.2",
+            "The Companies Act, 2013 s.352",
+            "The Companies Act, 2013 s.327"
+          ],
+          "R@1": 0.0,
+          "R@3": 0.0,
+          "R@5": 0.0
+        },
+        {
+          "contract": "contract_03",
+          "clause": "C4",
+          "gold": [
+            "Indian Contract Act s.74"
+          ],
+          "top5": [
+            "The Companies Act, 2013 s.1",
+            "The Companies Act, 2013 s.470",
+            "The Companies Act, 2013 s.352",
+            "Indian Contract Act s.74",
+            "The Companies Act, 2013 s.454"
+          ],
+          "R@1": 0.0,
+          "R@3": 0.0,
+          "R@5": 1.0
+        },
+        {
+          "contract": "contract_03",
+          "clause": "C6",
+          "gold": [
+            "Indian Contract Act s.124",
+            "Indian Contract Act s.125"
+          ],
+          "top5": [
+            "The Companies Act, 2013 s.470",
+            "The Companies Act, 2013 s.1",
+            "The Companies Act, 2013 s.333",
+            "Specific Relief Act s.13",
+            "The Companies Act, 2013 s.8"
+          ],
+          "R@1": 0.0,
+          "R@3": 0.0,
+          "R@5": 0.0
+        },
+        {
+          "contract": "contract_03",
+          "clause": "C7",
+          "gold": [
+            "Indian Contract Act s.27"
+          ],
+          "top5": [
+            "The Companies Act, 2013 s.470",
+            "The Companies Act, 2013 s.1",
+            "The Companies Act, 2013 s.2",
+            "The Companies Act, 2013 s.387",
+            "The Companies Act, 2013 s.149"
+          ],
+          "R@1": 0.0,
+          "R@3": 0.0,
+          "R@5": 0.0
+        },
+        {
+          "contract": "contract_04",
+          "clause": "C6",
+          "gold": [
+            "Indian Contract Act s.27"
+          ],
+          "top5": [
+            "The Companies Act, 2013 s.470",
+            "The Companies Act, 2013 s.1",
+            "The Companies Act, 2013 s.387",
+            "The Companies Act, 2013 s.149",
+            "The Companies Act, 2013 s.243"
+          ],
+          "R@1": 0.0,
+          "R@3": 0.0,
+          "R@5": 0.0
+        },
+        {
+          "contract": "contract_04",
+          "clause": "C7",
+          "gold": [
+            "Indian Contract Act s.74"
+          ],
+          "top5": [
+            "The Companies Act, 2013 s.470",
+            "The Companies Act, 2013 s.1",
+            "The Companies Act, 2013 s.124",
+            "Indian Contract Act s.74",
+            "The Companies Act, 2013 s.352"
+          ],
+          "R@1": 0.0,
+          "R@3": 0.0,
+          "R@5": 1.0
+        },
+        {
+          "contract": "contract_05",
+          "clause": "C4",
+          "gold": [
+            "Indian Contract Act s.74"
+          ],
+          "top5": [
+            "The Companies Act, 2013 s.1",
+            "The Companies Act, 2013 s.470",
+            "The Companies Act, 2013 s.10",
+            "The Companies Act, 2013 s.2",
+            "Indian Contract Act s.74"
+          ],
+          "R@1": 0.0,
+          "R@3": 0.0,
+          "R@5": 1.0
+        },
+        {
+          "contract": "contract_05",
+          "clause": "C6",
+          "gold": [
+            "Indian Contract Act s.27"
+          ],
+          "top5": [
+            "The Companies Act, 2013 s.470",
+            "The Companies Act, 2013 s.1",
+            "The Companies Act, 2013 s.2",
+            "The Companies Act, 2013 s.243",
+            "The Companies Act, 2013 s.378ZN"
+          ],
+          "R@1": 0.0,
+          "R@3": 0.0,
+          "R@5": 0.0
+        }
+      ]
+    }
+  },
+  "citation_verifier": {
+    "verified_findings_checked": 8,
+    "passed": 3,
+    "rejected_quote_not_in_source": 2,
+    "rejected_support": 3
+  },
+  "unverifiable": {
+    "off": {
+      "shown": 14,
+      "unverifiable": 0
+    },
+    "on": {
+      "shown": 13,
+      "unverifiable": 0
+    }
+  },
+  "risk_gate": {
+    "candidate_clauses": 28,
+    "flagged": 22,
+    "research_skipped": 6
+  },
+  "critic": {
+    "passed_after_retry": 3
+  },
+  "status_counts": {
+    "commercial_risk": 8,
+    "needs_review": 5,
+    "rule_based": 5,
+    "disputed": 2,
+    "verified": 3,
+    "no_issue": 6,
+    "unchecked": 4
+  },
+  "groq_calls": 62,
+  "per_contract": [
+    {
+      "contract": "contract_01",
+      "groq_calls": 10,
+      "seconds": 48.2,
+      "skipped": 0,
+      "off": [
+        3,
+        0
+      ],
+      "on": [
+        2,
+        0
+      ]
+    },
+    {
+      "contract": "contract_02",
+      "groq_calls": 16,
+      "seconds": 151.2,
+      "skipped": 2,
+      "off": [
+        3,
+        0
+      ],
+      "on": [
+        3,
+        0
+      ]
+    },
+    {
+      "contract": "contract_03",
+      "groq_calls": 13,
+      "seconds": 124.3,
+      "skipped": 1,
+      "off": [
+        2,
+        0
+      ],
+      "on": [
+        2,
+        0
+      ]
+    },
+    {
+      "contract": "contract_04",
+      "groq_calls": 15,
+      "seconds": 148.6,
+      "skipped": 1,
+      "off": [
+        3,
+        0
+      ],
+      "on": [
+        3,
+        0
+      ]
+    },
+    {
+      "contract": "contract_05",
+      "groq_calls": 8,
+      "seconds": 88.4,
+      "skipped": 2,
+      "off": [
+        3,
+        0
+      ],
+      "on": [
+        3,
+        0
+      ]
+    }
+  ]
+}

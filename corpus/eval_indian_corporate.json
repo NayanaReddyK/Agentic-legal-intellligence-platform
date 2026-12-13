@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "domain": "Indian corporate law — company-law compliance and commercial agreements",
+  "note": "Diagnostic evaluation set for deterministic compliance applicability, quote verification, inconsistency detection, and drafting guardrails.",
+  "compliance_cases": [
+    {
+      "id": "EVAL-COMP-01",
+      "description": "Indian company + foreign party + personal data + missing date",
+      "metadata": {
+        "contract_type": "Services Agreement",
+        "parties": [{"name": "Acme India Pvt. Ltd."}, {"name": "Global Inc."}],
+        "governing_law": "Laws of India"
+      },
+      "text": "Acme India Pvt. Ltd. engages Global Inc., a Delaware corporation, to process personal data of Indian users for INR 15,00,000. Governed by laws of India.",
+      "expected_applicability": {
+        "CORP-AUTH-01": "applicable",
+        "CORP-XB-01": "applicable",
+        "CORP-DPDP-01": "applicable",
+        "CORP-RPT-01": "not_applicable"
+      },
+      "expected_deterministic": {
+        "CORP-EXEC-01": "non_compliant",
+        "CORP-POL-01": "compliant"
+      }
+    },
+    {
+      "id": "EVAL-COMP-02",
+      "description": "Related-party corporate agreement with effective date & confidentiality",
+      "metadata": {
+        "contract_type": "Related Party Supply Agreement",
+        "parties": [{"name": "Alpha Ltd."}, {"name": "Alpha Holdings Pvt. Ltd."}],
+        "effective_date": "2026-04-01",
+        "governing_law": "Laws of India"
+      },
+      "text": "Dated 2026-04-01. Alpha Ltd. and its subsidiary Alpha Holdings Pvt. Ltd. (related party under Section 188) agree to keep all information strictly confidential. Governed by laws of India. Authorised Signatory: Rajesh Kumar.",
+      "expected_applicability": {
+        "CORP-RPT-01": "applicable",
+        "CORP-XB-01": "not_applicable",
+        "CORP-DPDP-01": "not_applicable"
+      },
+      "expected_deterministic": {
+        "CORP-EXEC-01": "compliant",
+        "CORP-POL-02": "compliant",
+        "CORP-AUTH-01": "compliant"
+      }
+    },
+    {
+      "id": "EVAL-COMP-03",
+      "description": "Missing governing law -> cannot_determine on India-specific stamp duty rule",
+      "metadata": {
+        "contract_type": "NDA",
+        "parties": [{"name": "Solo Traders"}],
+        "governing_law": null
+      },
+      "text": "Confidentiality agreement between Solo Traders and Partner.",
+      "expected_applicability": {
+        "CORP-AUTH-01": "not_applicable",
+        "CORP-EXEC-02": "cannot_determine"
+      },
+      "expected_deterministic": {
+        "CORP-POL-01": "non_compliant",
+        "CORP-POL-02": "compliant"
+      }
+    }
+  ],
+  "quote_verification_cases": [
+    {
+      "id": "EVAL-QUOTE-01",
+      "source": "Every director of a company shall act in good faith in order to promote the objects of the company for the benefit of its members as a whole.",
+      "quote": "act in good faith in order to promote the objects of the company",
+      "expected": true
+    },
+    {
+      "id": "EVAL-QUOTE-02",
+      "source": "Every director of a company shall act in good faith in order to promote the objects of the company.",
+      "quote": "directors must maximize quarterly shareholder dividends at all costs",
+      "expected": false
+    }
+  ],
+  "pii_redaction_cases": [
+    {
+      "id": "EVAL-PII-01",
+      "text": "Contact rajesh@acme.in, PAN ABCDE1234F, Phone +91 9876543210, IFSC HDFC0001234.",
+      "expected_tokens": ["[REDACTED_EMAIL]", "[REDACTED_PAN]", "[REDACTED_PHONE]", "[REDACTED_IFSC]"]
+    }
+  ],
+  "inconsistency_cases": [
+    {
+      "id": "EVAL-INC-01",
+      "clauses": [
+        {"id": "1", "heading": "1. Scope", "text": "Acme Pvt. Ltd. shall comply with Clause 42."}
+      ],
+      "metadata": {"effective_date": "2026-01-01", "agreement_date": "2026-02-01", "parties": []},
+      "expected_types": ["broken_cross_reference", "date_mismatch"]
+    }
+  ]
+}

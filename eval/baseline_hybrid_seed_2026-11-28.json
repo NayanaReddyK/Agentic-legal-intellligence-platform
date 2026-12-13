@@ -1,0 +1,463 @@
+{
+  "dataset": "eval\\india_corporate_retrieval.jsonl",
+  "retrieval_mode": "hybrid",
+  "queries": 14,
+  "metrics": {
+    "recall@1": 0.2857142857142857,
+    "mrr@1": 0.2857142857142857,
+    "recall@3": 0.7142857142857143,
+    "mrr@3": 0.46428571428571425,
+    "recall@5": 0.7857142857142857,
+    "mrr@5": 0.4821428571428571
+  },
+  "details": [
+    {
+      "id": "ca2013_s007",
+      "rank": null,
+      "expected": [
+        [
+          "IND_central_2114",
+          "7"
+        ]
+      ],
+      "retrieved": [
+        [
+          "REG_MCA_mcanotifications246334245gsr42e",
+          "3"
+        ],
+        [
+          "REG_MCA_mcanotifications14282gsr257e",
+          "2"
+        ],
+        [
+          "IND_central_2114",
+          "206"
+        ],
+        [
+          "IND_central_2114",
+          "137"
+        ],
+        [
+          "REG_MCA_mcanotifications14220gsr349e",
+          "2"
+        ]
+      ]
+    },
+    {
+      "id": "ca2013_s012",
+      "rank": 2,
+      "expected": [
+        [
+          "IND_central_2114",
+          "12"
+        ]
+      ],
+      "retrieved": [
+        [
+          "REG_MCA_mcanotifications13570gsr46e",
+          "2"
+        ],
+        [
+          "IND_central_2114",
+          "12"
+        ],
+        [
+          "REG_MCA_mcanotifications549670356gsr443e",
+          "2"
+        ],
+        [
+          "REG_MCA_mcanotifications14289gsr250e",
+          "4"
+        ],
+        [
+          "REG_MCA_mcanotifications241120753gsr44e",
+          "2"
+        ]
+      ]
+    },
+    {
+      "id": "ca2013_s062",
+      "rank": 2,
+      "expected": [
+        [
+          "IND_central_2114",
+          "62"
+        ]
+      ],
+      "retrieved": [
+        [
+          "REG_MCA_mcanotifications14220gsr349e",
+          "1"
+        ],
+        [
+          "IND_central_2114",
+          "62"
+        ],
+        [
+          "REG_MCA_mcanotifications246334245gsr42e",
+          "11"
+        ],
+        [
+          "IND_central_2114",
+          "65"
+        ],
+        [
+          "IND_central_2114",
+          "43"
+        ]
+      ]
+    },
+    {
+      "id": "ca2013_s073",
+      "rank": 3,
+      "expected": [
+        [
+          "IND_central_2114",
+          "73"
+        ]
+      ],
+      "retrieved": [
+        [
+          "REG_MCA_mcaacts2803973prohibitiononacceptanceofd",
+          "1"
+        ],
+        [
+          "REG_MCA_mcaacts6041chaptervacceptanceofdepositsb",
+          "1"
+        ],
+        [
+          "IND_central_2114",
+          "73"
+        ],
+        [
+          "IND_central_2114",
+          "76"
+        ],
+        [
+          "REG_MCA_mcanotifications246334245gsr42e",
+          "3"
+        ]
+      ]
+    },
+    {
+      "id": "ca2013_s092",
+      "rank": 3,
+      "expected": [
+        [
+          "IND_central_2114",
+          "92"
+        ]
+      ],
+      "retrieved": [
+        [
+          "REG_MCA_mcaacts2950792annualreturn",
+          "92"
+        ],
+        [
+          "REG_MCA_mcanotifications13489gsr159e",
+          "2"
+        ],
+        [
+          "IND_central_2114",
+          "92"
+        ],
+        [
+          "REG_MCA_mcanotifications14296gsr260e",
+          "6"
+        ],
+        [
+          "IND_central_2114",
+          "5"
+        ]
+      ]
+    },
+    {
+      "id": "ca2013_s096",
+      "rank": 4,
+      "expected": [
+        [
+          "IND_central_2114",
+          "96"
+        ]
+      ],
+      "retrieved": [
+        [
+          "REG_MCA_mcanotifications14220gsr349e",
+          "1"
+        ],
+        [
+          "IND_central_2114",
+          "37ZA"
+        ],
+        [
+          "REG_MCA_mcanotifications246334245gsr42e",
+          "3"
+        ],
+        [
+          "IND_central_2114",
+          "96"
+        ],
+        [
+          "REG_MCA_mcanotifications246334245gsr42e",
+          "11"
+        ]
+      ]
+    },
+    {
+      "id": "ca2013_s118",
+      "rank": null,
+      "expected": [
+        [
+          "IND_central_2114",
+          "118"
+        ]
+      ],
+      "retrieved": [
+        [
+          "REG_MCA_mcanotifications14220gsr349e",
+          "1"
+        ],
+        [
+          "REG_MCA_mcanotifications14096gsr936e",
+          "7"
+        ],
+        [
+          "REG_MCA_mcanotifications246334245gsr42e",
+          "3"
+        ],
+        [
+          "REG_MCA_mcanotifications14284gsr249e",
+          "2"
+        ],
+        [
+          "REG_MCA_mcanotifications246334245gsr42e",
+          "11"
+        ]
+      ]
+    },
+    {
+      "id": "ca2013_s123",
+      "rank": 2,
+      "expected": [
+        [
+          "IND_central_2114",
+          "123"
+        ]
+      ],
+      "retrieved": [
+        [
+          "REG_MCA_mcanotifications14220gsr349e",
+          "1"
+        ],
+        [
+          "IND_central_2114",
+          "123"
+        ],
+        [
+          "REG_MCA_mcanotifications246334245gsr42e",
+          "3"
+        ],
+        [
+          "IND_central_2114",
+          "470"
+        ],
+        [
+          "REG_MCA_mcanotifications246334245gsr42e",
+          "11"
+        ]
+      ]
+    },
+    {
+      "id": "ca2013_s135",
+      "rank": 1,
+      "expected": [
+        [
+          "IND_central_2114",
+          "135"
+        ]
+      ],
+      "retrieved": [
+        [
+          "IND_central_2114",
+          "135"
+        ],
+        [
+          "REG_MCA_mcanotifications13517gsr40e",
+          "2"
+        ],
+        [
+          "REG_MCA_mcanotifications540947478gsr357e",
+          "7"
+        ],
+        [
+          "REG_MCA_mcanotifications14296gsr260e",
+          "6"
+        ],
+        [
+          "IND_central_2114",
+          "5"
+        ]
+      ]
+    },
+    {
+      "id": "ca2013_s149",
+      "rank": 1,
+      "expected": [
+        [
+          "IND_central_2114",
+          "149"
+        ]
+      ],
+      "retrieved": [
+        [
+          "IND_central_2114",
+          "149"
+        ],
+        [
+          "IND_central_2114",
+          "1"
+        ],
+        [
+          "REG_MCA_mcanotifications14220gsr349e",
+          "1"
+        ],
+        [
+          "IND_central_2114",
+          "134"
+        ],
+        [
+          "IND_central_2114",
+          "3"
+        ]
+      ]
+    },
+    {
+      "id": "ca2013_s166",
+      "rank": null,
+      "expected": [
+        [
+          "IND_central_2114",
+          "166"
+        ]
+      ],
+      "retrieved": [
+        [
+          "REG_MCA_mcanotifications14220gsr349e",
+          "1"
+        ],
+        [
+          "REG_MCA_mcanotifications14096gsr936e",
+          "7"
+        ],
+        [
+          "IND_central_2114",
+          "149"
+        ],
+        [
+          "IND_central_2114",
+          "470"
+        ],
+        [
+          "IND_central_2114",
+          "1"
+        ]
+      ]
+    },
+    {
+      "id": "ca2013_s173",
+      "rank": 3,
+      "expected": [
+        [
+          "IND_central_2114",
+          "173"
+        ]
+      ],
+      "retrieved": [
+        [
+          "REG_MCA_mcanotifications14220gsr349e",
+          "1"
+        ],
+        [
+          "REG_MCA_mcanotifications246334245gsr42e",
+          "3"
+        ],
+        [
+          "IND_central_2114",
+          "173"
+        ],
+        [
+          "IND_central_2114",
+          "1"
+        ],
+        [
+          "REG_MCA_mcanotifications14096gsr936e",
+          "7"
+        ]
+      ]
+    },
+    {
+      "id": "ca2013_s177",
+      "rank": 1,
+      "expected": [
+        [
+          "IND_central_2114",
+          "177"
+        ]
+      ],
+      "retrieved": [
+        [
+          "IND_central_2114",
+          "177"
+        ],
+        [
+          "IND_central_2114",
+          "143"
+        ],
+        [
+          "IND_central_2114",
+          "178"
+        ],
+        [
+          "IND_central_2114",
+          "148"
+        ],
+        [
+          "IND_central_2114",
+          "287"
+        ]
+      ]
+    },
+    {
+      "id": "ca2013_s188",
+      "rank": 1,
+      "expected": [
+        [
+          "IND_central_2114",
+          "188"
+        ]
+      ],
+      "retrieved": [
+        [
+          "IND_central_2114",
+          "188"
+        ],
+        [
+          "REG_MCA_mcanotifications14120gsr742e",
+          "6"
+        ],
+        [
+          "REG_MCA_mcanotifications14041gsr1498e",
+          "24"
+        ],
+        [
+          "REG_MCA_mcanotifications14246notification",
+          "4"
+        ],
+        [
+          "IND_central_2114",
+          "177"
+        ]
+      ]
+    }
+  ]
+}

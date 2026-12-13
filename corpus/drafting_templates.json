@@ -1,0 +1,334 @@
+{
+  "schema_version": 1,
+  "domain": "Indian corporate law — commercial agreements and corporate notices",
+  "disclaimer": "Template-first drafting library. Every generated draft is marked DRAFT for qualified lawyer review and approval.",
+  "templates": {
+    "NDA-MUTUAL-01": {
+      "template_id": "NDA-MUTUAL-01",
+      "title": "Mutual Non-Disclosure Agreement (India)",
+      "version": "1.0",
+      "slots": [
+        "party_a_name",
+        "party_a_address",
+        "party_b_name",
+        "party_b_address",
+        "effective_date",
+        "purpose",
+        "term_months",
+        "governing_law",
+        "forum"
+      ],
+      "clauses": [
+        { "id": "CONF-DEF", "required": true },
+        { "id": "CONF-OBLIG", "required": true },
+        { "id": "TERM", "required": true },
+        { "id": "GOV-LAW", "required": true },
+        { "id": "ARBITRATION", "required": false }
+      ],
+      "reviewed_by": "pending_lawyer_review"
+    },
+    "SERVICE-AGREEMENT-01": {
+      "template_id": "SERVICE-AGREEMENT-01",
+      "title": "Master Services Agreement (India)",
+      "version": "1.0",
+      "slots": [
+        "party_a_name",
+        "party_a_address",
+        "party_b_name",
+        "party_b_address",
+        "effective_date",
+        "purpose",
+        "services_scope",
+        "fees_inr",
+        "payment_days",
+        "term_months",
+        "governing_law",
+        "forum"
+      ],
+      "clauses": [
+        { "id": "SVC-SCOPE-FEES", "required": true },
+        { "id": "CONF-OBLIG", "required": true },
+        { "id": "LIAB-CAP", "required": true },
+        { "id": "INDEMNITY", "required": true },
+        { "id": "TERM", "required": true },
+        { "id": "GOV-LAW", "required": true },
+        { "id": "ARBITRATION", "required": true },
+        { "id": "BOARD-AUTH", "required": false }
+      ],
+      "reviewed_by": "pending_lawyer_review"
+    },
+    "LEGAL-NOTICE-01": {
+      "template_id": "LEGAL-NOTICE-01",
+      "title": "Corporate Legal / Cure Notice (India)",
+      "version": "1.0",
+      "slots": [
+        "sender_name",
+        "sender_address",
+        "recipient_name",
+        "recipient_address",
+        "effective_date",
+        "agreement_reference",
+        "breach_facts",
+        "demand_action",
+        "cure_days"
+      ],
+      "clauses": [],
+      "reviewed_by": "pending_lawyer_review"
+    },
+    "LEAVE-LICENCE-01": {
+      "template_id": "LEAVE-LICENCE-01",
+      "title": "Leave and Licence (Rental) Agreement (India)",
+      "version": "1.0",
+      "slots": [
+        "party_a_name",
+        "party_a_address",
+        "party_b_name",
+        "party_b_address",
+        "effective_date",
+        "property_address",
+        "permitted_use",
+        "licence_fee_inr",
+        "payment_day",
+        "security_deposit_inr",
+        "term_months",
+        "lock_in_months",
+        "notice_days",
+        "governing_law",
+        "forum",
+        "stamp_state"
+      ],
+      "clauses": [
+        { "id": "LL-GRANT", "required": true },
+        { "id": "LL-FEE-DEPOSIT", "required": true },
+        { "id": "LL-USE-UPKEEP", "required": true },
+        { "id": "LL-TERM", "required": true },
+        { "id": "GOV-LAW", "required": true },
+        { "id": "LL-ARBITRATION", "required": true },
+        { "id": "STAMP-DUTY", "required": true }
+      ],
+      "reviewed_by": "pending_lawyer_review"
+    },
+    "EMPLOYMENT-01": {
+      "template_id": "EMPLOYMENT-01",
+      "title": "Employment Agreement (India)",
+      "version": "1.0",
+      "slots": [
+        "party_a_name",
+        "party_a_address",
+        "party_b_name",
+        "party_b_address",
+        "effective_date",
+        "designation",
+        "work_location",
+        "ctc_inr",
+        "probation_months",
+        "notice_days",
+        "governing_law",
+        "forum",
+        "stamp_state"
+      ],
+      "clauses": [
+        { "id": "EMP-APPOINT", "required": true },
+        { "id": "EMP-COMP", "required": true },
+        { "id": "EMP-CONF-IP", "required": true },
+        { "id": "EMP-RESTRAINT", "required": true },
+        { "id": "EMP-TERM", "required": true },
+        { "id": "GOV-LAW", "required": true },
+        { "id": "EMP-ARBITRATION", "required": true },
+        { "id": "STAMP-DUTY", "required": true }
+      ],
+      "reviewed_by": "pending_lawyer_review"
+    }
+  },
+  "clauses": {
+    "CONF-DEF": {
+      "clause_id": "CONF-DEF",
+      "heading": "Definition of Confidential Information",
+      "positions": {
+        "preferred": "\"Confidential Information\" means all non-public business, technical, financial, or legal information disclosed by a Party (\"Disclosing Party\") to the other Party (\"Receiving Party\") in connection with {{purpose}}, whether in written, electronic, or oral form, excluding information that is publicly available without breach, independently developed, or lawfully received from a third party.",
+        "fallback": "\"Confidential Information\" means non-public information marked as confidential at the time of disclosure (or confirmed in writing within 15 days if disclosed orally) in connection with {{purpose}}.",
+        "walk_away": "All information of any kind without standard public-domain or independent-development exclusions."
+      }
+    },
+    "CONF-OBLIG": {
+      "clause_id": "CONF-OBLIG",
+      "heading": "Confidentiality and Survival",
+      "positions": {
+        "preferred": "The Receiving Party shall keep Confidential Information strictly confidential using at least reasonable care, use it solely for {{purpose}}, and not disclose it to third parties except to employees or professional advisors bound by written confidentiality duties. This obligation survives termination for 3 (three) years.",
+        "fallback": "The Receiving Party shall protect Confidential Information using the same degree of care it uses for its own confidential information, surviving termination for 2 (two) years.",
+        "walk_away": "Perpetual confidentiality with strict liability for any inadvertent disclosure."
+      }
+    },
+    "LIAB-CAP": {
+      "clause_id": "LIAB-CAP",
+      "heading": "Limitation of Liability",
+      "positions": {
+        "preferred": "Neither Party shall be liable for indirect, incidental, or consequential damages. Each Party's aggregate liability under this Agreement shall not exceed the total fees paid or payable by {{party_a_name}} in the 12 (twelve) months preceding the claim.",
+        "fallback": "Each Party's aggregate liability under this Agreement shall not exceed 24 (twenty-four) months' fees, except for breach of confidentiality or third-party IP indemnity.",
+        "walk_away": "Uncapped liability for either Party."
+      }
+    },
+    "INDEMNITY": {
+      "clause_id": "INDEMNITY",
+      "heading": "Indemnification (Indian Contract Act s.124)",
+      "positions": {
+        "preferred": "Subject to the Limitation of Liability clause, each Party shall indemnify the other against direct losses finally awarded arising from third-party claims of bodily injury, tangible property damage, or wilful misconduct, provided prompt written notice and reasonable defence cooperation are given.",
+        "fallback": "The Service Provider shall indemnify the Client for direct losses arising from gross negligence, wilful misconduct, or third-party IP infringement, subject to an agreed monetary cap and prompt notice.",
+        "walk_away": "Uncapped, unilateral indemnity covering all indirect or remote losses."
+      }
+    },
+    "TERM": {
+      "clause_id": "TERM",
+      "heading": "Term and Termination",
+      "positions": {
+        "preferred": "This Agreement commences on {{effective_date}} and remains in force for {{term_months}} months unless terminated earlier. Either Party may terminate for material breach not cured within 30 (thirty) days of written notice, or for convenience upon 30 (thirty) days' prior written notice.",
+        "fallback": "This Agreement remains in force for {{term_months}} months. Either Party may terminate for uncured material breach after 30 (thirty) days' written notice.",
+        "walk_away": "Automatic perpetual renewal with no termination for convenience or cure period."
+      }
+    },
+    "GOV-LAW": {
+      "clause_id": "GOV-LAW",
+      "heading": "Governing Law and Jurisdiction",
+      "positions": {
+        "preferred": "This Agreement is governed by and construed in accordance with {{governing_law}}. Subject to the dispute resolution clause, the courts at {{forum}} shall have exclusive jurisdiction.",
+        "fallback": "This Agreement is governed by {{governing_law}}, and courts at {{forum}} shall have non-exclusive jurisdiction.",
+        "walk_away": "Foreign governing law or unspecified forum."
+      }
+    },
+    "ARBITRATION": {
+      "clause_id": "ARBITRATION",
+      "heading": "Arbitration (Arbitration and Conciliation Act, 1996)",
+      "positions": {
+        "preferred": "Any dispute arising out of or in connection with this Agreement shall be referred to and finally resolved by arbitration under the Arbitration and Conciliation Act, 1996 by a sole arbitrator mutually appointed by the Parties. The seat and venue of arbitration shall be {{forum}}, and the language shall be English.",
+        "fallback": "Disputes shall be resolved by a panel of three arbitrators under the Arbitration and Conciliation Act, 1996, seated at {{forum}} in English.",
+        "walk_away": "Unilateral arbitrator appointment by one Party or unspecified seat."
+      }
+    },
+    "BOARD-AUTH": {
+      "clause_id": "BOARD-AUTH",
+      "heading": "Corporate Authority Representation",
+      "positions": {
+        "preferred": "Each corporate Party represents that it has obtained all requisite corporate and statutory approvals (including Board/shareholder resolutions under the Companies Act, 2013, where applicable) and that its signatory is duly authorised to execute this Agreement.",
+        "fallback": "Each Party represents that it has corporate power and authority to execute and perform this Agreement.",
+        "walk_away": "No representation of corporate or signatory authority."
+      }
+    },
+    "SVC-SCOPE-FEES": {
+      "clause_id": "SVC-SCOPE-FEES",
+      "heading": "Services and Fees",
+      "positions": {
+        "preferred": "{{party_b_name}} shall provide the following services to {{party_a_name}}: {{services_scope}}. In consideration, {{party_a_name}} shall pay fees of INR {{fees_inr}} (exclusive of applicable GST) within {{payment_days}} days of receipt of a valid invoice.",
+        "fallback": "{{party_b_name}} shall provide {{services_scope}} for fees of INR {{fees_inr}}, payable within {{payment_days}} days of a valid invoice.",
+        "walk_away": "Open-ended scope or payment only at the Client's discretion."
+      }
+    },
+    "LL-GRANT": {
+      "clause_id": "LL-GRANT",
+      "heading": "Grant of Leave and Licence",
+      "positions": {
+        "preferred": "{{party_a_name}} (\"Licensor\") grants to {{party_b_name}} (\"Licensee\") a revocable leave and licence to use the premises at {{property_address}} (\"Premises\") for {{permitted_use}}. This is a licence within the meaning of section 52 of the Indian Easements Act, 1882; it creates no lease, tenancy, or interest in the Premises, and legal possession remains with the Licensor at all times.",
+        "fallback": "The Licensor permits the Licensee to use the Premises at {{property_address}} for {{permitted_use}} as a licensee only, without creating any lease, tenancy, or interest in the Premises.",
+        "walk_away": "Exclusive possession or any transferable interest in the Premises granted to the Licensee."
+      }
+    },
+    "LL-FEE-DEPOSIT": {
+      "clause_id": "LL-FEE-DEPOSIT",
+      "heading": "Licence Fee and Security Deposit",
+      "positions": {
+        "preferred": "The Licensee shall pay a monthly licence fee of INR {{licence_fee_inr}} on or before day {{payment_day}} of each calendar month. The Licensee has paid an interest-free refundable security deposit of INR {{security_deposit_inr}}, which the Licensor shall refund on the Licensee vacating the Premises, after deducting only documented unpaid dues and the cost of repairing damage beyond normal wear and tear.",
+        "fallback": "The Licensee shall pay a monthly licence fee of INR {{licence_fee_inr}} by day {{payment_day}} of each month, and a refundable security deposit of INR {{security_deposit_inr}}, refundable on vacating less lawful deductions.",
+        "walk_away": "Non-refundable deposit or unilateral fee escalation at the Licensor's discretion."
+      }
+    },
+    "LL-USE-UPKEEP": {
+      "clause_id": "LL-USE-UPKEEP",
+      "heading": "Use, Maintenance and Access",
+      "positions": {
+        "preferred": "The Licensee shall use the Premises only for {{permitted_use}}, shall not sub-license, assign, or part with use of the Premises, and shall keep them in good condition subject to normal wear and tear. Structural repairs and society or property taxes are borne by the Licensor; utilities consumed during the licence period are borne by the Licensee. The Licensor may inspect the Premises at reasonable times on 24 (twenty-four) hours' prior notice.",
+        "fallback": "The Licensee shall use the Premises only for {{permitted_use}}, shall not sub-license them, and shall pay utilities; the Licensor bears structural repairs and property taxes.",
+        "walk_away": "Licensee liable for structural repairs or Licensor entitled to enter without notice."
+      }
+    },
+    "LL-TERM": {
+      "clause_id": "LL-TERM",
+      "heading": "Term, Lock-in and Termination",
+      "positions": {
+        "preferred": "This licence commences on {{effective_date}} for {{term_months}} months. Neither Party may terminate during the first {{lock_in_months}} months except for material breach. Thereafter, either Party may terminate on {{notice_days}} days' prior written notice. On expiry or termination the Licensee shall vacate and hand over the Premises, and the Licensor shall simultaneously refund the security deposit.",
+        "fallback": "This licence runs for {{term_months}} months from {{effective_date}}, with a lock-in of {{lock_in_months}} months, and may thereafter be terminated by either Party on {{notice_days}} days' written notice.",
+        "walk_away": "Licensor may revoke at any time without notice, or no refund obligation on handover."
+      }
+    },
+    "LL-ARBITRATION": {
+      "clause_id": "LL-ARBITRATION",
+      "heading": "Dispute Resolution (Arbitration and Conciliation Act, 1996)",
+      "positions": {
+        "preferred": "Any dispute arising out of or in connection with this Agreement, to the extent it is arbitrable and not reserved to a court or authority under applicable rent control or eviction law, shall be referred to and finally resolved by arbitration under the Arbitration and Conciliation Act, 1996 by a sole arbitrator mutually appointed by the Parties. The seat and venue of arbitration shall be {{forum}}, and the language shall be English.",
+        "fallback": "Arbitrable disputes under this Agreement shall be resolved by a sole arbitrator under the Arbitration and Conciliation Act, 1996, seated at {{forum}}; non-arbitrable matters remain with the competent court or authority.",
+        "walk_away": "Unilateral arbitrator appointment by one Party, or arbitration of matters reserved by statute to a rent court."
+      }
+    },
+    "EMP-APPOINT": {
+      "clause_id": "EMP-APPOINT",
+      "heading": "Appointment and Probation",
+      "positions": {
+        "preferred": "{{party_a_name}} (\"Employer\") appoints {{party_b_name}} (\"Employee\") as {{designation}}, based at {{work_location}}, with effect from {{effective_date}}. The Employee shall be on probation for {{probation_months}} months, which the Employer may confirm or extend once in writing. The Employee shall devote full working time to the Employer and comply with its lawful policies as notified in writing.",
+        "fallback": "The Employer appoints the Employee as {{designation}} at {{work_location}} from {{effective_date}}, subject to {{probation_months}} months' probation.",
+        "walk_away": "Indefinite probation or unilateral relocation and redesignation without consent."
+      }
+    },
+    "EMP-COMP": {
+      "clause_id": "EMP-COMP",
+      "heading": "Compensation and Statutory Benefits",
+      "positions": {
+        "preferred": "The Employee shall receive an annual cost-to-company of INR {{ctc_inr}}, payable monthly in arrears, subject to deduction of applicable income tax and statutory contributions. The Employer shall extend statutory benefits applicable to the Employee under Indian law, including provident fund, gratuity, and leave entitlements, as applicable.",
+        "fallback": "The Employee shall receive an annual cost-to-company of INR {{ctc_inr}}, payable monthly, subject to applicable tax and statutory deductions.",
+        "walk_away": "Compensation payable at the Employer's discretion or below applicable minimum wages."
+      }
+    },
+    "EMP-CONF-IP": {
+      "clause_id": "EMP-CONF-IP",
+      "heading": "Confidentiality and Intellectual Property",
+      "positions": {
+        "preferred": "The Employee shall keep the Employer's non-public business, technical, and client information confidential during and after employment, and use it only for the Employer's work. All works, inventions, and materials created by the Employee in the course of employment shall vest in the Employer, consistent with section 17 of the Copyright Act, 1957, and the Employee shall execute documents reasonably required to perfect such rights.",
+        "fallback": "The Employee shall keep the Employer's confidential information confidential during employment and for 2 (two) years thereafter, and work product created in the course of employment belongs to the Employer.",
+        "walk_away": "Assignment of the Employee's pre-existing or unrelated personal work to the Employer."
+      }
+    },
+    "EMP-RESTRAINT": {
+      "clause_id": "EMP-RESTRAINT",
+      "heading": "Exclusivity During Employment (Indian Contract Act s.27)",
+      "positions": {
+        "preferred": "During employment the Employee shall not engage in any business or employment that competes with the Employer without prior written consent. The Parties acknowledge that a post-employment restraint on lawful profession, trade, or business is void under section 27 of the Indian Contract Act, 1872, and no such restraint is imposed; this does not limit the confidentiality obligations above.",
+        "fallback": "During employment the Employee shall not take up competing work without the Employer's written consent.",
+        "walk_away": "Post-employment non-compete restraining the Employee from working in the industry."
+      }
+    },
+    "EMP-TERM": {
+      "clause_id": "EMP-TERM",
+      "heading": "Termination and Notice",
+      "positions": {
+        "preferred": "After confirmation, either Party may terminate employment on {{notice_days}} days' prior written notice or, in the Employer's case, payment of salary in lieu of notice. The Employer may terminate without notice for proven misconduct after a fair opportunity to be heard. On exit the Employee shall return all Employer property and the Employer shall settle final dues and issue a relieving letter.",
+        "fallback": "Either Party may terminate employment on {{notice_days}} days' written notice or salary in lieu of notice; termination for misconduct follows a fair hearing.",
+        "walk_away": "Termination without notice or hearing, or withholding of earned wages or relieving letter."
+      }
+    },
+    "EMP-ARBITRATION": {
+      "clause_id": "EMP-ARBITRATION",
+      "heading": "Dispute Resolution (Arbitration and Conciliation Act, 1996)",
+      "positions": {
+        "preferred": "Any contractual dispute arising out of this Agreement shall be referred to and finally resolved by arbitration under the Arbitration and Conciliation Act, 1996 by a sole arbitrator mutually appointed by the Parties, seated at {{forum}}, in English. This clause does not exclude any statutory remedy or forum available to the Employee under applicable labour or employment law.",
+        "fallback": "Contractual disputes shall be resolved by a sole arbitrator under the Arbitration and Conciliation Act, 1996, seated at {{forum}}, without prejudice to statutory labour remedies.",
+        "walk_away": "Arbitrator appointed solely by the Employer, or waiver of statutory labour-law remedies."
+      }
+    },
+    "STAMP-DUTY": {
+      "clause_id": "STAMP-DUTY",
+      "heading": "Stamp Duty and Registration (Reviewer Note)",
+      "positions": {
+        "preferred": "Note for the reviewing lawyer: before or at execution, confirm the stamp duty payable on this instrument under the Indian Stamp Act, 1899 as applicable in {{stamp_state}}, or that State's own stamp law, and whether registration is compulsory under the Registration Act, 1908 or local law. An instrument that is not duly stamped is inadmissible in evidence until the deficit duty and penalty are paid. No duty amount is stated here; verify current State rates before execution.",
+        "fallback": "Note for the reviewing lawyer: confirm the stamp duty and any registration requirement applicable in {{stamp_state}} before execution; no duty amount is stated here.",
+        "walk_away": "Executing the instrument without checking stamp duty or registration."
+      }
+    }
+  }
+}

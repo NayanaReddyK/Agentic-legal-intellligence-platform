@@ -3,7 +3,7 @@ import sys
 from datetime import date
 import fitz  # PyMuPDF
 import chromadb
-from sentence_transformers import SentenceTransformer
+from app.rag.embeddings import BGEEncoder
 
 DB_PATH = "chroma_db"
 COLLECTION = "statutes"
@@ -21,6 +21,37 @@ SCHEDULE_RE = re.compile(r"(?m)^\s*THE\s+FIRST\s+SCHEDULE")
 NOISE_RE = re.compile(r"(?m)^\s*(IndiaCode|\d{1,3})\s*$\n?")
 FOOTNOTE_LINE_RE = re.compile(r"(?m)^\s*\d{1,2}\.\s+(Subs|Ins|Omitted|Rep|Added)\b.*$\n?")
 STATE_AMEND_RE = re.compile(r"(?m)^\s*STATE AMENDMENT")
+
+
+# PDF extraction errors, each checked against the official India Code text. Applied on full ingest
+# and by reindex_corrections() for an existing index.
+TEXT_CORRECTIONS = {
+    ("Indian Contract Act", "74"): [("as the case maybe,", "as the case may be,")],
+}
+
+
+def apply_corrections(act: str, section: str, text: str) -> str:
+    for wrong, right in TEXT_CORRECTIONS.get((act, section), []):
+        text = text.replace(wrong, right)
+    return text
+
+
+def reindex_corrections(db_path: str = DB_PATH) -> list[str]:
+    """Apply TEXT_CORRECTIONS to stored chunks and re-embed only the chunks that change."""
+    col = chromadb.PersistentClient(path=db_path).get_collection(COLLECTION)
+    ids, docs, metas = [], [], []
+    for act, section in TEXT_CORRECTIONS:
+        r = col.get(where={"$and": [{"act": act}, {"section": section}]}, include=["documents", "metadatas"])
+        for cid, doc, meta in zip(r["ids"], r["documents"], r["metadatas"]):
+            fixed = apply_corrections(act, section, doc)
+            if fixed != doc:
+                ids.append(cid)
+                docs.append(fixed)
+                metas.append({**meta, "corrected": date.today().isoformat()})
+    if ids:
+        embeddings = BGEEncoder(EMBED_MODEL).encode(docs, normalize_embeddings=True, show_progress_bar=False)
+        col.upsert(ids=ids, documents=docs, metadatas=metas, embeddings=embeddings.tolist())
+    return ids
 
 
 def read_pdf(path: str) -> str:
@@ -74,12 +105,13 @@ def main(pdf_path: str, act_name: str, year: str, skip: set):
     for s in sections[:3]:
         print(f"  s.{s['section']}: {s['title']}")
 
-    model = SentenceTransformer(EMBED_MODEL)
+    model = BGEEncoder(EMBED_MODEL)
     client = chromadb.PersistentClient(path=DB_PATH)
     col = client.get_or_create_collection(COLLECTION, metadata={"hnsw:space": "cosine"})
 
     ids, docs, metas = [], [], []
     for s in sections:
+        s["text"] = apply_corrections(act_name, s["section"], s["text"])
         for n, chunk in enumerate(split_long(s["text"])):
             ids.append(f"{act_name}-{s['section']}-{n}")
             docs.append(f"{act_name} {year}, section {s['section']}: {s['title']}\n{chunk}")
@@ -98,5 +130,8 @@ def main(pdf_path: str, act_name: str, year: str, skip: set):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--corrections"]:
+        print("Re-embedded:", reindex_corrections())
+        sys.exit(0)
     skip = set(sys.argv[4].split(",")) if len(sys.argv) > 4 else set()
     main(sys.argv[1], sys.argv[2], sys.argv[3], skip)

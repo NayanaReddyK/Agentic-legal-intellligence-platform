@@ -1,0 +1,365 @@
+{
+  "contract": "contract_01",
+  "seconds": 84.7,
+  "groq_calls": 15,
+  "steps": [
+    "document_intelligence",
+    "risk_analysis",
+    "legal_research",
+    "evidence_validator",
+    "citation_verifier",
+    "drafting",
+    "critic",
+    "drafting",
+    "critic",
+    "report_generator"
+  ],
+  "clause_types": {
+    "C1": "definitions",
+    "C2": "shareholding",
+    "C3": "termination",
+    "C4": "non_compete",
+    "C5": "penalty_liquidated_damages",
+    "C6": "indemnity",
+    "C7": "payment",
+    "C8": "arbitration",
+    "C9": "general_boilerplate"
+  },
+  "risk_flags": [
+    {
+      "clause_id": "C3",
+      "flagged": true,
+      "severity": "high",
+      "reason": "Company can terminate unilaterally without notice or compensation, giving Founder no protection."
+    },
+    {
+      "clause_id": "C4",
+      "flagged": true,
+      "severity": "medium",
+      "reason": "Broad 3\u2011year nationwide non\u2011compete after any exit may be overly restrictive."
+    },
+    {
+      "clause_id": "C5",
+      "flagged": true,
+      "severity": "high",
+      "reason": "Fixed Rs. 50 lakh liquidated damages regardless of actual loss is excessive and punitive."
+    },
+    {
+      "clause_id": "C6",
+      "flagged": true,
+      "severity": "high",
+      "reason": "Uncapped indemnity with no time limit imposes unlimited liability on Founder."
+    },
+    {
+      "clause_id": "C8",
+      "flagged": true,
+      "severity": "medium",
+      "reason": "Arbitrator appointed solely by Company removes neutrality, creating potential bias."
+    }
+  ],
+  "raw_findings": [
+    {
+      "clause_id": "C3",
+      "type": "termination",
+      "has_issue": true,
+      "status": null,
+      "severity": "medium",
+      "issue": "Unilateral termination without notice or compensation",
+      "research_skipped": false,
+      "supporting_quote": "",
+      "citations": [],
+      "evidence": {
+        "The Companies Act, 2013 s.243": "Act: The Companies Act, 2013 (2013) | India | Central | In Force\nChapter XVI: PREVENTION OF OPPRESSION AND MISMANAGEMENT | Section 243: Consequence of termination or modification of certain agreements.** \u2014( _1_ ) Where an order made und\n\n**243. Consequence of termination or modification of certain agreements.** \u2014( _1_ ) Where an order made under section 242 terminates, sets aside or modifies an agreement such as is referred to in sub-section ( _2_ ) of that section,\u2014\n\n( _a_ ) such order shall not give rise to any claims whatever against the company by any person for damages or for compensation for loss of office or in any other respect either in pursuance of the agreement or otherwise;\n\n( _b_ ) no managing director or other director or manager whose agreement is so terminated or set aside shall, for a period of five years from the date of the order terminating or setting aside the agreement, without the leave of the Tribunal, be appointed, or act, as the managing director or other director or manager of the company:\n\nProvided that the Tribunal shall not grant leave under this clause unless notice of the intention to apply for leave has been served on the Central Government and that",
+        "The Companies Act, 2013 s.378ZN": "have been continued or commenced by or against any erstwhile company before the amalgamation, merger or division, may be continued or commenced by, or against, the concerned resulting company, or merged company, as the case may be.\n\n( _15_ ) The Registrar shall strike off the names of every Producer Company deemed to have been dissolved under sub-sections ( _11_ ) to ( _14_ ).",
+        "The Companies Act, 2013 s.248": "he shall send a notice to the company and all the directors of the company, of his intention to remove the name of the company from the register of companies and requesting them to send their representations along with copies of the relevant documents, if any, within a period of thirty days from the date of the notice.\n\n> 1. Subs. by Notification No. S.O. 3400(E), s. 2 for certain words (w.e.f. 23-10-2017)."
+      },
+      "redraft": null,
+      "citation_verifier": null,
+      "reviewer_note": null
+    },
+    {
+      "clause_id": "C4",
+      "type": "non_compete",
+      "has_issue": true,
+      "status": null,
+      "severity": "high",
+      "issue": "void restraint of trade",
+      "research_skipped": false,
+      "supporting_quote": "Every agreement by which any one is restrained from exercising a lawful profession, trade or business of any kind, is to that extent void.",
+      "citations": [
+        {
+          "act": "Indian Contract Act",
+          "section": "27",
+          "title": "Agreement in restraint of trade, void",
+          "ref": "Indian Contract Act s.27"
+        }
+      ],
+      "evidence": {
+        "Indian Contract Act s.27": "Indian Contract Act 1872, section 27: Agreement in restraint of trade, void\n27. Agreement in restraint of trade, void.\u2014Every agreement by which any one is restrained from\nexercising a lawful profession, trade or business of any kind, is to that extent void.\n    Exception 1.\u2014Saving of agreement not to carry on business of which good-will is sold.\u2014One\nwho sells the good-will of a business may agree with the buyer to refrain from carrying on a similarbusiness, within specified local limits, so long as the buyer, or any person deriving title to the good-will\nfrom him, carries on a like business therein, provided that such limits appear to the Court reasonable,\nregard being had to the nature of the business.\n    1*               *                   *                   *       *.",
+        "The Companies Act, 2013 s.48": "Act: The Companies Act, 2013 (2013) | India | Central | In Force\nChapter IV: SHARE CAPITAL AND DEBENTURES | Section 48: Variations of shareholders' rights.** \u2014( _1_ ) Where a share capital of the company is divided into\n\nProvided that an application under this section shall be made within twenty-one days after the date on which the consent was given or the resolution was passed, as the case maybe, and may be made on behalf of the shareholders entitled to make the application by such one or more of their number as they may appoint in writing for the purpose.\n\n( _3_ ) The decision of the Tribunal on any application under sub-section ( _2_ ) shall be binding on the shareholders.\n\n( _4_ ) The company shall, within thirty days of the date of the order of the Tribunal, file a copy thereof with the Registrar.\n\n> 1 *** * * * ***"
+      },
+      "redraft": null,
+      "citation_verifier": null,
+      "reviewer_note": null
+    },
+    {
+      "clause_id": "C5",
+      "type": "penalty_liquidated_damages",
+      "has_issue": true,
+      "status": null,
+      "severity": "high",
+      "issue": "Excessive liquidated damages may be penalty",
+      "research_skipped": false,
+      "supporting_quote": "\"reasonable compensation not exceeding the amount so named or, as the case may be, the penalty stipulated for.\"",
+      "citations": [
+        {
+          "act": "Indian Contract Act",
+          "section": "74",
+          "title": "Compensation for breach of contract where penalty stipulated for",
+          "ref": "Indian Contract Act s.74"
+        }
+      ],
+      "evidence": {
+        "Indian Contract Act s.74": "Indian Contract Act 1872, section 74: Compensation for breach of contract where penalty stipulated for\n74. Compensation for breach of contract where penalty stipulated for.\u20141[When a contract has\nbeen broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the\ncontract contains any other stipulation by way of penalty, the party complaining of the breach is entitled,\nwhether or not actual damage or loss is proved to have been caused thereby, to receive from the party who\nhas broken the contract reasonable compensation not exceeding the amount so named or, as the case may be, the penalty stipulated for.       \n   Explanation.\u2014A stipulation for increased interest from the date of default may be a stipulation by\nway of penalty.]\n   Exception.\u2014When any person enters into any bail-bond, recognizance or other instrument of the\nsame nature, or, under the provisions of any law, or under the orders of the 2[Central Government] or of\nany 3[State Government], gives any bond for the performance of any public duty or act in which the\npublic are interested, he shall be liable, upon breach of the condition of any such instrument, to pay the\nwhole sum mention",
+        "The Companies Act, 2013 s.171": "> **1** \u2014 **[172. Penalty.** If a company is in default in complying with any of the provisions of this Chapter and for which no specific penalty or punishment is provided therein, the company and every officer of the company who is in default shall be liable to a penalty of fifty thousand rupees, and in case of continuing failure, with a further penalty of five hundred rupees for each day during which such failure continues, subject to a maximum of three lakh rupees in case of a company and one lakh rupees in case of an officer who is in default.]\n\n> 1. Subs. by Act 29 of 2020, s. 35, for section 35 (w.e.f. 21-12-2020)."
+      },
+      "redraft": null,
+      "citation_verifier": null,
+      "reviewer_note": null
+    },
+    {
+      "clause_id": "C6",
+      "type": "indemnity",
+      "has_issue": true,
+      "status": null,
+      "severity": "high",
+      "issue": "Unlimited Indemnity",
+      "research_skipped": false,
+      "supporting_quote": "",
+      "citations": [],
+      "evidence": {
+        "Indian Contract Act s.124": "Indian Contract Act 1872, section 124: \u201cContract of indemnity\u201d defined\n124.\u201cContract of indemnity\u201d defined.\u2014A contract by which one party promises to save the other\nfrom loss caused to him by the conduct of the promisor himself, or by the conduct of any other person, is\ncalled a \u201ccontract of indemnity\u201d.\n\n                                                   Illustration\n\n   A contracts to indemnify B against the consequences of any proceedings which C may take against B in respect of a certain\nsum of 200 rupees. This is a contract of indemnity.",
+        "Indian Contract Act s.125": "Indian Contract Act 1872, section 125: Rights of indemnity-holder when sued\n125.Rights of indemnity-holder when sued.\u2014The promisee in a contract of indemnity, acting\nwithin the scope of his authority, is entitled to recover from the promisor\u2014\n\n        (1) all damages which he may be compelled to pay in any suit in respect of any matter to which\n    the promise to indemnify applies;\n\n        (2) all costs which he may be compelled to pay in any such suit if, in bringing or defending it, he\n    did not contravene the orders of the promisor, and acted as it would have been prudent for him to act    in the absence of any contract of indemnity, or if the promisor authorized him to bring or defend the\n     suit;\n\n        (3) all sums which he may have paid under the terms of any compromise of any such suit, if the\n   compromise was not contrary to the orders of the promisor, and was one which it would have been\n    prudent for the promisee to make in the absence of any contract of indemnity, or if the promisor\n    authorized him to compromise the suit.",
+        "The Companies Act, 2013 s.1": "Act: The Companies Act, 2013 (2013) | India | Central | In Force\nChapter XXVIII: ## SPECIAL COURTS | Section 1: The _Explanation_ ins. by Notification No. G.S.R. 362(E) dated 10[th] April, 2018 (w.e.f. 10-4-2018)\n\n( _ii_ ) For the purpose aforesaid, the liquidator may set such value as he deems fair upon any property to be divided as aforesaid and may determine how such division shall be carried out as between the members or different classes of members.\n\n( _iii_ ) The liquidator may, with the like sanction, vest the whole or any part of such assets in trustees upon such trusts for the benefit of the contributories if he considers necessary, but so that no member shall be compelled to accept any shares or other securities whereon there is any liability.\n\n## _**Indemnity**_\n\n**91.** Every officer of the company shall be indemnified out of the assets of the company against any liability incurred by him in defending any proceedings, whether civil or criminal, in which judgment is given in his favour or in which he is acquitted or in which relief is granted to him by the court or the Tribunal.\n\n_Note_ : The Articles shall be signed by each subscriber of the memorandum of association wh"
+      },
+      "redraft": null,
+      "citation_verifier": null,
+      "reviewer_note": null
+    },
+    {
+      "clause_id": "C8",
+      "type": "arbitration",
+      "has_issue": true,
+      "status": null,
+      "severity": "medium",
+      "issue": "Unilateral appointment of arbitrator",
+      "research_skipped": false,
+      "supporting_quote": "",
+      "citations": [],
+      "evidence": {
+        "Arbitration and Conciliation Act s.7": "Arbitration and Conciliation Act 1996, section 7: Arbitration agreement\n7. Arbitration agreement.\u2014(1) In this Part, \u201carbitration agreement\u201d means an agreement by the\nparties to submit to arbitration all or certain disputes which have arisen or which may arise between them\nin respect of a defined legal relationship, whether contractual or not.\n\n    (2) An arbitration agreement may be in the form of an arbitration clause in a contract or in the form of\na separate agreement.\n\n    (3) An arbitration agreement shall be in writing.\n\n    (4) An arbitration agreement is in writing if it is contained in\u2014\n\n        (a) a document signed by the parties;\n        (b) an exchange of letters, telex, telegrams or other means of telecommunication 1[including\n   communication through electronic means] which provide a record of the agreement; or\n         (c) an exchange of statements of claim and defence in which the existence of the agreement is\n    alleged by one party and not denied by the other.\n\n    (5) The reference in a contract to a document containing an arbitration clause constitutes an\narbitration agreement if the contract is in writing and the reference is such as to make that arbitration\n",
+        "Arbitration and Conciliation Act s.10": "Arbitration and Conciliation Act 1996, section 10: Number of arbitrators\n10. Number of arbitrators.\u2014(1) The parties are free to determine the number of arbitrators,\nprovided that such number shall not be an even number.\n\n    (2) Failing the determination referred to in sub-section (1), the arbitral tribunal shall consist of a sole\narbitrator.",
+        "Arbitration and Conciliation Act s.11": "Arbitration and Conciliation Act 1996, section 11: Appointment of arbitrators\n11. Appointment of arbitrators.\u2014(1) A person of any nationality may be an arbitrator, unless\notherwise agreed by the parties.\n\n    (2) Subject to sub-section (6), the parties are free to agree on a procedure for appointing the arbitrator\nor arbitrators.\n\n    (3) Failing any agreement referred to in sub-section (2), in an arbitration with three arbitrators, each\nparty shall appoint one arbitrator, and the two appointed arbitrators shall appoint the third arbitrator who\nshall act as the presiding arbitrator.\n\n    (4) If the appointment procedure in sub-section (3) applies and\u2014\n\n        (a) a party fails to appoint an arbitrator within thirty days from the receipt of a request to do so\n   from the other party; or\n\n        (b) the two appointed arbitrators fail to agree on the third arbitrator within thirty days from the\n    date of their appointment,",
+        "Arbitration and Conciliation Act s.12": "Arbitration and Conciliation Act 1996, section 12: Grounds for challenge\n12. Grounds for challenge.\u20144[(1) When a person is approached in connection with his possible\nappointment as an arbitrator, he shall disclose in writing any circumstances,\u2014\n        (a) such as the existence either direct or indirect, of any past or present relationship with or\n    interest in any of the parties or in relation to the subject-matter in dispute, whether financial, business,\n    professional or other kind, which is likely to give rise to justifiable doubts as to his independence or\n    impartiality; and\n        (b) which are likely to affect his ability to devote sufficient time to the arbitration and in\n    particular his ability to complete the entire arbitration within a period of twelve months.\n    Explanation 1.\u2014The grounds stated in the Fifth Schedule shall guide in determining whether\ncircumstances exist which give rise to justifiable doubts as to the independence or impartiality of an\narbitrator.\n    Explanation 2.\u2014The disclosure shall be made by such person in the form specified in the Sixth\nSchedule.]\n    (2) An arbitrator, from the time of his appointment and throughout the arbitral proc",
+        "Arbitration and Conciliation Act s.20": "Arbitration and Conciliation Act 1996, section 20: Place of arbitration\n20. Place of arbitration.\u2014(1) The parties are free to agree on the place of arbitration.\n    (2) Failing any agreement referred to in sub-section (1), the place of arbitration shall be determined\nby the arbitral tribunal having regard to the circumstances of the case, including the convenience of the\nparties.\n    (3) Notwithstanding sub-section (1) or sub-section (2), the arbitral tribunal may, unless otherwise\nagreed by the parties, meet at anyplace it considers appropriate for consultation among its members, for\nhearing witnesses, experts or the parties, or for inspection of documents, goods or other property.",
+        "Arbitration and Conciliation Act s.8": "Arbitration and Conciliation Act 1996, section 8: Power to refer parties to arbitration where there is an arbitration agreement\npending before the judicial authority, an arbitration may be commenced or continued and an arbitral\naward made.\n"
+      },
+      "redraft": null,
+      "citation_verifier": null,
+      "reviewer_note": null
+    },
+    {
+      "clause_id": null,
+      "type": "missing_governing_law",
+      "has_issue": true,
+      "status": null,
+      "severity": "medium",
+      "issue": "Missing governing law clause",
+      "research_skipped": null,
+      "supporting_quote": null,
+      "citations": [],
+      "evidence": null,
+      "redraft": null,
+      "citation_verifier": null,
+      "reviewer_note": null
+    },
+    {
+      "clause_id": null,
+      "type": "missing_confidentiality",
+      "has_issue": true,
+      "status": null,
+      "severity": "medium",
+      "issue": "Missing confidentiality clause",
+      "research_skipped": null,
+      "supporting_quote": null,
+      "citations": [],
+      "evidence": null,
+      "redraft": null,
+      "citation_verifier": null,
+      "reviewer_note": null
+    }
+  ],
+  "findings": [
+    {
+      "clause_id": "C3",
+      "type": "termination",
+      "has_issue": true,
+      "status": "commercial_risk",
+      "severity": "medium",
+      "issue": "Unilateral termination without notice or compensation",
+      "research_skipped": false,
+      "supporting_quote": "",
+      "citations": [],
+      "evidence": {
+        "The Companies Act, 2013 s.243": "Act: The Companies Act, 2013 (2013) | India | Central | In Force\nChapter XVI: PREVENTION OF OPPRESSION AND MISMANAGEMENT | Section 243: Consequence of termination or modification of certain agreements.** \u2014( _1_ ) Where an order made und\n\n**243. Consequence of termination or modification of certain agreements.** \u2014( _1_ ) Where an order made under section 242 terminates, sets aside or modifies an agreement such as is referred to in sub-section ( _2_ ) of that section,\u2014\n\n( _a_ ) such order shall not give rise to any claims whatever against the company by any person for damages or for compensation for loss of office or in any other respect either in pursuance of the agreement or otherwise;\n\n( _b_ ) no managing director or other director or manager whose agreement is so terminated or set aside shall, for a period of five years from the date of the order terminating or setting aside the agreement, without the leave of the Tribunal, be appointed, or act, as the managing director or other director or manager of the company:\n\nProvided that the Tribunal shall not grant leave under this clause unless notice of the intention to apply for leave has been served on the Central Government and that",
+        "The Companies Act, 2013 s.378ZN": "have been continued or commenced by or against any erstwhile company before the amalgamation, merger or division, may be continued or commenced by, or against, the concerned resulting company, or merged company, as the case may be.\n\n( _15_ ) The Registrar shall strike off the names of every Producer Company deemed to have been dissolved under sub-sections ( _11_ ) to ( _14_ ).",
+        "The Companies Act, 2013 s.248": "he shall send a notice to the company and all the directors of the company, of his intention to remove the name of the company from the register of companies and requesting them to send their representations along with copies of the relevant documents, if any, within a period of thirty days from the date of the notice.\n\n> 1. Subs. by Notification No. S.O. 3400(E), s. 2 for certain words (w.e.f. 23-10-2017)."
+      },
+      "redraft": null,
+      "citation_verifier": null,
+      "reviewer_note": "Clause 3.1 explicitly grants the Company unilateral termination rights without notice or compensation, matching the claim."
+    },
+    {
+      "clause_id": "C4",
+      "type": "non_compete",
+      "has_issue": true,
+      "status": "verified",
+      "severity": "high",
+      "issue": "void restraint of trade",
+      "research_skipped": false,
+      "supporting_quote": "Every agreement by which any one is restrained from exercising a lawful profession, trade or business of any kind, is to that extent void.",
+      "citations": [
+        {
+          "act": "Indian Contract Act",
+          "section": "27",
+          "title": "Agreement in restraint of trade, void",
+          "ref": "Indian Contract Act s.27",
+          "verdict": "supports",
+          "verifier_passed": true
+        }
+      ],
+      "evidence": {
+        "Indian Contract Act s.27": "Indian Contract Act 1872, section 27: Agreement in restraint of trade, void\n27. Agreement in restraint of trade, void.\u2014Every agreement by which any one is restrained from\nexercising a lawful profession, trade or business of any kind, is to that extent void.\n    Exception 1.\u2014Saving of agreement not to carry on business of which good-will is sold.\u2014One\nwho sells the good-will of a business may agree with the buyer to refrain from carrying on a similarbusiness, within specified local limits, so long as the buyer, or any person deriving title to the good-will\nfrom him, carries on a like business therein, provided that such limits appear to the Court reasonable,\nregard being had to the nature of the business.\n    1*               *                   *                   *       *.",
+        "The Companies Act, 2013 s.48": "Act: The Companies Act, 2013 (2013) | India | Central | In Force\nChapter IV: SHARE CAPITAL AND DEBENTURES | Section 48: Variations of shareholders' rights.** \u2014( _1_ ) Where a share capital of the company is divided into\n\nProvided that an application under this section shall be made within twenty-one days after the date on which the consent was given or the resolution was passed, as the case maybe, and may be made on behalf of the shareholders entitled to make the application by such one or more of their number as they may appoint in writing for the purpose.\n\n( _3_ ) The decision of the Tribunal on any application under sub-section ( _2_ ) shall be binding on the shareholders.\n\n( _4_ ) The company shall, within thirty days of the date of the order of the Tribunal, file a copy thereof with the Registrar.\n\n> 1 *** * * * ***"
+      },
+      "redraft": {
+        "outcome": "accepted",
+        "proposed_clause": "4.1 During the term of the Founder\u2019s employment or shareholding with the Company, the Founder shall not, directly or indirectly, engage in, be employed by, or hold any interest in any business that competes with the Business. No restriction shall apply after the Founder ceases to be a shareholder or employee.",
+        "reason": "The clause has been revised to eliminate any post\u2011termination non\u2011compete restriction, thereby complying with Indian Contract Act s.27 and addressing the critic\u2019s objection. It retains the defined terms and clause numbering while limiting the restraint strictly to the period of employment or shareholding.",
+        "critic_rounds": 2,
+        "critic_retries": 1,
+        "critic_notes": [
+          "Post\u2011term non\u2011compete restraint. Limit the restriction to the term of employment or remove the post\u2011termination period."
+        ],
+        "previous_draft": null,
+        "candidate": null
+      },
+      "citation_verifier": {
+        "supported": true,
+        "note": "The answer correctly applies Indian Contract Act s.27, which declares any agreement restraining a person from exercising a lawful profession, trade, or business to be void, and does not add unsupported claims."
+      },
+      "reviewer_note": "Section 27 establishes that restraints of trade are void. The clause imposes a 3-year, all-India non-compete, fitting the statutory definition."
+    },
+    {
+      "clause_id": "C5",
+      "type": "penalty_liquidated_damages",
+      "has_issue": true,
+      "status": "needs_review",
+      "severity": "high",
+      "issue": "Excessive liquidated damages may be penalty",
+      "research_skipped": false,
+      "supporting_quote": "\"reasonable compensation not exceeding the amount so named or, as the case may be, the penalty stipulated for.\"",
+      "citations": [
+        {
+          "act": "Indian Contract Act",
+          "section": "74",
+          "title": "Compensation for breach of contract where penalty stipulated for",
+          "ref": "Indian Contract Act s.74",
+          "verdict": "supports",
+          "verifier_passed": false
+        }
+      ],
+      "evidence": {
+        "Indian Contract Act s.74": "Indian Contract Act 1872, section 74: Compensation for breach of contract where penalty stipulated for\n74. Compensation for breach of contract where penalty stipulated for.\u20141[When a contract has\nbeen broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the\ncontract contains any other stipulation by way of penalty, the party complaining of the breach is entitled,\nwhether or not actual damage or loss is proved to have been caused thereby, to receive from the party who\nhas broken the contract reasonable compensation not exceeding the amount so named or, as the case may be, the penalty stipulated for.       \n   Explanation.\u2014A stipulation for increased interest from the date of default may be a stipulation by\nway of penalty.]\n   Exception.\u2014When any person enters into any bail-bond, recognizance or other instrument of the\nsame nature, or, under the provisions of any law, or under the orders of the 2[Central Government] or of\nany 3[State Government], gives any bond for the performance of any public duty or act in which the\npublic are interested, he shall be liable, upon breach of the condition of any such instrument, to pay the\nwhole sum mention",
+        "The Companies Act, 2013 s.171": "> **1** \u2014 **[172. Penalty.** If a company is in default in complying with any of the provisions of this Chapter and for which no specific penalty or punishment is provided therein, the company and every officer of the company who is in default shall be liable to a penalty of fifty thousand rupees, and in case of continuing failure, with a further penalty of five hundred rupees for each day during which such failure continues, subject to a maximum of three lakh rupees in case of a company and one lakh rupees in case of an officer who is in default.]\n\n> 1. Subs. by Act 29 of 2020, s. 35, for section 35 (w.e.f. 21-12-2020)."
+      },
+      "redraft": null,
+      "citation_verifier": {
+        "supported": false,
+        "note": "The cited passage only states that a named sum for breach is considered reasonable compensation not exceeding that amount; it does not assert that such a clause is unenforceable or a penalty. The answer adds an unsupported claim that the clause may be deemed a penalty and potentially unenforceable, which goes beyond the text of the cited passage."
+      },
+      "reviewer_note": "Section 74 limits recovery to reasonable compensation. The clause's fixed sum irrespective of loss is a classic penalty scenario. Citation verifier did not confirm support: The cited passage only states that a named sum for breach is considered reasonable compensation not exceeding that amount; it does not assert that such a clause is unenforceable or a penalty. The answer adds an unsupported claim that the clause may be deemed a penalty and potentially unenforceable, which goes beyond the text of the cited passage."
+    },
+    {
+      "clause_id": "C6",
+      "type": "indemnity",
+      "has_issue": true,
+      "status": "commercial_risk",
+      "severity": "high",
+      "issue": "Unlimited Indemnity",
+      "research_skipped": false,
+      "supporting_quote": "",
+      "citations": [],
+      "evidence": {
+        "Indian Contract Act s.124": "Indian Contract Act 1872, section 124: \u201cContract of indemnity\u201d defined\n124.\u201cContract of indemnity\u201d defined.\u2014A contract by which one party promises to save the other\nfrom loss caused to him by the conduct of the promisor himself, or by the conduct of any other person, is\ncalled a \u201ccontract of indemnity\u201d.\n\n                                                   Illustration\n\n   A contracts to indemnify B against the consequences of any proceedings which C may take against B in respect of a certain\nsum of 200 rupees. This is a contract of indemnity.",
+        "Indian Contract Act s.125": "Indian Contract Act 1872, section 125: Rights of indemnity-holder when sued\n125.Rights of indemnity-holder when sued.\u2014The promisee in a contract of indemnity, acting\nwithin the scope of his authority, is entitled to recover from the promisor\u2014\n\n        (1) all damages which he may be compelled to pay in any suit in respect of any matter to which\n    the promise to indemnify applies;\n\n        (2) all costs which he may be compelled to pay in any such suit if, in bringing or defending it, he\n    did not contravene the orders of the promisor, and acted as it would have been prudent for him to act    in the absence of any contract of indemnity, or if the promisor authorized him to bring or defend the\n     suit;\n\n        (3) all sums which he may have paid under the terms of any compromise of any such suit, if the\n   compromise was not contrary to the orders of the promisor, and was one which it would have been\n    prudent for the promisee to make in the absence of any contract of indemnity, or if the promisor\n    authorized him to compromise the suit.",
+        "The Companies Act, 2013 s.1": "Act: The Companies Act, 2013 (2013) | India | Central | In Force\nChapter XXVIII: ## SPECIAL COURTS | Section 1: The _Explanation_ ins. by Notification No. G.S.R. 362(E) dated 10[th] April, 2018 (w.e.f. 10-4-2018)\n\n( _ii_ ) For the purpose aforesaid, the liquidator may set such value as he deems fair upon any property to be divided as aforesaid and may determine how such division shall be carried out as between the members or different classes of members.\n\n( _iii_ ) The liquidator may, with the like sanction, vest the whole or any part of such assets in trustees upon such trusts for the benefit of the contributories if he considers necessary, but so that no member shall be compelled to accept any shares or other securities whereon there is any liability.\n\n## _**Indemnity**_\n\n**91.** Every officer of the company shall be indemnified out of the assets of the company against any liability incurred by him in defending any proceedings, whether civil or criminal, in which judgment is given in his favour or in which he is acquitted or in which relief is granted to him by the court or the Tribunal.\n\n_Note_ : The Articles shall be signed by each subscriber of the memorandum of association wh"
+      },
+      "redraft": null,
+      "citation_verifier": null,
+      "reviewer_note": "Clause 6.1 explicitly states the indemnity is without any limit on amount or time, matching the claim of unlimited liability."
+    },
+    {
+      "clause_id": "C8",
+      "type": "arbitration",
+      "has_issue": true,
+      "status": "commercial_risk",
+      "severity": "medium",
+      "issue": "Unilateral appointment of arbitrator",
+      "research_skipped": false,
+      "supporting_quote": "",
+      "citations": [],
+      "evidence": {
+        "Arbitration and Conciliation Act s.7": "Arbitration and Conciliation Act 1996, section 7: Arbitration agreement\n7. Arbitration agreement.\u2014(1) In this Part, \u201carbitration agreement\u201d means an agreement by the\nparties to submit to arbitration all or certain disputes which have arisen or which may arise between them\nin respect of a defined legal relationship, whether contractual or not.\n\n    (2) An arbitration agreement may be in the form of an arbitration clause in a contract or in the form of\na separate agreement.\n\n    (3) An arbitration agreement shall be in writing.\n\n    (4) An arbitration agreement is in writing if it is contained in\u2014\n\n        (a) a document signed by the parties;\n        (b) an exchange of letters, telex, telegrams or other means of telecommunication 1[including\n   communication through electronic means] which provide a record of the agreement; or\n         (c) an exchange of statements of claim and defence in which the existence of the agreement is\n    alleged by one party and not denied by the other.\n\n    (5) The reference in a contract to a document containing an arbitration clause constitutes an\narbitration agreement if the contract is in writing and the reference is such as to make that arbitration\n",
+        "Arbitration and Conciliation Act s.10": "Arbitration and Conciliation Act 1996, section 10: Number of arbitrators\n10. Number of arbitrators.\u2014(1) The parties are free to determine the number of arbitrators,\nprovided that such number shall not be an even number.\n\n    (2) Failing the determination referred to in sub-section (1), the arbitral tribunal shall consist of a sole\narbitrator.",
+        "Arbitration and Conciliation Act s.11": "Arbitration and Conciliation Act 1996, section 11: Appointment of arbitrators\n11. Appointment of arbitrators.\u2014(1) A person of any nationality may be an arbitrator, unless\notherwise agreed by the parties.\n\n    (2) Subject to sub-section (6), the parties are free to agree on a procedure for appointing the arbitrator\nor arbitrators.\n\n    (3) Failing any agreement referred to in sub-section (2), in an arbitration with three arbitrators, each\nparty shall appoint one arbitrator, and the two appointed arbitrators shall appoint the third arbitrator who\nshall act as the presiding arbitrator.\n\n    (4) If the appointment procedure in sub-section (3) applies and\u2014\n\n        (a) a party fails to appoint an arbitrator within thirty days from the receipt of a request to do so\n   from the other party; or\n\n        (b) the two appointed arbitrators fail to agree on the third arbitrator within thirty days from the\n    date of their appointment,",
+        "Arbitration and Conciliation Act s.12": "Arbitration and Conciliation Act 1996, section 12: Grounds for challenge\n12. Grounds for challenge.\u20144[(1) When a person is approached in connection with his possible\nappointment as an arbitrator, he shall disclose in writing any circumstances,\u2014\n        (a) such as the existence either direct or indirect, of any past or present relationship with or\n    interest in any of the parties or in relation to the subject-matter in dispute, whether financial, business,\n    professional or other kind, which is likely to give rise to justifiable doubts as to his independence or\n    impartiality; and\n        (b) which are likely to affect his ability to devote sufficient time to the arbitration and in\n    particular his ability to complete the entire arbitration within a period of twelve months.\n    Explanation 1.\u2014The grounds stated in the Fifth Schedule shall guide in determining whether\ncircumstances exist which give rise to justifiable doubts as to the independence or impartiality of an\narbitrator.\n    Explanation 2.\u2014The disclosure shall be made by such person in the form specified in the Sixth\nSchedule.]\n    (2) An arbitrator, from the time of his appointment and throughout the arbitral proc",
+        "Arbitration and Conciliation Act s.20": "Arbitration and Conciliation Act 1996, section 20: Place of arbitration\n20. Place of arbitration.\u2014(1) The parties are free to agree on the place of arbitration.\n    (2) Failing any agreement referred to in sub-section (1), the place of arbitration shall be determined\nby the arbitral tribunal having regard to the circumstances of the case, including the convenience of the\nparties.\n    (3) Notwithstanding sub-section (1) or sub-section (2), the arbitral tribunal may, unless otherwise\nagreed by the parties, meet at anyplace it considers appropriate for consultation among its members, for\nhearing witnesses, experts or the parties, or for inspection of documents, goods or other property.",
+        "Arbitration and Conciliation Act s.8": "Arbitration and Conciliation Act 1996, section 8: Power to refer parties to arbitration where there is an arbitration agreement\npending before the judicial authority, an arbitration may be commenced or continued and an arbitral\naward made.\n"
+      },
+      "redraft": null,
+      "citation_verifier": null,
+      "reviewer_note": "Clause 8.1 states the arbitrator shall be appointed by the Company, confirming the unilateral appointment mechanism described."
+    },
+    {
+      "clause_id": null,
+      "type": "missing_governing_law",
+      "has_issue": true,
+      "status": "rule_based",
+      "severity": "medium",
+      "issue": "Missing governing law clause",
+      "research_skipped": null,
+      "supporting_quote": null,
+      "citations": [],
+      "evidence": null,
+      "redraft": null,
+      "citation_verifier": null,
+      "reviewer_note": null
+    },
+    {
+      "clause_id": null,
+      "type": "missing_confidentiality",
+      "has_issue": true,
+      "status": "rule_based",
+      "severity": "medium",
+      "issue": "Missing confidentiality clause",
+      "research_skipped": null,
+      "supporting_quote": null,
+      "citations": [],
+      "evidence": null,
+      "redraft": null,
+      "citation_verifier": null,
+      "reviewer_note": null
+    }
+  ]
+}

@@ -63,3 +63,62 @@ def find_missing(clauses: list[dict], metadata: dict) -> list[str]:
     if "confidentiality" not in present and not CONF_RE.search(body):
         missing.append("confidentiality")
     return missing
+
+
+_CLAUSE_REF_RE = re.compile(r"\b(?:Clause|Section)\s+(\d+(?:\.\d+)?)\b", re.IGNORECASE)
+_CLAUSE_NUM_RE = re.compile(r"(\d+(?:\.\d+)?)")
+
+
+def find_inconsistencies(clauses: list[dict], metadata: dict) -> list[dict]:
+    """Pure code, no LLM: detect broken clause cross-references, date conflicts, and party name variants."""
+    inconsistencies: list[dict] = []
+    known_nums: set[str] = set()
+    for c in clauses:
+        cid = str(c.get("id") or "")
+        m = _CLAUSE_NUM_RE.search(cid)
+        if m:
+            known_nums.add(m.group(1))
+        heading = str(c.get("heading") or "")
+        hm = _CLAUSE_NUM_RE.match(heading.strip())
+        if hm:
+            known_nums.add(hm.group(1))
+
+    if known_nums:
+        top_nums = {n.split(".")[0] for n in known_nums}
+        for c in clauses:
+            text = str(c.get("text") or "")
+            for ref in _CLAUSE_REF_RE.findall(text):
+                top = ref.split(".")[0]
+                if ref not in known_nums and top not in top_nums:
+                    inconsistencies.append({
+                        "type": "broken_cross_reference",
+                        "clause_id": c.get("id"),
+                        "detail": f"References Clause/Section {ref}, which was not found in the segmented clauses.",
+                    })
+
+    eff = str(metadata.get("effective_date") or "").strip()
+    agr = str(metadata.get("agreement_date") or "").strip()
+    if eff and agr and eff.casefold() != agr.casefold():
+        inconsistencies.append({
+            "type": "date_mismatch",
+            "clause_id": None,
+            "detail": f"Agreement date ({agr}) differs from Effective Date ({eff}). Confirm intended commencement.",
+        })
+
+    # Check for Private Limited / Pvt. Ltd. spelling variants of the same party root
+    body = "\n".join(str(c.get("text") or "") for c in clauses)
+    for party in metadata.get("parties") or []:
+        if not isinstance(party, dict):
+            continue
+        pname = str(party.get("name") or "").strip()
+        root = re.sub(r"\b(?:pvt\.?\s*ltd\.?|private\s+limited|limited|ltd\.?|inc\.?|llp)\b", "", pname, flags=re.I).strip(" ,.")
+        if len(root) >= 4:
+            matches = set(re.findall(rf"\b{re.escape(root)}(?:\s+(?:Pvt\.?\s*Ltd\.?|Private\s+Limited|Limited|Ltd\.?|Inc\.?|LLP))?", body, flags=re.I))
+            normed = {re.sub(r"\s+", " ", m).strip() for m in matches}
+            if len(normed) > 1:
+                inconsistencies.append({
+                    "type": "party_name_variant",
+                    "clause_id": None,
+                    "detail": f"Party '{root}' appears with inconsistent suffixes/spellings: {sorted(normed)}.",
+                })
+    return inconsistencies
